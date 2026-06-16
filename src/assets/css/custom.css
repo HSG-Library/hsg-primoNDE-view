@@ -1,3 +1,1259 @@
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+/*+++++++++++++++Latest Versions++++++++++++++++++++++*/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++*/
+
+/*30.04.2026 08:00 -> ffi / sprint 4 final*/
+/*29.04.2026 16:00 -> ffi / order in the file*/
+/*22.04.2026 09:30 -> ffi / order in the file*/
+/*22.04.2026 08:00 -> psc / sprint 4/26*/
+
+/***************INDEX*********************/
+/*000 General*/
+/*001 General*/
+/*010 General - Color scheme*/
+/*017 General - Accessibility*/
+/*020 General - Search bar*/
+/*025 General - Advanced and Natural search*/
+/*026 General - Advanced search*/
+/*027 General - Natural search*/
+/*090 General - Other*/
+
+/*100 Header*/
+/*101 Header - General*/
+/*110 Header - Logo*/
+/*120 Header - Navigation menu*/
+/*130 Header - Language selection*/
+/*140 Header - Login*/
+/*141 Header - Login Dropdown menu*/
+/*142 Header - Login IZ selection (only for NZ)*/
+/*143 Header - Login Pop up window*/
+/*190 Header - Other*/
+
+/*200 Landing page*/
+/*201 Landing page - General*/
+/*220 Landing page - Boxes*/
+/*221 Landing page - Address Boxes*/
+/*290 Landing page - Other*/
+
+/*300 Brief (Results and Display)*/
+/*301 Brief - General*/
+/*310 Brief - Filters and Facets*/
+/*311 Brief - Filters and Facets collapsed column*/
+/*312 Brief - Active Filters and Facets*/
+/*313 Brief - "Show only" quick filters*/
+/*390 Brief - Other*/
+
+/*400 Full Display*/
+/*401 Full Display - General*/
+/*410 Full Display - Requests section*/
+/*415 Full Display - Requests section - Rapido General*/
+/*416 Full Display - Requests section - Rapido Physical*/
+/*417 Full Display - Requests section - Rapido Physical Form*/
+/*418 Full Display - Requests section - Rapido Digital*/
+/*419 Full Display - Requests section - Rapido Digital Form*/
+/*420 Full Display - View it section*/
+/*430 Full Display - Get it section*/
+/*490 Full Display - Other*/
+
+/*500 Library card*/
+/*501 Library card - General*/
+/*510 Library card - Overview*/
+/*515 Library card - Loans*/
+/*520 Library card - Requests*/
+/*525 Library card - Fees*/
+/*530 Library card - Invoices*/
+/*535 Library card - Saved records*/
+/*540 Library card - Search history*/
+/*545 Library card - Saved searches*/
+/*550 Library card - Settings*/
+/*590 Library card - Other*/
+
+/*900 Others*/
+/*901 Others - General*/
+/*920 Others - Collections*/
+/*930 Others - Forms*/
+/*940 Others - Favorites*/
+/*950 Others - Alma viewer*/
+/*960 Others - Email template*/
+/*970 Others - Journals and databases search */
+/*990 Other*/
+
+/*****************************************************/
+/*****************************************************/
+/***************START OF THE CODE*********************/
+/*****************************************************/
+/*****************************************************/
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+/*+++++++++++++++++++000 General++++++++++++++++++++++/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+
+/**001 General***************************************/
+/**010 General - Color scheme************************/
+
 :root {
-  --sys-primary: #00802F;  
+
+  /* view color definitions */
+  /* Union View */
+  --slsp-color-primary: #4E4A99;
+  --slsp-color-on-primary: #ffffff;
+  --slsp-color-primary-shade: #5b5bb5;
+  --slsp-color-secondary: #3bbfad;
+  --slsp-color-on-secondary: #111111;
+  --slsp-color-secondary-shade: #2d9184;
+  --slsp-color-background: #ffffff;
+  --slsp-color-on-background: #070059;
+
+  /* UB Basel View 
+  --slsp-color-primary: #A5D7D2;
+  --slsp-color-on-primary: #14413c;
+  --slsp-color-primary-shade: #D2EBE8;
+  --slsp-color-secondary: #D2EBE8;
+  --slsp-color-on-secondary: #111111;
+  --slsp-color-secondary-shade: #A5D7D2;
+  --slsp-color-background: #ffffff;
+  --slsp-color-on-background: #3a3a3a;*/
+
+
+
+  /* === MAPPING TO MDC COMPONENTS === */
+
+  /* Main text (e.g. body, headings, etc.) */
+  --sys-primary: var(--slsp-color-on-background);
+  --sys-on-primary: var(--slsp-color-on-primary);
+
+  --sys-inverse-on-surface: var(--slsp-color-secondary);
+  --sys-outline: var(--slsp-color-on-background);
+
+  --sys-background: var(--slsp-color-background);
+
+  --mat-menu-container-color: var(--slsp-color-background);
+
+  --mdc-fab-small-container-color: var(--slsp-color-primary);
+  --mat-fab-small-foreground-color: var(--slsp-color-on-primary) !important;
+
+  --mdc-chip-elevated-selected-container-color: var(--slsp-color-on-primary);
+
+  --sys-outline-variant: #aeaeae;
+
+  /* Filled buttons */
+  --mdc-filled-button-container-color: var(--slsp-color-primary);
+  --mdc-filled-button-label-text-color: var(--slsp-color-on-primary);
+
+  /* Outlined buttons */
+  --mdc-outlined-button-outline-color: var(--slsp-color-secondary);
+  --mdc-outlined-button-label-text-color: var(--slsp-color-on-secondary);
+
+  --sys-on-primary-fixed-variant: var(--slsp-color-primary);
+
+  /* Text buttons */
+  --mdc-text-button-label-text-color: var(--slsp-color-on-background);
+
+  /* Elevated buttons (optional) */
+  --mdc-elevated-button-container-color: var(--slsp-color-primary);
+  --mdc-elevated-button-label-text-color: var(--slsp-color-on-primary);
+
+  /* FABs (Floating Action Buttons) */
+  --mdc-fab-container-color: var(--slsp-color-primary);
+  --mdc-fab-icon-color: var(--slsp-color-on-primary);
+
+  /* Cards */
+  --mdc-elevated-card-container-color: var(--slsp-color-background);
+  --mdc-outlined-card-outline-color: var(--md-sys-color-outline);
+
+  /* Text fields */
+  --mdc-filled-text-field-container-color: var(--slsp-color-background);
+  --mdc-filled-text-field-label-text-color: var(--slsp-color-on-background);
+  --mdc-filled-text-field-input-text-color: var(--slsp-color-on-background);
+  --mdc-filled-text-field-active-indicator-color: var(--slsp-color-primary);
+
+  --mdc-outlined-text-field-outline-color: var(--md-sys-color-outline);
+  --mdc-outlined-text-field-label-text-color: var(--slsp-color-on-background);
+  --mdc-outlined-text-field-input-text-color: var(--slsp-color-on-background);
+  --mdc-outlined-text-field-focus-outline-color: var(--slsp-color-primary);
+
+  /* Checkboxes, switches, radios */
+  --mdc-checkbox-selected-icon-color: var(--slsp-color-primary);
+  --mdc-checkbox-selected-focus-icon-color: var(--slsp-color-on-primary);
+  --mdc-switch-selected-handle-color: var(--slsp-color-primary);
+  --mdc-radio-selected-icon-color: var(--slsp-color-primary);
+
+  --mdc-checkbox-disabled-selected-checkmark-color: var(--slsp-color-primary);
+
+  /*Lottie*/
+  --mat-tree-node-text-color: var(--slsp-color-on-background) !important;
+
+  /*Toggle buttons in library card and filters*/
+  --mdc-switch-selected-focus-state-layer-color: var(--slsp-color-primary);
+  --mdc-switch-selected-handle-color: var(--slsp-color-on-primary);
+  --mdc-switch-selected-hover-state-layer-color: var(--slsp-color-on-primary);
+  --mdc-switch-selected-pressed-state-layer-color: var(--slsp-color-on-primary);
+  --mdc-switch-selected-focus-handle-color: var(--slsp-color-on-primary);
+  --mdc-switch-selected-hover-handle-color: var(--slsp-color-on-primary);
+  --mdc-switch-selected-pressed-handle-color: var(--slsp-color-primary-shade);
+  --mdc-switch-selected-focus-track-color: var(--slsp-color-primary-shade);
+  --mdc-switch-selected-hover-track-color: var(--slsp-color-primary-shade);
+  --mdc-switch-selected-pressed-track-color: var(--slsp-color-primary-shade);
+  --mdc-switch-selected-track-color: var(--slsp-color-primary);
+
+  --mdc-switch-disabled-selected-handle-color: #cccccc;
+  --mdc-switch-disabled-selected-icon-color: #999999;
+  --mdc-switch-disabled-selected-track-color: #dddddd;
+  --mdc-switch-disabled-unselected-handle-color: #bbbbbb;
+  --mdc-switch-disabled-unselected-icon-color: #cccccc;
+  --mdc-switch-disabled-unselected-track-color: #e0e0e0;
+
+  --mdc-switch-selected-icon-color: var(--slsp-color-on-primary);
+
+  --mdc-switch-unselected-focus-handle-color: var(--slsp-color-on-background);
+  --mdc-switch-unselected-focus-state-layer-color: var(--slsp-color-on-background);
+  --mdc-switch-unselected-focus-track-color: #d0d0d0;
+  --mdc-switch-unselected-handle-color: #888888;
+  --mdc-switch-unselected-hover-handle-color: #666666;
+  --mdc-switch-unselected-hover-state-layer-color: var(--slsp-color-on-background);
+  --mdc-switch-unselected-hover-track-color: #bcbcbc;
+  --mdc-switch-unselected-icon-color: #a0a0a0;
+  --mdc-switch-unselected-pressed-handle-color: #555555;
+  --mdc-switch-unselected-pressed-state-layer-color: var(--slsp-color-on-background);
+  --mdc-switch-unselected-pressed-track-color: #b0b0b0;
+  --mdc-switch-unselected-track-color: #c8c8c8;
+
+  --mat-switch-track-outline-color: #9a9a9a;
+  --mat-switch-disabled-unselected-track-outline-color: #c0c0c0;
+  --mat-switch-label-text-color: var(--slsp-color-on-background);
+
+
+}
+
+/*Lottie animation color**/
+ng-lottie svg path {
+  fill: var(--slsp-color-primary);
+}
+
+/* Icon's color */
+/* .mat-icon svg path {
+  fill: var(--lightText) !important;
+} */
+
+/*Back to top icon */
+nde-back-to-top mat-icon.mat-icon.notranslate.nde-mat-icon-size.mat-icon-no-color.ng-star-inserted svg g path {
+  fill: var(--slsp-color-on-primary) !important;
+}
+
+/*Tooltips font and background colors*/
+.mat-mdc-tooltip-surface.mdc-tooltip__surface {
+  background-color: var(--slsp-color-on-background) !important;
+  color: var(--slsp-color-background) !important;
+}
+
+/*Dialog background color(e.g. login box, natural and advanced search)*/
+.mat-mdc-dialog-surface.mdc-dialog__surface {
+  background-color: var(--slsp-color-background);
+}
+
+/**017 General - Accessibility***********************/
+
+/*Windows high contrast mode*/
+@media (forced-colors: active) {
+  svg {
+    forced-color-adjust: auto !important;
+  }
+
+  svg path {
+    fill: CanvasText !important;
+  }
+}
+
+/*Windows high contrast mode - white on black library-logo*/
+.slsp-white-logo {
+  display: none;
+  margin-right: 10px;
+}
+
+body.mat-typography.mat-app-background.nde-overrides.custom-nde-theme.cdk-high-contrast-active.cdk-high-contrast-white-on-black .slsp-white-logo {
+  display: block;
+}
+
+body.mat-typography.mat-app-background.nde-overrides.custom-nde-theme.cdk-high-contrast-active.cdk-high-contrast-white-on-black nde-logo {
+  display: none;
+}
+
+
+/**020 General - Search bar**************************/
+
+/* Search bar background color*/
+/* nde-top-bar {
+  background-color: var(--slsp-color-primary) !important;
+} */
+
+/* Search scope font color*/
+span.search-dropdown-container-button-text {
+  color: var(--slsp-color-on-background) !important;
+}
+
+/*Font color of the search bar drop down*/
+.cdk-overlay-container .cdk-overlay-connected-position-bounding-box div {
+  color: var(--slsp-color-on-background);
+}
+
+/*025 General - Advanced and Natural search*/
+
+/*Advanced and Natural search button border*/
+nde-top-bar button[data-qa="natural-language-search-button"],
+nde-top-bar button[data-qa="advanced_search_button"],
+.search-bar-container .advanced-search-button.advanced-search-btn-home-page {
+  color: var(--slsp-color-on-primary) !important;
+  border: 1px solid var(--slsp-color-on-primary) !important;
+}
+
+/*Advanced and Natural search button hover color*/
+button[data-qa="natural-language-search-button"]:hover,
+button[data-qa="advanced_search_button"]:hover,
+button[data-qa="submit-advanced-search-form"]:hover {
+  background-color: var(--slsp-color-primary-shade) !important;
+}
+
+/*Advanced and Natural search button focus*/
+button.advanced-search-button.basic-button.mdc-button.mat-mdc-button.mat-unthemed.mat-mdc-button-base:focus-visible {
+  outline-offset: 3px !important;
+  outline-color: var(--slsp-color-on-primary) !important;
+  outline-style: solid !important;
+  outline-width: 3px !important;
+}
+
+/*Advanced and Natural search summary*/
+.search-summary {
+  background-color: var(--slsp-color-background) !important;
+}
+
+/*026 General - Advanced search*/
+/*027 General - Natural search*/
+
+/*Natural search icon color*/
+button[data-qa="natural-language-search-button"] .mat-icon svg path {
+  fill: var(--slsp-color-on-primary) !important;
+}
+
+/**090 General - Other********************************/
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+/*+++++++++++++++++++100 Header+++++++++++++++++++++++/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+
+/**101 Header - General******************************/
+
+/**110 Header - Logo********************************/
+
+/*Logo alignment**/
+nde-logo {
+  margin-right: 10px !important;
+}
+
+.container .top-bar div>div {
+  margin-left: 0px !important;
+}
+
+/**120 Header - Navigation menu*********************/
+
+/*Header menu font color*/
+li.mat-mdc-tooltip-trigger a,
+.show-more-btn {
+  color: var(--slsp-color-on-background) !important;
+}
+
+/**130 Header - Language selection******************/
+
+/**140 Header - Login *****************************/
+
+/**141 Header - Login Dropdown menu****************/
+/*Signed-in user*/
+.signed-in-user-details {
+  background-color: var(--slsp-color-on-background) !important;
+  color: var(--slsp-color-background) !important;
+}
+
+/**142 Header - Login IZ selection (only for NZ)***/
+
+/**143 Header - Login Pop up window*****************/
+
+/*Help and registration buttons*/
+mat-dialog-content.mat-mdc-dialog-content.mdc-dialog__content {
+  margin-bottom: 30px;
+}
+
+.slsp-login-box-links {
+  position: absolute;
+  bottom: 72px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: small;
+  color: #444444;
+}
+
+a.slsp-register-link {
+  margin-right: 40px;
+}
+
+nde-login-form-content .mat-divider.nde-divider.mat-divider-horizontal {
+  display: none;
+}
+
+/**190 Header - Other********************************/
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+/*+++++++++++++++++++200 Landing page+++++++++++++++++/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+
+/**201 Landing page - General****************************/
+
+/* Landing page big sentence font color*/
+.top-bar-background-image.ng-star-inserted h2 {
+  color: var(--slsp-color-on-primary) !important;
+}
+
+/* Search area background color and image*/
+/* .top-bar-background-image.ng-star-inserted {
+  background-image: none !important;
+  background-color: var(--slsp-color-primary) !important;
+} */
+
+.background-overlay {
+  background-color: var(--slsp-color-primary) !important;
+  opacity: 0.5 !important;
+}
+
+/*Space between the search area and the body of the page */
+body>nde-app-root>nde-app-layout>section>main>div.search-container>div.search-content>nde-landing-page>div {
+  margin-top: 1rem;
+}
+
+/*Body buttons*/
+.main-landing-page .welcome-announcements-container .welcome a {
+  color: var(--slsp-color-on-primary);
+  background-color: var(--slsp-color-primary);
+  text-decoration: none;
+}
+
+.main-landing-page .welcome-announcements-container .welcome a:hover {
+  background-color: var(--slsp-color-primary) !important;
+  opacity: 0.8;
+  text-decoration: none;
+}
+
+/**220 Landing page - Boxes****************************/
+
+/**221 Landing page - Address Boxes********************/
+
+.main-landing-page .welcome-announcements-container .announcements {
+  color: var(--slsp-color-on-background) !important;
+  background-color: var(--slsp-color-background) !important;
+  border: 2px solid var(--slsp-color-primary) !important;
+}
+
+.main-landing-page .welcome-announcements-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  /* Distance between the elemnts */
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+/*Adjustement depending on device size*/
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .main-landing-page .welcome-announcements-container {
+    flex-flow: row wrap !important;
+  }
+}
+
+@media (min-width: 1101px) {
+  .main-landing-page .announcements {
+    flex: 0 1 calc(33.33% - 16px);
+    max-width: calc(33.33% - 16px);
+    min-width: 300px;
+    box-sizing: border-box;
+  }
+}
+
+/* Two columns between 600px and 1100px */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .main-landing-page .announcements {
+    flex: 1 1 calc(50% - 16px) !important;
+    max-width: calc(50% - 16px) !important;
+    min-width: 200px !important;
+  }
+}
+
+/* One column under 600px */
+@media (max-width: 600px) {
+  .main-landing-page .announcements {
+    flex: 0 1 100%;
+    max-width: 100%;
+    min-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/**290 Landing page - Other*************************/
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+/*++++++++++++300 Brief (Results and Display)+++++++++/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+
+/**301 Brief - General********************************/
+
+/* Vertical border of selected results */
+.search-result-item:focus-within {
+  border-inline-start: 4px solid var(--slsp-color-primary) !important;
+}
+
+/* Number of results per page dropdown menu */
+.add-scope-menu .mat-mdc-menu-item.selected,
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple),
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text {
+  background-color: var(--slsp-color-on-background) !important;
+  color: var(--slsp-color-background) !important;
+}
+
+/* Sigin pop-up reminder (bottom right of the screen) */
+.mdc-snackbar__surface.mat-mdc-snackbar-surface,
+nde-login.login-btn span.mdc-button__label,
+nde-login.mat-mdc-snack-bar-actions.mdc-snackbar__actions.login-btn mat-icon svg path,
+nde-custom-snack-bar mat-icon svg {
+  background-color: var(--slsp-color-primary) !important;
+  color: var(--slsp-color-on-primary) !important;
+  fill: var(--slsp-color-on-primary) !important;
+}
+
+/*Resource type font color*/
+.record-indications-and-links span {
+  color: var(--lightText) !important;
+}
+
+/*Pagination - current page*/
+.pagination-container .current-page {
+  background-color: var(--slsp-color-on-background) !important;
+  color: var(--slsp-color-background) !important;
+}
+
+/*Hide rapido expand link bar**/
+nde-rapido-links.rapido-links.ng-star-inserted {
+  display: none;
+}
+
+/**310 Brief - Filters and Facets*************************/
+/*"All filters" button design*/
+button#allFilterToggleButton,
+button.btn.btn-text.btn-rounded.outside-button.margin-left-big.white-space-nowrap.mdc-button.mat-mdc-button.mat-primary.mat-mdc-button-base.ng-star-inserted {
+  border: 1px solid #a7a7a7 !important;
+  background-color: var(--slsp-color-background) !important;
+  color: var(--slsp-color-on-background) !important;
+  border-radius: 9999px !important;
+  min-width: unset !important;
+  margin-right: 5px;
+}
+
+button#allFilterToggleButton.all-filters-open {
+  background-color: var(--slsp-color-primary) !important;
+  color: var(--slsp-color-on-primary) !important;
+  border: 1px solid var(--slsp-color-primary) !important;
+}
+
+button#allFilterToggleButton.all-filters-open svg path {
+  fill: var(--slsp-color-on-primary) !important;
+}
+
+/**311 Brief - Filters and Facets collapsed column********/
+/*Facets checkboxes*/
+.mdc-checkbox__native-control:focus:focus:checked~.mdc-checkbox__background,
+.mdc-checkbox__native-control:focus:focus:indeterminate~.mdc-checkbox__background {
+  background-color: var(--slsp-color-primary) !important;
+  color: var(--slsp-color-on-primary) !important;
+  fill: var(--slsp-color-on-primary) !important;
+}
+
+/*Clear/Apply button*/
+.flex-row.side-nav-filters-actions.ng-star-inserted button {
+  line-height: 17px;
+}
+
+button.mdc-button.mat-mdc-button.mat-unthemed.mat-mdc-button-base[data-qa="filters_ClearAll"] {
+  border: 1px solid #a7a7a7;
+}
+
+/**312 Brief - Active Filters and Facets*****************/
+/*Active facets dropdown tags*/
+.mat-mdc-standard-chip.mdc-evolution-chip--selected:not(.mdc-evolution-chip--disabled) {
+  background-color: unset !important;
+}
+
+/**313 Brief - "Show only" quick filters*****************/
+.quick-filter-btn-active.mdc-button {
+  background-color: var(--slsp-color-primary) !important;
+  color: var(--slsp-color-on-primary) !important;
+}
+
+/**390 Brief - Other************************************/
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+/*++++++++++++++++400 Full Display++++++++++++++++++++/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+
+/**401 Full Display - General**************************/
+
+/*Tab navigation focus for buttons*/
+nde-view-it button.mdc-button.mat-mdc-button.mat-primary.mat-mdc-button-base.ng-star-inserted:focus-visible,
+nde-get-it button.slsp-related-titles-header.mdc-button.mat-mdc-button:focus-visible,
+nde-requests .item-level-request-msg-container button.link-button.mat-body-large.mdc-button.mat-mdc-button.mat-primary.mat-mdc-button-base:focus-visible,
+nde-search-contain-dropdown button#search-dropdown-container-button-:focus-visible,
+button.mat-mdc-tooltip-trigger.view-it-card-no-license-container:focus-visible {
+  outline: auto !important;
+  outline-color: #101010 !important;
+}
+
+/*Carousels cards*/
+.carousel-card .mat-mdc-card-content {
+  background-color: var(--slsp-color-background) !important;
+  color: var(--slsp-color-on-background) !important;
+}
+
+/**410 Full Display - Requests section***************/
+
+/*No request options alert bar*/
+.nde-ngrs-no-offer-message-main-tile p {
+  color: var(--slsp-color-on-secondary);
+}
+
+/*Request (and Apply Filters) button focus*/
+.mat-mdc-unelevated-button:focus-visible,
+.mat-mdc-mini-fab:focus-visible {
+  outline: black !important;
+  outline-style: solid !important;
+  outline-offset: 3px !important;
+}
+
+/**415 Full Display - Requests section - Rapido general*/
+
+/*Rapido fees link**/
+mat-panel-title.mat-expansion-panel-header-title.nde-ngrs-get-it-other-location-mat-title-request.ng-star-inserted {
+  align-items: baseline !important;
+}
+
+a.slsp-fees-link {
+  margin-left: 10px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+mat-panel-title.mat-expansion-panel-header-title.nde-ngrs-get-it-other-location-mat-title-request mat-icon.mat-icon.notranslate.nde-mat-icon-size.mat-icon-no-color.ng-star-inserted {
+  vertical-align: middle;
+  height: 20px;
+  fill: unset;
+}
+
+/**416 Full Display - Requests section - Rapido Physical*/
+
+/**417 Full Display - Requests section - Rapido Physical Form*/
+
+/*Delivery location inside form*/
+.slsp-pickup {
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+span.slsp-request-details-label {
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+/*Reading room label inside form*/
+.slsp-readingroom-label {
+  font-size: medium;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/**418 Full Display - Requests section - Rapido Digital*/
+
+/*Digitization supply time label*/
+
+span[data-qa="rapido.tiles.digitalWithTermsLine2"] .nde-ngrs-offer-drawer-dark-text {
+  display: none !important;
+}
+
+span[data-qa="rapido.tiles.digitalWithTermsLine2"] span span {
+  color: var(--sys-primary);
+  font-weight: 500;
+}
+
+/**419 Full Display - Requests section - Rapido Digital Form*/
+
+/**420 Full Display - View it section************/
+
+/*View it links*/
+nde-full-display-service-container a {
+  color: #00e !important;
+}
+
+nde-full-display-service-container a:visited,
+nde-full-display-service-container .package-name.visited {
+  color: #551a8b !important;
+}
+
+nde-full-display-service-container .package-name {
+  color: #00e !important;
+  font-weight: 500 !important;
+}
+
+nde-full-display-service-container .package-name:hover {
+  text-decoration: underline !important;
+}
+
+nde-full-display-service-container .availability-text {
+  margin-left: 6px !important;
+}
+
+/*Hide "Full Text availability" text*/
+.view-it-title.mat-title-small.ng-star-inserted {
+  display: none;
+}
+
+/*View online link icon*/
+mat-icon.mat-icon-view-online.notranslate.nde-mat-icon-size.mat-icon-no-color.ng-star-inserted {
+  height: 1.25rem;
+  width: 1.25rem;
+  align-self: flex-end;
+}
+
+/*Translated public note for e-journals*/
+
+.flex-container-view-it-no-digital {
+  display: flex;
+  flex-direction: column;
+}
+
+button.view-it-card-no-license-container {
+  order: 0;
+}
+
+span.note-fr,
+span.note-de,
+span.note-en,
+span.note-it {
+  margin-bottom: 6px;
+  padding-left: 6px;
+  font-size: 14px;
+  order: 1;
+}
+
+.licence-container {
+  order: 2;
+}
+
+/*Service for related titles button*/
+nde-view-it-section.ng-star-inserted.collapsed {
+  display: none;
+}
+
+nde-view-it.ng-star-inserted {
+  display: flex;
+  flex-direction: column;
+}
+
+/**430 Full Display - Get it section************/
+
+/*Position of collapsed Related titles button*/
+button.slsp-related-titles-header,
+.related-titles-list>div>span {
+  padding-left: 16px !important;
+}
+
+div .slsp-related-titles-header {
+  margin-block-start: unset !important;
+  margin-block-end: unset !important;
+}
+
+.slsp-related-titles-header button {
+  margin-block-start: 16px !important;
+  margin-block-end: 16px !important;
+}
+
+/*Rotating arrow for Related titles button*/
+.collapse-arrow {
+  transition: transform 0.2s;
+}
+
+.collapse-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.locations-container {
+  gap: 1rem !important;
+}
+
+/**490 Full Display - Other**********************/
+
+/**491 Full Display - Digital version section****/
+/*Background of the Digital version section*/
+.view-it-card-container.border-for-selected-digital-version {
+  background-color: var(--lightBG) !important;
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+/*Focus navigation of the Digital version section*/
+.view-it-card-container.border-for-selected-digital-version button.mat-mdc-tooltip-trigger:focus-visible {
+  outline: auto !important;
+  outline-color: black !important;
+}
+
+nde-view-it-card button.mat-mdc-tooltip-trigger.view-it-card-no-license-container:hover h5 {
+  text-decoration: underline !important;
+}
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+/*+++++++++++++++500 Library card++++++++++++++++++++/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+
+/**501 Library card - General************************/
+
+/*Selected page in left column menu*/
+.account-menu-container a.active-link {
+  background-color: var(--slsp-color-on-background) !important;
+  color: var(--slsp-color-background) !important;
+}
+
+.account-menu-container a.active-link svg path {
+  fill: var(--slsp-color-background) !important;
+}
+
+/*IZ selection and sorting dropdow menu*/
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text {
+  background-color: unset !important;
+  color: unset !important;
+}
+
+/**510 Library card - Overview***********************/
+
+/*Overview boxes color and board*/
+mat-card {
+  background-color: var(--slsp-color-background) !important;
+  color: var(--slsp-color-on-background) !important;
+  border-color: var(--slsp-color-primary) !important;
+  border-width: 2px !important;
+}
+
+/**515 Library card - Loans******************************/
+/**520 Library card - Requests***************************/
+/**525 Library card - Fees*******************************/
+/**530 Library card - Invoices***************************/
+/**535 Library card - Saved records**********************/
+
+/*Saved records - searchbar*/
+.form-search-field .saved-records-search-field {
+  background-color: var(--slsp-color-background) !important;
+}
+
+/*Saved records - tags/labels*/
+nde-favoritesapp .quicklink-button,
+nde-favoritesapp .quicklinks-expand-button {
+  margin-bottom: .25rem !important;
+}
+
+nde-favorites-operations-labels .mat-mdc-standard-chip {
+  background-color: var(--slsp-color-primary) !important;
+}
+
+nde-favorites-operations-labels .mdc-evolution-chip__text-label {
+  color: var(--slsp-color-on-primary) !important;
+}
+
+nde-favorites-operations-labels .mat-icon svg g path {
+  fill: var(--slsp-color-on-primary) !important;
+}
+
+/*Saved records - filter by label checkboxes*/
+.mat-pseudo-checkbox-full.mat-pseudo-checkbox-checked {
+  background-color: var(--slsp-color-primary) !important;
+  border-color: var(--slsp-color-on-background) !important;
+}
+
+/**540 Library card - Search history*********************/
+/**545 Library card - Saved searches*********************/
+/**550 Library card - Settings***************************/
+
+/*Button "Edit personal details"*/
+svg#slsp-pencil,
+svg#slsp-account-card-details {
+  fill: white;
+  width: 20px;
+  vertical-align: middle;
+}
+
+.slsp-edit-personal-details,
+.slsp-edit-card-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.slsp-edit-card-details {
+  padding-top: 16px;
+}
+
+.slsp-library-details,
+.slsp-details {
+  padding-bottom: 16px;
+}
+
+.slsp-edit-details {
+  padding: 16px;
+}
+
+.slsp-edit-details button.mdc-button.mdc-button--unelevated.mat-mdc-unelevated-button.mat-unthemed.mat-mdc-button-base.ng-star-inserted {
+  width: 134px;
+}
+
+.edit-details-divider {
+  margin: 0px 16px !important;
+}
+
+mat-card.mat-mdc-card.mdc-card.mat-mdc-card-outlined.mdc-card--outlined.personal-details-card {
+  border: none;
+}
+
+mat-card.mat-mdc-card.mdc-card.personal-settings-card.mat-mdc-card-outlined.mdc-card--outlined.ng-star-inserted nde-personal-details-info {
+  border: 2px solid;
+  border-color: var(--slsp-color-primary) !important;
+  border-radius: 12px !important;
+}
+
+/**590 Library card - Other**************************/
+
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+/*+++++++++++++++++++900 Others++++++++++++++++++++++/
+/*++++++++++++++++++++++++++++++++++++++++++++++++++++/
+
+/**901 Others - General***************++*************/
+/**920 Others - Collections**************************/
+/**930 Others - Forms********************************/
+/**940 Others - Alma viewer**************************/
+/**950 Others - Email template***********************/
+/**960 Others - Journals and databases search********/
+/**970 Others****************************************/
+
+/* ??????????????????????????????? */
+.mat-mdc-option .mat-pseudo-checkbox {
+  --mat-minimal-pseudo-checkbox-selected-checkmark-color: var(--slsp-color-on-primary) !important;
+}
+
+/* ??????????????????????????????? */
+.notification-alert {
+  background-color: var(--slsp-color-secondary) !important;
+  color: var(--slsp-color-on-secondary) !important;
+}
+
+/* ??????????????????????????????? */
+button.getit-filter-button.mdc-button.mat-mdc-button.mat-unthemed.mat-mdc-button-base.filters-open {
+  background-color: var(--slsp-color-secondary);
+}
+
+/* Search box size ????????*/
+
+body>nde-app-root>nde-app-layout>section>main>div.search-container>div.top-bar-background-image.custom-search-bar-container.ng-star-inserted {
+  height: 15rem;
+}
+
+/* ??????????????????????????????? */
+.hidden {
+  display: none;
+}
+
+/*******************************************************************************/
+/*******************************************************************************/
+/*******************************************************************************/
+/**********************************new dev**************************************/
+/*******************************************************************************/
+/*******************************************************************************/
+/*******************************************************************************/
+/*******************************************************************************/
+
+/***********************new rapido design***************************/
+
+.nde-ngrs-get-it-other-location-two-offers {
+  flex-direction: column !important;
+}
+
+.nde-ngrs-get-it-other-location-two-offers-style.ng-star-inserted:nth-child(1) {
+  margin-bottom: 16px !important;
+}
+
+.nde-ngrs-offer-drawer-offer-container {
+  flex-direction: row !important;
+  place-items: flex-end !important;
+}
+
+.nde-ngrs-offer-drawer-content-container {
+  gap: 1.5rem !important;
+  margin-bottom: unset !important;
+}
+
+.nde-ngrs-offer-drawer-offer-container,
+.nde-ngrs-offer-drawer-offer-container-one-offer-style,
+.item-level-request-msg-container {
+  background-color: var(--slsp-color-background) !important;
+  border: 2px solid var(--slsp-color-primary) !important;
+  border-radius: 12px !important;
+  width: 100% !important;
+  min-height: unset !important;
+}
+
+.nde-ngrs-get-it-other-location-two-offers-style {
+  background-color: unset !important;
+  min-height: unset !important;
+  border-radius: unset !important;
+  width: unset !important;
+}
+
+.nde-ngrs-offer-drawer-offer-container-one-offer-style {
+  padding: 16px !important;
+}
+
+.nde-ngrs-offer-drawer-button {
+  width: 10.25rem !important;
+  min-width: 10.25rem !important;
+  margin-right: 12px !important;
+  align-self: center;
+}
+
+button.request-button.mdc-button.mdc-button--unelevated.mat-mdc-unelevated-button.mat-primary.mat-mdc-button-base.ng-star-inserted {
+  margin-right: 4px !important;
+}
+
+.nde-ngrs-offer-drawer-icon,
+.item-level-request-msg-container mat-icon {
+  margin: 0px !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding-top: 0px !important;
+}
+
+.nde-ngrs-offer-drawer-text-container {
+  font: var(--sys-body-medium) !important;
+  max-width: unset !important;
+}
+
+.nde-ngrs-offer-drawer-dark-text {
+  font-size: 14px !important;
+  line-height: unset !important;
+}
+
+.nde-ngrs-offer-drawer-dark-text.ng-star-inserted[data-qa="rapido.tiles.noOfferTileLine1"] {
+  line-height: 2.5rem !important;
+}
+
+.nde-ngrs-offer-drawer-dark-text.ng-star-inserted[data-qa="rapido.tiles.physicalWithTermsTileLine1"],
+.nde-ngrs-offer-drawer-dark-text.ng-star-inserted[data-qa="rapido.tiles.digitalWithTermsLine1"] {
+  font-size: 16px !important;
+}
+
+.request-title.mat-body-large {
+  color: var(--slsp-color-on-background) !important;
+  font-weight: 500 !important;
+}
+
+.nde-ngrs-offer-drawer-pickup-anywhere-container {
+  flex-direction: column !important;
+  margin-top: 8px !important;
+}
+
+.nde-ngrs-offer-drawer-pickup-anywhere-dropdown {
+  padding-left: 0% !important;
+}
+
+div#item-level-request-msg {
+  margin-top: 16px !important;
+}
+
+.item-level-request-msg-container {
+  flex-direction: row;
+  padding-inline: unset !important;
+  padding: 16px !important;
+  width: unset !important;
+  gap: 1.5rem !important;
+}
+
+.item-level-request-msg-container .inline-text {
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1.5rem !important;
+  width: 100%;
+}
+
+.mat-mdc-form-field-subscript-wrapper.mat-mdc-form-field-bottom-align {
+  display: none !important;
+}
+
+@media only screen and (min-width: 600px) and (max-width: 959.98px) {
+
+  .nde-ngrs-offer-drawer-offer-container,
+  .item-level-request-msg-container {
+    flex-direction: column !important;
+    place-items: unset !important;
+  }
+
+  .nde-ngrs-offer-drawer-button {
+    place-self: center !important;
+    margin-right: unset;
+  }
+}
+
+@media only screen and (max-width: 599.98px) {
+
+  .nde-ngrs-offer-drawer-offer-container,
+  .item-level-request-msg-container {
+    flex-direction: column !important;
+    gap: .5rem !important;
+  }
+
+  .item-level-request-msg-container .inline-text {
+    flex-direction: row !important;
+    gap: 1.5rem !important;
+  }
+
+  .nde-ngrs-offer-drawer-content-container,
+  .nde-ngrs-offer-drawer-button,
+  .nde-ngrs-offer-drawer-button-one-tile {
+    width: 100% !important;
+    place-self: center !important;
+    padding-inline: 12px !important;
+  }
+
+  .nde-ngrs-offer-drawer-button {
+    margin-right: unset !important;
+    margin-left: unset !important;
+  }
+
+  .mat-mdc-card-actions {
+    padding: unset !important;
+  }
+}
+
+
+/********************************Overlay backdrop for dropdowns and popups***************/
+.cdk-overlay-transparent-backdrop {
+  background: rgba(0, 0, 0, .32) !important;
+}
+
+.cdk-overlay-transparent-backdrop.cdk-overlay-backdrop-showing {
+  opacity: 1 !important;
+  z-index: auto !important;
+}
+
+
+
+/*********************footer***********************/
+nde-footer>div {
+  display: flex;
+  background-color: #f8f8f8;
+  text-align: center;
+  flex-direction: column;
+}
+
+.footer-boxes {
+  display: flex;
+  flex-direction: row;
+  padding: 20px;
+  text-align: center;
+  justify-content: space-evenly;
+  align-items: flex-start;
+}
+
+.footer-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: #f8f8f8;
+  min-width: 350px;
+  line-height: 18px;
+}
+
+.footer-box h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.footer-bottom,
+.footer-bottom a {
+  font-size: medium;
+  font-weight: 600;
+  color: #8a8a8a;
+  line-height: 12px;
+}
+
+
+
+/**********************************search bar****************************************/
+.container .custom-search-bar-container nde-top-bar {
+  background-color: var(--slsp-color-background) !important;
+  /*width: 98% !important;*/
+  border-radius: 30px;
+}
+
+nde-top-bar button[data-qa="natural-language-search-button"],
+nde-top-bar button[data-qa="advanced_search_button"],
+.search-bar-container .advanced-search-button.advanced-search-btn-home-page {
+  color: var(--slsp-color-on-primary);
+  background-color: var(--slsp-color-primary);
+}
+
+
+
+.container .custom-search-bar-container nde-top-bar {
+  width: 100% !important;
+  margin: 0 auto !important;
+  /* padding-block: 1rem !important; */
+}
+
+@media (min-width: 1280px) {
+  .container .custom-search-bar-container nde-top-bar {
+    width: clamp(1180px, 87%, 1464px) !important;
+  }
+
+  .top-bar-container {
+    width: clamp(1088px, 96%, 1368px) !important;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1279.98px) {
+  .container .custom-search-bar-container nde-top-bar {
+    width: clamp(960px, 96%, 1180px) !important;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 959.98px) {
+  .container .custom-search-bar-container nde-top-bar {
+    width: clamp(288px, 98%, 900px) !important;
+  }
+}
+
+.container .custom-search-bar-container nde-search-bar-container {
+  display: block !important;
+}
+
+@media (max-width: 576px) {
+  .container .custom-search-bar-container {
+    grid-auto-flow: dense !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .grid-item:nth-child(3n+2) {
+    grid-column: 1/3 !important;
+  }
 }

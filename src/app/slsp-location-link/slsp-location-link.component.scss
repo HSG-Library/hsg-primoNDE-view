@@ -1,0 +1,33 @@
+.slsp-location-link {
+  display: flex;
+  align-items: center;
+  gap: 3px; 
+  background-color: var(--lightBG);
+  margin: 0rem 0 0 0;
+  padding: 1rem 0.7rem;    
+  /*border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;*/
+}
+.slsp-location-link svg.slsp-location-link-info {
+  height: 1.5rem;
+  width: 1.5rem;
+  flex-shrink: 0; 
+  fill: var(--sys-primary);
+}
+.slsp-location-link div {
+  word-break: break-word; 
+}
+.slsp-location-link a {
+  color: var(--sys-primary)!important;
+  text-decoration: none;
+}
+.slsp-location-link a:focus, .slsp-location-link a:hover {
+  text-decoration: underline;
+}
+.slsp-location-link svg.slsp-location-link-arrow{  
+  height: 1.25rem;
+  width: 1.25rem;
+  align-items: center;
+  flex-shrink: 0;     
+  fill: var(--sys-primary);
+}

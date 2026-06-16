@@ -1,0 +1,34 @@
+<ng-container *ngIf="requestFormType">
+    <div class="slsp-pickup">
+
+        <ng-container *ngIf="podId && relevantPodIds.includes(podId)">
+            <div class="slsp-readingroom-label">
+                <span class="">{{'customized.rapido.readingroom' | translate}}</span>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="chosenRadioButton === 'pickupAtLibrary'">
+            <div class="">
+                <span class="slsp-request-details-label">{{'nui.ngrs.pickup.information.title' | translate}}</span>
+                <span>{{ institutionName }} - </span>
+                <span>{{ libraryName }}</span>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="chosenRadioButton === 'homeDelivery'">
+            <div class="">
+                <span class="slsp-request-details-label">{{'nui.ngrs.pickup.information.title' | translate}}</span>
+                <span>{{'nui.ngrs.request.home_delivery' | translate}}</span>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="chosenRadioButton === 'officeDelivery'">
+            <div class="">
+                <span class="slsp-request-details-label">{{'nui.ngrs.pickup.information.title' | translate}}</span>
+                <span>{{'nui.ngrs.request.office_delivery' | translate}}</span>
+            </div>
+        </ng-container>
+
+
+    </div>
+</ng-container>

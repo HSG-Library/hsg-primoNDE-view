@@ -1,0 +1,16 @@
+.slsp-location-hint{
+    background-color:  #fef3be;
+    padding: 1rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    /*background-color: var(--slsp-color-secondary);
+    color: var(--slsp-color-on-secondary);*/
+
+}
+.slsp-location-hint a{
+    color: var(--sys-primary);
+    text-decoration: none;
+}
+.slsp-location-hint a:focus, .slsp-location-hint a:hover {
+    text-decoration: underline;
+}

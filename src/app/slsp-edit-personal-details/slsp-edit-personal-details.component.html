@@ -1,0 +1,43 @@
+<div class="mat-divider nde-divider mat-divider-horizontal edit-details-divider"></div>
+<div class="slsp-edit-details">
+    <div class="slsp-library-details" *ngIf="grpLabelA()"><span>{{'customized.libraries.details' | translate}}</span></div>
+
+    <div class="slsp-details" *ngIf="grpLabelB()"><span [innerHTML]="'customized.slsp.details' | translate"></span></div>
+
+    <div class="slsp-edit-personal-details" *ngIf="getPatronGrp()"><span>{{'customized.personal.details' | translate}}</span>
+        <a [href]="detailsBaseEdu + '?lang=' + uiLanguage" target="_blank">
+            <button
+                class="mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-unthemed mat-mdc-button-base ng-star-inserted">
+                <span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span>
+                <span class="mdc-button__label">
+                    <svg id="slsp-pencil" width="5%" height="5%" viewBox="0 0 24 24" y="696"
+                        xmlns="http://www.w3.org/2000/svg" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                        <path
+                            d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z">
+                        </path>
+                    </svg></span>
+                <span class="mat-focus-indicator"></span>
+                <span class="mat-mdc-button-touch-target"></span>
+                <span class="mat-ripple mat-mdc-button-ripple"></span>
+
+            </button></a>
+    </div>
+
+    <div class="slsp-edit-card-details" *ngIf="getPatronGrp()"><span>{{'customized.libcard.number' | translate}}</span>
+            <a [href]="detailsBaseReg + '?lang=' + uiLanguage" target="_blank">
+        <button
+            class="mdc-button mdc-button--unelevated mat-mdc-unelevated-button mat-unthemed mat-mdc-button-base ng-star-inserted">
+            <span class="mat-mdc-button-persistent-ripple mdc-button__ripple"></span>
+            <span class="mdc-button__label">
+                <svg id="slsp-account-card-details" width="5%" height="5%" viewBox="0 0 24 24" y="1176"
+                    xmlns="http://www.w3.org/2000/svg" fit="" preserveAspectRatio="xMidYMid meet" focusable="false">
+                    <path
+                        d="M2,3H22C23.05,3 24,3.95 24,5V19C24,20.05 23.05,21 22,21H2C0.95,21 0,20.05 0,19V5C0,3.95 0.95,3 2,3M14,6V7H22V6H14M14,8V9H21.5L22,9V8H14M14,10V11H21V10H14M8,13.91C6,13.91 2,15 2,17V18H14V17C14,15 10,13.91 8,13.91M8,6A3,3 0 0,0 5,9A3,3 0 0,0 8,12A3,3 0 0,0 11,9A3,3 0 0,0 8,6Z">
+                    </path>
+                </svg></span>
+            <span class="mat-focus-indicator"></span>
+            <span class="mat-mdc-button-touch-target"></span>
+            <span class="mat-ripple mat-mdc-button-ripple"></span>
+        </button></a>
+    </div>
+</div>
