@@ -94,7 +94,7 @@
 :root {
 
   /* view color definitions */
-  /* Union View */
+  /* Union View 
   --slsp-color-primary: #4E4A99;
   --slsp-color-on-primary: #ffffff;
   --slsp-color-primary-shade: #5b5bb5;
@@ -103,16 +103,17 @@
   --slsp-color-secondary-shade: #2d9184;
   --slsp-color-background: #ffffff;
   --slsp-color-on-background: #070059;
+  */
 
-  /* UB Basel View 
-  --slsp-color-primary: #A5D7D2;
-  --slsp-color-on-primary: #14413c;
-  --slsp-color-primary-shade: #D2EBE8;
-  --slsp-color-secondary: #D2EBE8;
+  /* HSG View  */
+  --slsp-color-primary: #00802f;
+  --slsp-color-on-primary: #ffffff;;
+  --slsp-color-primary-shade: #4dbb5a;
+  --slsp-color-secondary: #49cb90;
   --slsp-color-on-secondary: #111111;
-  --slsp-color-secondary-shade: #A5D7D2;
+  --slsp-color-secondary-shade: #49cb90;
   --slsp-color-background: #ffffff;
-  --slsp-color-on-background: #3a3a3a;*/
+  --slsp-color-on-background: #00802f;
 
 
 
