@@ -18,8 +18,8 @@ import { SlspLocationHintComponent } from '../slsp-location-hint/slsp-location-h
 import { SlspLocationLinkComponent } from '../slsp-location-link/slsp-location-link.component';
 import { SlspAddBackdropToPopupsComponent } from "../slsp-add-backdrop-to-popups/slsp-add-backdrop-to-popups.component";
 import { SlspHideRequestbarForExtdsComponent } from "../slsp-hide-requestbar-for-extds/slsp-hide-requestbar-for-extds.component";
-
-
+import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
+import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 
 // Define the map
 export const selectorComponentMap = new Map<string, any>([
@@ -54,6 +54,9 @@ export const selectorComponentMap = new Map<string, any>([
 // this module is for testing purposes - it displays the host component data and the full store in the selected hook
 //['nde-request-form-after', SlspHostcomponentTesterComponent],
 
+// this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
+['nde-requests-after', HsgHostStoreSearchComponent],
+
 // this module adds a link to edit personal details in the personal details view
 ['nde-personal-details-view-bottom', SlspEditPersonalDetailsComponent],
 
@@ -82,7 +85,9 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-app-layout-after', SlspAddBackdropToPopupsComponent],
 
 // this module hides the request bar in the full display for external data sources
-['nde-full-display-container-after', SlspHideRequestbarForExtdsComponent]
+['nde-full-display-container-after', SlspHideRequestbarForExtdsComponent],
+
+['nde-requests-before', HsgOpenurlComponent]
 
 ]);
 

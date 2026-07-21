@@ -36,7 +36,7 @@ export class SlspHideRequestbarForExtdsComponent {
 
   ngOnInit() {
     this.store.subscribe(state => {
-      console.log('FULL STORE, state:', state);
+      //console.log('FULL STORE, state:', state);
     });
 
     // Subscribe to selectedRecordId
@@ -63,10 +63,10 @@ export class SlspHideRequestbarForExtdsComponent {
 
       this.delCat = this.selectedDeliveryEntity?.delivery?.deliveryCategory || [];
       console.log('SLSP Selected Delivery Entity:', this.selectedDeliveryEntity);
-      console.log('SLSP Delivery Category:', this.delCat);
+      //console.log('SLSP Delivery Category:', this.delCat);
 
       this.availability = this.selectedDeliveryEntity?.delivery?.availability || [];
-      console.log('SLSP Availability:', this.availability);
+      //console.log('SLSP Availability:', this.availability);
 
       this.applyDebugBorder(this.hasExtNotRestrictedAvailability());
     }
