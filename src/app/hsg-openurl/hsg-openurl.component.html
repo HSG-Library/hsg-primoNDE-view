@@ -1,4 +1,7 @@
-<div *ngIf="showText$ | async" >
-    <p>Leider wurde die gewünschte Ressource in unserem Bestand nicht gefunden. Folgende Möglichkeiten stehen Ihnen ergänzend zur Verfügung:</p>
+<div *ngIf="showText$ | async" class="hsg-openurl-container" >
+        <p>{{'hsg.openurl.text' | translate}}</p>
+        <a *ngIf="isBookOrUnknown$ | async" href="{{ 'hsg.openurl.link.interlib' | translate }}" target="_blank" rel="noopener noreferrer">{{'hsg.openurl.linkText.interlib' | translate}} <br></a>
+        <a *ngIf="isJournalOrUnknown$ | async" href="{{ 'hsg.openurl.link.journal' | translate }}" target="_blank" rel="noopener noreferrer">{{'hsg.openurl.linkText.journal' | translate}} <br></a>
 </div>
 
+    
