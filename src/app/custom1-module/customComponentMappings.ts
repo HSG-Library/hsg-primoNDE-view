@@ -54,9 +54,6 @@ export const selectorComponentMap = new Map<string, any>([
 // this module is for testing purposes - it displays the host component data and the full store in the selected hook
 //['nde-request-form-after', SlspHostcomponentTesterComponent],
 
-// this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
-['nde-requests-after', HsgHostStoreSearchComponent],
-
 // this module adds a link to edit personal details in the personal details view
 ['nde-personal-details-view-bottom', SlspEditPersonalDetailsComponent],
 
@@ -87,7 +84,10 @@ export const selectorComponentMap = new Map<string, any>([
 // this module hides the request bar in the full display for external data sources
 ['nde-full-display-container-after', SlspHideRequestbarForExtdsComponent],
 
-['nde-requests-before', HsgOpenurlComponent]
+['nde-requests-before', HsgOpenurlComponent],
+
+// this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
+['nde-requests-after', HsgHostStoreSearchComponent]
 
 ]);
 
