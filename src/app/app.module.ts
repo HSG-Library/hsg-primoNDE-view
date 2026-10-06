@@ -8,6 +8,8 @@ import {TranslateModule} from "@ngx-translate/core";
 import { CommonModule } from '@angular/common';
 import { AutoAssetSrcDirective } from './services/auto-asset-src.directive';
 import {SHELL_ROUTER} from "./injection-tokens";
+import { provideHttpClient } from '@angular/common/http';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 
 
@@ -21,9 +23,14 @@ export const AppModule = ({providers, shellRouter}: {providers:any, shellRouter:
     imports: [
       BrowserModule,
       CommonModule,
+      BrowserAnimationsModule,
       TranslateModule.forRoot({})
     ],
-    providers: [...providers, {provide: SHELL_ROUTER, useValue: shellRouter}],
+    providers: [
+      ...providers, 
+      {provide: SHELL_ROUTER, useValue: shellRouter},
+      provideHttpClient()
+    ],
     bootstrap: []
   })
   class AppModule implements DoBootstrap{

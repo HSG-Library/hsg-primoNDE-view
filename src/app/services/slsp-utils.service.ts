@@ -48,9 +48,9 @@ export class SlspUtilsService {
       });
       return div.innerHTML;
     }
-    catch (err: unknown) {
+    catch (error: unknown) {
       console.error('**SLSP** : SlspUtilsService.sanitizeHtml()');
-      console.error(err);
+      console.error(error);
       return null;
     }
   }

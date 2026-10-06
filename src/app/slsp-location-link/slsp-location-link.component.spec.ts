@@ -169,4 +169,67 @@ describe('SlspLocationLinkComponent', () => {
 
     expect(console.error).toHaveBeenCalled();
   });
+
+
+  it('emits nothing when sanitizeHtml returns null', () => {
+    component.hostComponent = {
+      location: {
+        libraryCode: 'E01',
+        subLocationCode: 'AETH',
+        mainLocation: 'ETH Archiv'
+      }
+    };
+
+    translateMock.stream.and.returnValue(of('raw-link'));
+    utilsMock.sanitizeHtml.and.returnValue(null);
+
+    let emitCount = 0;
+    component.link$.subscribe(() => emitCount++);
+
+    // filter(!!text) removes null, so the observable should not emit
+    expect(emitCount).toBe(0);
+  });
+
+
+  it('uses empty strings for missing libraryCode and subLocationCode', () => {
+    component.hostComponent = {
+      location: { mainLocation: 'Unknown Library' }
+    };
+
+    translateMock.stream.and.callFake((key: string) => {
+      if (key === 'slsp.locationLink..') return of('slsp.locationLink..');
+      if (key === 'slsp.locationLink.') return of('slsp.locationLink.');
+      if (key === 'slsp.locationLink.default') {
+        return of('<a href="https://registration.slsp.ch" target="_blank">Unknown Library</a>');
+      }
+      return of(null);
+    });
+    utilsMock.sanitizeHtml.and.callFake((value: string) => value);
+
+    component.link$.subscribe();
+
+    expect(component.libraryCode).toBe('');
+    expect(component.subLocationCode).toBe('');
+    expect(component.mainLocation).toBe('Unknown Library');
+  });
+
+
+  it('does not extend aria-label for links not opening in a new window', () => {
+    component.hostComponent = {
+      location: {
+        libraryCode: 'E01',
+        subLocationCode: 'AETH',
+        mainLocation: 'ETH Main'
+      }
+    };
+
+    translateMock.stream.and.returnValue(of('<a href="https://example.org">Library</a>'));
+    translateMock.get.and.returnValue(of('(opens in a new window)'));
+    utilsMock.sanitizeHtml.and.callFake((value: string) => value);
+
+    let emitted: string | null | undefined;
+    component.link$.subscribe((value) => (emitted = value as string));
+
+    expect(emitted as string).not.toContain('aria-label');
+  });
 });

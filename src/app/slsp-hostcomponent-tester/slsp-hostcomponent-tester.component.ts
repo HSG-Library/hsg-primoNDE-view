@@ -40,6 +40,9 @@ export class SlspHostcomponentTesterComponent {
 
   ngOnInit() {
     console.log('HOST COMPONENT:', this.hostComponent);
+    console.log('HOST COMPONENT fullViewService.fullServiceMtToFullServiceSectionMap:', this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"]);
+
+   // this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"] = '';
                             
     // console.log('source format:', this.hostComponent.searchResult.pnx.control.sourceformat);
     // console.log('source system:', this.hostComponent.searchResult.pnx.control.sourcesystem);
@@ -71,4 +74,3 @@ export class SlspHostcomponentTesterComponent {
     //console.log('Label Element:', labelElement);
   }
 }
-

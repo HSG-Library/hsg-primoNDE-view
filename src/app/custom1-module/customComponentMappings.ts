@@ -18,6 +18,10 @@ import { SlspLocationHintComponent } from '../slsp-location-hint/slsp-location-h
 import { SlspLocationLinkComponent } from '../slsp-location-link/slsp-location-link.component';
 import { SlspAddBackdropToPopupsComponent } from "../slsp-add-backdrop-to-popups/slsp-add-backdrop-to-popups.component";
 import { SlspHideRequestbarForExtdsComponent } from "../slsp-hide-requestbar-for-extds/slsp-hide-requestbar-for-extds.component";
+import { SlspTopbarMessageComponent } from '../slsp-topbar-message/slsp-topbar-message.component';
+import { SlspOnlineButtonComponent } from '../slsp-online-button/slsp-online-button.component';
+//import { SlspExternalSearchComponent } from '../slsp-external-search/slsp-external-search.component';
+//import { SlspChangeAvailabilityLineComponent } from '../slsp-change-availability-line/slsp-change-availability-line.component';
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 
@@ -52,7 +56,7 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-requests-after', SlspRequestSectionArrangementComponent],
 
 // this module is for testing purposes - it displays the host component data and the full store in the selected hook
-//['nde-request-form-after', SlspHostcomponentTesterComponent],
+//['nde-full-display-container-after', SlspHostcomponentTesterComponent],
 
 // this module adds a link to edit personal details in the personal details view
 ['nde-personal-details-view-bottom', SlspEditPersonalDetailsComponent],
@@ -82,7 +86,19 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-app-layout-after', SlspAddBackdropToPopupsComponent],
 
 // this module hides the request bar in the full display for external data sources
-['nde-full-display-container-after', SlspHideRequestbarForExtdsComponent],
+['nde-full-display-container-before', SlspHideRequestbarForExtdsComponent],
+
+// creates a topbar message for NZ or IZ
+['nde-app-layout-before',SlspTopbarMessageComponent],
+
+// creates direct online links to online resources
+['nde-online-availability-before', SlspOnlineButtonComponent],
+
+// changes availability line, if only other institutions serve online or print
+// ['nde-record-availability-bottom',SlspChangeAvailabilityLineComponent],
+
+// integrates external search options: Open Knowledge Map, Open Data Navigator etc
+//['nde-expand-options-top', SlspExternalSearchComponent],
 
 ['nde-requests-before', HsgOpenurlComponent],
 

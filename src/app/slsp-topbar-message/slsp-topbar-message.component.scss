@@ -1,0 +1,25 @@
+.slsp-topbar-message-container {
+    text-align: center;
+    max-width: 100%;    
+    padding: .5rem;
+    border-bottom: 1px solid #ccc;  
+    background-color: var(--slsp-color-secondary);
+    color: var(--slsp-color-on-secondary);
+}
+.slsp-topbar-message-container a {
+    color: var(--sys-primary);
+}
+.slsp-topbar-message-container a:focus, .slsp-topbar-message-container a:hover {
+    text-decoration: underline;
+}
+#slspTopbarHeading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

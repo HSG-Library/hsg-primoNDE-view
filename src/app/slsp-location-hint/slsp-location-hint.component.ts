@@ -53,7 +53,7 @@ export class SlspLocationHintComponent implements AfterViewInit {
   ngAfterViewInit(): void {
 
     // do it inside ngAfterViewInit because we need to make sure that the view is initialized and the hint element is available for moving.
-    // If we do it only inside the hint$ observable (outside of ), there is a chance that the hint is emitted before the view is initialized,
+    // If we do it only inside the hint$ observable (outside of afterViewInit), there is a chance that the hint is emitted before the view is initialized,
     // which would cause the moveHintIfReady function to not find the hint element and thus not move it.
     this.hint$ = defer(() => {
       if (!this.hostComponent?.location) return of(null);

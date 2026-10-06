@@ -1,5 +1,6 @@
 // Various locations or libraries have links to their own CMS pages.
-// If there are no corresponding pages in the codetable, the SLSP Registry is used.
+// If there are no corresponding pages in the codetable, 
+// the SLSP Registry is used.
 
 import { AfterViewInit, Component, Input, ViewEncapsulation } from '@angular/core';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
@@ -40,6 +41,7 @@ export class SlspLocationLinkComponent implements AfterViewInit {
     this.subLocationCode = this.hostComponent.location.subLocationCode ?? '';
     this.libraryCode = this.hostComponent.location.libraryCode ?? '';
     this.mainLocation = this.hostComponent.location.mainLocation ?? '';
+
     return this.getLink()
     .pipe(
       map(text => this.slspUtilsService.sanitizeHtml(text)),
@@ -61,7 +63,7 @@ export class SlspLocationLinkComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
     // Expand location container
-    this.hostComponent.expanded = true;
+    //this.hostComponent.expanded = true;
   }
   
   
@@ -111,44 +113,9 @@ export class SlspLocationLinkComponent implements AfterViewInit {
       return wrapper.innerHTML;
     } catch (err) {
       console.error('**SLSP** : SlspLocationLinkComponent.addAriaLabel', err);
+      console.error(err);
       return text;
     }
   }
 
 }
-
-/*
-slsp.locationLink.default
-<a href="https://registration.slsp.ch/libraries?search={{code}}" target="_blank">{{libraryName}}</a>
-
-slsp.locationLink.E01
-<a href="https://library.ethz.ch/standorte-und-medien/standorte-und-oeffnungszeiten/lesesaal.html" target="_blank" >ETH-Bibliothek<a>
-
-slsp.locationLink.E03
-<a href="https://library.ethz.ch/standorte-und-medien/standorte-und-oeffnungszeiten/baubibliothek.html" target="_blank" >Baubibliothek<a>
-
-slsp.locationLink.E06.E06LI
-<a href="https://lit.ethz.ch/die-gruppe/wie-sie-uns-finden.html" target="_blank">Professur für Literatur- und Kulturwissenschaft</a>
-
-slsp.locationLink.E06.E06EQ
-<a href="https://ethz.ch/staffnet/de/anstellung-und-arbeit/arbeitsumfeld/diversity.html" target="_blank">ETH Diversity</a>
-
-slsp.locationLink.E33
-<a href="https://infozentrum.ethz.ch/" target="_blank" >ETH Infozentrum Chemie Biologie Pharmazie<a>
-<a href="https://infozentrum.ethz.ch/en/" target="_blank" >ETH Infozentrum Chemie Biologie Pharmazie<a>
-
-slsp.locationLink.AETH
-<a href="https://library.ethz.ch/archivieren-und-digitalisieren/archivieren/hochschularchiv-der-eth-zuerich.html" target="_blank" >Hochschularchiv der ETH Zürich<a>
-<a href="https://library.ethz.ch/en/archiving-and-digitising/archiving/eth-zurich-university-archives.html" target="_blank" >ETH Zurich University Archives<a>
-
-
-slsp.locationLink.E73.E73MF
-<a href="https://library.ethz.ch/standorte-und-medien/standorte-und-oeffnungszeiten/max-frisch-archiv.html" target="_blank" >ETH Max Frisch-Archiv<a>
-<a href="https://library.ethz.ch/en/standorte-und-medien/standorte-und-oeffnungszeiten/max-frisch-archiv.html" target="_blank" >ETH Max Frisch-Archiv<a>
-
-slsp.locationLink.E73.E73BI
-<a href="https://library.ethz.ch/standorte-und-medien/standorte-und-oeffnungszeiten/thomas-mann-archiv.html" target="_blank" >ETH Thomas-Mann-Archiv<a>
-<a href="https://library.ethz.ch/en/standorte-und-medien/standorte-und-oeffnungszeiten/thomas-mann-archiv.html" target="_blank" >ETH Thomas-Mann-Archiv<a>
-
-
-*/
