@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
 import { By } from '@angular/platform-browser';
 import { SlspOnlineButtonComponent } from './slsp-online-button.component';
 import { SHELL_ROUTER } from 'src/app/injection-tokens';
 import { provideMockStore, MockStore } from '@ngrx/store/testing';
-import { firstValueFrom, of } from 'rxjs';
+import { firstValueFrom, of, take, throwError } from 'rxjs';
 import { Subject } from 'rxjs';
 
 describe('SlspOnlineButtonComponent', () => {
@@ -12,17 +13,29 @@ describe('SlspOnlineButtonComponent', () => {
   let fixture: ComponentFixture<SlspOnlineButtonComponent>;
   let store: MockStore;
   let routerSpy: jasmine.SpyObj<Router>;
+  let translateSpy: jasmine.SpyObj<TranslateService>;
 
   beforeEach(async () => {
     routerSpy = jasmine.createSpyObj<Router>('Router', ['parseUrl', 'navigateByUrl'], {
       url: '/search?foo=bar'
     });
     routerSpy.parseUrl.and.returnValue({ queryParams: { foo: 'bar' } } as any);
+    translateSpy = jasmine.createSpyObj<TranslateService>('TranslateService', ['stream']);
+    translateSpy.stream.and.callFake((key: string) => of(key));
 
     await TestBed.configureTestingModule({
       imports: [SlspOnlineButtonComponent],
       providers: [
-        provideMockStore({}),
+        provideMockStore({
+          initialState: {
+            viewConfig: {
+              config: {
+                ndeAddons: null
+              }
+            }
+          }
+        }),
+        { provide: TranslateService, useValue: translateSpy },
         { provide: SHELL_ROUTER, useValue: routerSpy }
       ]
     }).compileComponents();
@@ -40,8 +53,8 @@ describe('SlspOnlineButtonComponent', () => {
 
   it('renders no online button when OOTB Quicklinks exists (viewModel$ has online links)', async () => {
     component.hostComponent = { viewModel$: of({ onlineLinks: [{}] }) } as any;
-    // Mock Store selectors to return empty objects
-    store.overrideSelector(jasmine.any(Function), {});
+    spyOn(component, 'getRecord$').and.returnValue(of({ pnx: {} } as any));
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(of({ delivery: {} } as any));
     spyOn<any>(component, 'hideOOTBOnlineButton');
     spyOn<any>(component, 'observeLibkeyAppearance');
     const result = await firstValueFrom(component.links$);
@@ -51,17 +64,18 @@ describe('SlspOnlineButtonComponent', () => {
 
   it('renders no online button for Alma-D delivery category', async () => {
     component.hostComponent = { viewModel$: of(null) } as any;
-    // Mock Store selectors for record and delivery entity
-    store.overrideSelector(jasmine.any(Function), {
+    spyOn(component, 'getRecord$').and.returnValue(of({
       pnx: {
         control: { recordid: ['99120192274305503'] },
         links: { linktorsrcadditional: ['$$Uhttp://example.test$$Ddesc'] }
-      },
+      }
+    } as any));
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(of({
       delivery: {
         deliveryCategory: ['Alma-D'],
         electronicServices: [{ serviceUrl: 'https://service.test' }]
       }
-    });
+    } as any));
 
     const result = await firstValueFrom(component.links$);
     expect(result).toEqual([]);
@@ -75,16 +89,18 @@ describe('SlspOnlineButtonComponent', () => {
 
   it('renders no online button for Library Stack links', async () => {
     component.hostComponent = { viewModel$: of(null) } as any;
-    store.overrideSelector(jasmine.any(Function), {
+    spyOn(component, 'getRecord$').and.returnValue(of({
       pnx: {
         control: { recordid: ['cdi_librarystack_primary_159090'] },
         links: { linktorsrcadditional: ['$$Uhttp://example.test$$Ddesc'] }
-      },
+      }
+    } as any));
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(of({
       delivery: {
         link: [{ linkURL: 'https://www.librarystack.org/item/159090' }],
         electronicServices: [{ serviceUrl: 'https://service.test' }]
       }
-    });
+    } as any));
 
     const result = await firstValueFrom(component.links$);
     expect(result).toEqual([]);
@@ -98,10 +114,12 @@ describe('SlspOnlineButtonComponent', () => {
 
   it('check first electronic services and adds fullview viewIt link', async () => {
     component.hostComponent = { viewModel$: of(null) } as any;
-    store.overrideSelector(jasmine.any(Function), {
-      pnx: { control: { recordid: ['doc123'] } },
+    spyOn(component, 'getRecord$').and.returnValue(of({
+      pnx: { control: { recordid: ['doc123'] } }
+    } as any));
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(of({
       delivery: { electronicServices: [{ serviceUrl: 'https://service.test', ilsApiId: 'alma_123' }] }
-    });
+    } as any));
     spyOn<any>(component, 'hideOOTBOnlineButton');
     spyOn<any>(component, 'observeLibkeyAppearance');
     const result = await firstValueFrom(component.links$);
@@ -114,13 +132,15 @@ describe('SlspOnlineButtonComponent', () => {
 
   it('uses linktorsrcadditional when no electronic services exist', async () => {
     component.hostComponent = { viewModel$: of(null) } as any;
-    store.overrideSelector(jasmine.any(Function), {
+    spyOn(component, 'getRecord$').and.returnValue(of({
       pnx: {
         control: { recordid: ['doc123'] },
         links: { linktorsrcadditional: ['$$Uhttp://example.test$$Ddesc'] }
-      },
+      }
+    } as any));
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(of({
       delivery: { electronicServices: [] }
-    });
+    } as any));
     spyOn<any>(component, 'hideOOTBOnlineButton');
     spyOn<any>(component, 'observeLibkeyAppearance');
     const result = await firstValueFrom(component.links$);
@@ -130,10 +150,12 @@ describe('SlspOnlineButtonComponent', () => {
 
   it('does not add ViewIt link when docid is missing', async () => {
     component.hostComponent = { viewModel$: of(null) } as any;
-    store.overrideSelector(jasmine.any(Function), {
-      pnx: { control: { recordid: [] } },
+    spyOn(component, 'getRecord$').and.returnValue(of({
+      pnx: { control: { recordid: [] } }
+    } as any));
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(of({
       delivery: { electronicServices: [{ serviceUrl: 'https://service.test', ilsApiId: 'alma_123' }] }
-    });
+    } as any));
     spyOn<any>(component, 'hideOOTBOnlineButton');
     spyOn<any>(component, 'observeLibkeyAppearance');
     const result = await firstValueFrom(component.links$);
@@ -144,10 +166,12 @@ describe('SlspOnlineButtonComponent', () => {
 
   it('renders online button', async () => {
     component.hostComponent = { viewModel$: of(null) } as any;
-    store.overrideSelector(jasmine.any(Function), {
-      pnx: { control: { recordid: ['doc123'] } },
+    spyOn(component, 'getRecord$').and.returnValue(of({
+      pnx: { control: { recordid: ['doc123'] } }
+    } as any));
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(of({
       delivery: { electronicServices: [{ serviceUrl: 'https://service.test', ilsApiId: 'alma_123' }] }
-    });
+    } as any));
     spyOn<any>(component, 'hideOOTBOnlineButton');
     spyOn<any>(component, 'observeLibkeyAppearance');
     fixture.detectChanges();
@@ -168,7 +192,7 @@ describe('SlspOnlineButtonComponent', () => {
     expect(mainButton).toBeTruthy();
     expect(expandButton).toBeTruthy();
     expect(mainButtonText.trim())
-      .toContain('eth.onlineButton.linkText');
+      .toContain('slsp.onlineButton.linkText');
   });
 
   it('navigates for ViewIt links by navigateByUrl', () => {
@@ -186,10 +210,8 @@ describe('SlspOnlineButtonComponent', () => {
     const deliveryA$ = new Subject<any>();
     const recordB$ = new Subject<any>();
     const deliveryB$ = new Subject<any>();
-    // Simuliere dynamische Selektoren
-    let currentRecord$ = recordA$;
-    let currentDelivery$ = deliveryA$;
-    store.overrideSelector(jasmine.any(Function), {});
+    spyOn(component, 'getRecord$').and.callFake((host: any) => host?.id === 'B' ? recordB$ : recordA$);
+    spyOn(component, 'getDeliveryEntity$').and.callFake((host: any) => host?.id === 'B' ? deliveryB$ : deliveryA$);
     spyOn<any>(component, 'hideOOTBOnlineButton');
     const results: any[] = [];
     component.links$.pipe(take(2)).subscribe(value => {
@@ -220,7 +242,8 @@ describe('SlspOnlineButtonComponent', () => {
     const record$ = new Subject<any>();
     const delivery$ = new Subject<any>();
 
-    store.overrideSelector(jasmine.any(Function), {});
+    spyOn(component, 'getRecord$').and.returnValue(record$ as any);
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(delivery$ as any);
     spyOn<any>(component, 'hideOOTBOnlineButton');
     const results: any[] = [];
     component.links$.pipe(take(2)).subscribe(value => {
@@ -249,8 +272,8 @@ describe('SlspOnlineButtonComponent', () => {
 
   it('logs sync errors and returns empty list when stream fails', (done) => {
     const consoleErrorSpy = spyOn(console, 'error');
-    store.getRecord$.and.returnValue(throwError(() => new Error('boom')));
-    store.getDeliveryEntity$.and.returnValue(of({} as any));
+    spyOn(component, 'getRecord$').and.returnValue(throwError(() => new Error('boom')));
+    spyOn(component, 'getDeliveryEntity$').and.returnValue(of({} as any));
 
     component.hostComponent = { viewModel$: of(null) } as any;
 

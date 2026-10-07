@@ -39,11 +39,12 @@ export class SlspHostcomponentTesterComponent {
   @Input() hostComponent!: any;
 
   ngOnInit() {
-    console.log('HOST COMPONENT:', this.hostComponent);
-    console.log('HOST COMPONENT fullViewService.fullServiceMtToFullServiceSectionMap:', this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"]);
+    //console.log('HOST COMPONENT:', this.hostComponent);
+   //console.log('HOST COMPONENT:', this.hostComponent.landingSvc.assetPath.dashedVid);
+    //console.log('HOST COMPONENT fullViewService.fullServiceMtToFullServiceSectionMap:', this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"]);
 
-   // this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"] = '';
-                            
+    // this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"] = '';
+
     // console.log('source format:', this.hostComponent.searchResult.pnx.control.sourceformat);
     // console.log('source system:', this.hostComponent.searchResult.pnx.control.sourcesystem);
     // console.log('display source:', this.hostComponent.searchResult.pnx.display.source);
@@ -56,13 +57,14 @@ export class SlspHostcomponentTesterComponent {
     //   this.isLoggedIn$.subscribe(value =>
     //   console.log('isLoggedIn (Observable):', value)
     // );
-    //   this.isRefined$.subscribe(value =>
-    //   console.log('isRefined (Observable):', value)
+      //this.isRefined$.subscribe(value =>
+      //console.log('isRefined (Observable):', value)
     // );
 
     this.store.subscribe(state => {
       console.log('FULL STORE, state:', state);
       console.log('FULL STORE, refined:', state["ngrs-general"].refined);
+      console.log('FULL STORE, offerInformation:', state["ngrs-general"].chosenOfferInformation.offerInformation);
 
 
       //state.viewConfig.config.customization.libraryLogo = 'custom/MOCKINST-MOCKVID/assets/images/library-logo-neg.png';

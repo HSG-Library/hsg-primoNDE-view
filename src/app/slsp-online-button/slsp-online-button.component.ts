@@ -44,7 +44,8 @@ import { Component,
   DestroyRef,
   ElementRef,
   inject,
-  Input
+  Input,
+  ViewEncapsulation
 } from '@angular/core';
 import {
   Observable,
@@ -158,6 +159,7 @@ const selectFullDisplayDeliveryEntities = createSelector(selectFullDisplayRecord
 @Component({
   selector: 'custom-slsp-online-button',
   standalone: true,
+  encapsulation: ViewEncapsulation.None,  
   imports: [
     CommonModule,
     TranslateModule,

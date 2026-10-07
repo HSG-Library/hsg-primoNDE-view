@@ -19,6 +19,14 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
   public requestFormType: boolean = false;
   public chosenRadioButton: string | null = null;
   public podId: string | null = null;
+  public tileType: string | null = null;
+  public addressName: string | null = null;
+  public addressStreet: string | null = null;
+  public addressCountry: string | null = null;
+  public addressZip: string | null = null;
+  public addressCity: string | null = null;
+  
+  
 
   public relevantPodIds: string[] = [
     '452084165700000041',
@@ -30,13 +38,15 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
   ];
 
   private pickupMoved = false;
+  private appliedFormTypeClass: string | null = null;
+  private appliedTileTypeClass: string | null = null;
 
   constructor(private el: ElementRef, private renderer: Renderer2) { }
 
   ngOnInit() {
-     //console.log('HOST COMPONENT:', this.hostComponent);
-     //console.log('HOST COMPONENT formType:', this.hostComponent?.formType);
-   
+    //console.log('HOST COMPONENT:', this.hostComponent);
+    //console.log('HOST COMPONENT formType:', this.hostComponent?.formType);
+
     this.requestFormType = this.hostComponent?.formType === 'RapidoPhysicalRequest';
 
     this.store.subscribe(state => {
@@ -44,13 +54,31 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
       const chosenPickupInfo = ngrsGeneral?.chosenPickupInformation;
       const pickupInfo = chosenPickupInfo?.pickupInformation;
       const offerInfo = ngrsGeneral?.chosenOfferInformation?.offerInformation;
+      const tileType = ngrsGeneral?.chosenOfferInformation?.tileType;
+      const addressName = state?.user.decodedJwt.displayName;
+      const addressStreet = state?.account?.personalDetails?.address1?.value;
+      const addressCountry = state?.account?.personalDetails?.country?.value;
+      const addressZip = state?.account?.personalDetails?.zip?.value;
+      const addressCity = state?.account?.personalDetails?.city?.value;
 
       this.chosenRadioButton = chosenPickupInfo?.chosenPlaceRadio ?? null;
       this.institutionName = pickupInfo?.institutionName ?? null;
       this.libraryName = pickupInfo?.libraryName ?? null;
       this.podId = offerInfo?.podId ?? null;
+      this.tileType = tileType ?? null;
+      this.addressName = addressName ?? null;
+      this.addressStreet = addressStreet ?? null;
+      this.addressCountry = addressCountry ?? null;
+      this.addressZip = addressZip ?? null;
+      this.addressCity = addressCity ?? null;
+      
+      // console.log('FULL STORE, state:', state);
+      // console.log('FULL STORE, addressName:', addressName);
+      // console.log('FULL STORE, addressStreet:', addressStreet);
+      // console.log('FULL STORE, addressCountry:', addressCountry);
+      // console.log('FULL STORE, addressZip:', addressZip);
+      // console.log('FULL STORE, addressCity:', addressCity);
 
-       //console.log('FULL STORE, state:', state);
 
 
       // exchange supply time value 24 to a visual separator
@@ -61,24 +89,79 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
   }
 
   ngAfterViewInit() {
+    this.applyFormTypeClass();
     // Optional: initialer Versuch, falls das h2 schon da ist
     this.tryMovePickupDivs();
   }
 
   ngDoCheck() {
+    this.applyFormTypeClass();
     if (!this.pickupMoved) {
       this.tryMovePickupDivs();
     }
   }
 
+  private applyFormTypeClass() {
+    const baseRequestForm = document.querySelector('nde-base-request-form');
+
+    if (!baseRequestForm) {
+      return;
+    }
+
+    const formType = this.hostComponent?.formType;
+    const normalizedFormType = typeof formType === 'string' ? formType.trim() : '';
+    const normalizedTileType = typeof this.tileType === 'string' ? this.tileType.trim() : '';
+
+    if (this.appliedFormTypeClass) {
+      this.renderer.removeClass(baseRequestForm, this.appliedFormTypeClass);
+      this.appliedFormTypeClass = null;
+    }
+
+    if (this.appliedTileTypeClass) {
+      this.renderer.removeClass(baseRequestForm, this.appliedTileTypeClass);
+      this.appliedTileTypeClass = null;
+    }
+
+    if (!normalizedFormType) {
+      if (normalizedTileType) {
+        this.renderer.addClass(baseRequestForm, normalizedTileType);
+        this.appliedTileTypeClass = normalizedTileType;
+      }
+      return;
+    }
+
+    this.renderer.addClass(baseRequestForm, normalizedFormType);
+    this.appliedFormTypeClass = normalizedFormType;
+
+    if (!normalizedTileType) {
+      return;
+    }
+
+    this.renderer.addClass(baseRequestForm, normalizedTileType);
+    this.appliedTileTypeClass = normalizedTileType;
+  }
+
   private tryMovePickupDivs() {
+    const formlyForm = document.querySelector('formly-form.rapido-request-form') ?? document.querySelector('formly-form');
     const h2 = document.querySelector('.rapido-request-description');
     const pickupDivs = this.el.nativeElement.querySelectorAll('.slsp-pickup');
-    if (h2 && pickupDivs.length) {
-      pickupDivs.forEach((div: HTMLElement) => {
-        h2.parentNode?.insertBefore(div, h2.nextSibling);
-      });
-      this.pickupMoved = true; // Nur einmal verschieben!
+
+    if (!formlyForm || !h2 || !pickupDivs.length || !formlyForm.parentNode) {
+      return;
     }
+
+    // Place both blocks directly after <formly-form> in stable order.
+    const parent = formlyForm.parentNode;
+    let anchor = formlyForm.nextSibling;
+
+    parent.insertBefore(h2, anchor);
+    anchor = h2.nextSibling;
+
+    pickupDivs.forEach((div: HTMLElement) => {
+      parent.insertBefore(div, anchor);
+      anchor = div.nextSibling;
+    });
+
+    this.pickupMoved = true; // Nur einmal verschieben, wenn beide Blöcke gesetzt sind.
   }
 }

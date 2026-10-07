@@ -41,7 +41,7 @@ export class SlspHideRequestbarForExtdsComponent {
     //this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"] ='';
 
     this.store.subscribe(state => {
-      //console.log('FULL STORE, state:', state);
+      // console.log('FULL STORE, state:', state);
     });
 
     // Subscribe to selectedRecordId

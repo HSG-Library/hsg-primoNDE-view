@@ -1,19 +1,39 @@
-import {PROXY_TARGET} from "./proxy.const.mjs";
-import {customizationConfigOverride} from "./customization_config_override.mjs";
-import {deepMerge} from "./proxy-utils.mjs";
-
-
-
-
-
-
+import { PROXY_TARGET } from "./proxy.const.mjs";
+import { customizationConfigOverride } from "./customization_config_override.mjs";
+import { deepMerge } from "./proxy-utils.mjs";
 const proxyRules = [
+  {
+    // Since the June 2026 release the NDE shell no longer bounces the browser
+    // to the real Primo host before starting the SAML flow. suprimaExtLogin
+    // creates the login session (JSESSIONID) in its response, so when it is
+    // served through localhost the session cookie is scoped to localhost and
+    // the SAML ACS (/mng/pdsHandleLogin) on the real host cannot correlate the
+    // login -> /mng/errorLogin. Redirecting the browser to the real host here
+    // restores the pre-June behavior (and matches what Primo VE still does).
+    context: ["/primaws/suprimaExtLogin"],
+    target: PROXY_TARGET,
+    changeOrigin: true,
+    followRedirects: true,
+    onProxyReq(_proxyReq, req, res) {
+      res.writeHead(302, { location: PROXY_TARGET + req.url });
+    },
+  },
+  {
+    context: [
+      '/nde/custom/41SLSP_HSG/**'
+    ],
+    target: PROXY_TARGET,
+    secure: true,
+    changeOrigin: true,
+    logLevel: 'debug',
+  },
   {
     context: [
       '/custom/*/assets',
       '/custom/*/assets/**',
       '/nde/custom/*/assets',
-      '/nde/custom/*/assets/**'
+      '/nde/custom/*/assets/**',
+      '!/nde/custom/41SLSP_HSG/**'
     ],
     target: 'not-needed',
     router: (req) => `${req.protocol}://${req.get('host')}`,
@@ -21,6 +41,16 @@ const proxyRules = [
     logLevel: 'debug',
     pathRewrite: (path) =>
       path.replace(/^\/(?:nde\/)?custom\/[^/]+\/assets\/?/, '/assets/'),
+  },
+  {
+    context: [
+      '/nde/custom/*/CENTRAL_CODE.txt',
+      '!/nde/custom/41SLSP_HSG/**'
+    ],
+    target: PROXY_TARGET,
+    secure: true,
+    changeOrigin: true,
+    logLevel: 'debug',
   },
   {
     context: ['/primaws/rest/pub/configuration/vid/'],
@@ -49,19 +79,18 @@ const proxyRules = [
   },
   {
     context: [
-      '/nde/custom/**'
+      '/nde/custom/**',
+      '!/nde/custom/41SLSP_HSG/**'
     ],
     target: 'not-needed',
     router: (req) => {
       const url = `${req.protocol}://${req.get('host')}`
       console.log(url);
       return url;
-
     },
     secure: true,
     logLevel: 'debug',
     pathRewrite: { '^/nde/custom/.*/': '' },
-
   },
   {
     context: [
@@ -71,10 +100,6 @@ const proxyRules = [
     secure: true,
     changeOrigin: true,
     logLevel: 'debug',
-
   }
 ];
-
-
-
 export default proxyRules;
