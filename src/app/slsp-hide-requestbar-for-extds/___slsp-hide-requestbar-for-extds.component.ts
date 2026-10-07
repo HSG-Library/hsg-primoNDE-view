@@ -32,14 +32,16 @@ export class SlspHideRequestbarForExtdsComponent {
 
   public delCat: any[] = [];
   public availability: any[] = [];
+  private readonly debugTargetId = 'nde.request.title';
 
    @Input() hostComponent!: any;
 
   ngOnInit() {
-    console.log('HOST COMPONENT:', this.hostComponent);
+
+    //this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"] ='';
 
     this.store.subscribe(state => {
-      console.log('FULL STORE, state:', state);
+     console.log('FULL STORE, state:', state);
     });
 
     // Subscribe to selectedRecordId
@@ -71,14 +73,7 @@ export class SlspHideRequestbarForExtdsComponent {
       this.availability = this.selectedDeliveryEntity?.delivery?.availability || [];
       console.log('SLSP Availability:', this.availability);
 
-      const requestTitleMap = this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap;
-      if (this.hasExtNotRestrictedAvailability()) {
-        requestTitleMap["nde.request.title"] = '';
-      } else if (requestTitleMap["nde.request.title"] !== 'requests') {
-        requestTitleMap["nde.request.title"] = 'requests';
-      }
-
-      // this.applyDebugBorder(this.hasExtNotRestrictedAvailability());
+      this.applyDebugBorder(this.hasExtNotRestrictedAvailability());
     }
   }
 
@@ -106,5 +101,12 @@ export class SlspHideRequestbarForExtdsComponent {
     return false;
   }
 
-  
+  private applyDebugBorder(shouldShow: boolean): void {
+    const target = document.getElementById(this.debugTargetId);
+    if (!target) {
+      return;
+    }
+
+    target.style.border = shouldShow ? '1px solid red' : '';
+  }
 }

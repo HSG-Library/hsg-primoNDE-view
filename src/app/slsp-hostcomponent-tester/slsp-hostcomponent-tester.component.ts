@@ -38,9 +38,35 @@ export class SlspHostcomponentTesterComponent {
 
   @Input() hostComponent!: any;
 
-  ngOnInit() {
-    //console.log('HOST COMPONENT:', this.hostComponent);
-   //console.log('HOST COMPONENT:', this.hostComponent.landingSvc.assetPath.dashedVid);
+   ngOnInit() {
+    console.log('HOST COMPONENT:', this.hostComponent);
+/*
+    const f = this.hostComponent?.field;
+    if (!f || f.key !== 'volume') return;
+
+    const parentKeys = Array.isArray(f.parent?.fieldGroup)
+      ? f.parent.fieldGroup.map((x: any) => x?.key).filter(Boolean)
+      : [];
+
+    console.log('VOLUME_DEBUG', {
+      key: f.key,
+      type: f.type,
+      requestType: f.props?.requestType,
+      validatorsKeys: f.validators ? Object.keys(f.validators) : [],
+      hasFieldNeedsRefine: !!f.validators?.fieldNeedsRefine,
+      fieldNeedsRefineShape: typeof f.validators?.fieldNeedsRefine,
+      asyncValidatorsKeys: f.asyncValidators ? Object.keys(f.asyncValidators) : [],
+      validationKeys: f.validation ? Object.keys(f.validation) : [],
+      controlValue: f.formControl?.value,
+      controlErrors: f.formControl?.errors,
+      hasControlValidatorFn: !!f.formControl?.validator,
+      volumeControlErrorsFromForm: f.form?.get('volume')?.errors,
+      parentKeys
+    }); */
+
+    //console.log('HOST COMPONENT field.key:', this.hostComponent.field.key);
+
+    //console.log('HOST COMPONENT:', this.hostComponent.landingSvc.assetPath.dashedVid);
     //console.log('HOST COMPONENT fullViewService.fullServiceMtToFullServiceSectionMap:', this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"]);
 
     // this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"] = '';
@@ -57,14 +83,14 @@ export class SlspHostcomponentTesterComponent {
     //   this.isLoggedIn$.subscribe(value =>
     //   console.log('isLoggedIn (Observable):', value)
     // );
-      //this.isRefined$.subscribe(value =>
-      //console.log('isRefined (Observable):', value)
+    //this.isRefined$.subscribe(value =>
+    //console.log('isRefined (Observable):', value)
     // );
 
     this.store.subscribe(state => {
       console.log('FULL STORE, state:', state);
-      console.log('FULL STORE, refined:', state["ngrs-general"].refined);
-      console.log('FULL STORE, offerInformation:', state["ngrs-general"].chosenOfferInformation.offerInformation);
+      // console.log('FULL STORE, refined:', state["ngrs-general"].refined);
+      //console.log('FULL STORE, offerInformation:', state["ngrs-general"].chosenOfferInformation.offerInformation);
 
 
       //state.viewConfig.config.customization.libraryLogo = 'custom/MOCKINST-MOCKVID/assets/images/library-logo-neg.png';

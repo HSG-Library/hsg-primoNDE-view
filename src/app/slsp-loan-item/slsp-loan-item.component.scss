@@ -1,0 +1,28 @@
+.slsp-rapido-loan .loans-divider-actions{
+    display:none;
+}
+
+mat-checkbox.slsp-checkbox-disabled {
+    opacity: 0.45;
+    filter: grayscale(1);
+    pointer-events: none;
+}
+
+.account-section-item:has(mat-checkbox.slsp-checkbox-disabled) {
+    cursor: not-allowed;
+}
+
+mat-checkbox.slsp-checkbox-disabled .mdc-checkbox__native-control,
+mat-checkbox.slsp-checkbox-disabled .mat-mdc-checkbox-touch-target,
+mat-checkbox.slsp-checkbox-disabled .mat-mdc-checkbox-ripple {
+    pointer-events: none;
+}
+.slsp-rapido-loan .loan-title span {
+    color: var(--lightText);
+}
+
+@media (forced-colors: active) {
+    .slsp-rapido-loan .loan-title span {
+        color: GrayText;
+    }
+}

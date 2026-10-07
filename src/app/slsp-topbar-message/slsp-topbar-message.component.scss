@@ -9,8 +9,12 @@
 .slsp-topbar-message-container a {
     color: var(--sys-primary);
 }
-.slsp-topbar-message-container a:focus, .slsp-topbar-message-container a:hover {
+.slsp-topbar-message-container a:hover {
     text-decoration: underline;
+}
+.slsp-topbar-message-container a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
 }
 #slspTopbarHeading {
     position: absolute;

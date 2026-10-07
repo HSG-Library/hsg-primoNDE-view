@@ -9,7 +9,7 @@ If the code does not exist in the codetables: message = 'slsp.topbarMessage.mess
 */
 
 import { Component, inject } from '@angular/core';
-import { catchError,  combineLatest,  map, Observable, of, switchMap } from 'rxjs';
+import { catchError,  combineLatest,  map, Observable, of } from 'rxjs';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
 import { CommonModule } from '@angular/common';
 import { SafeHtml } from '@angular/platform-browser';
@@ -32,7 +32,7 @@ const selectConfig = createSelector(selectViewConfigState,(state) => state.confi
     TranslateModule
   ],   
   templateUrl: './slsp-topbar-message.component.html',
-  styleUrl: './slsp-topbar-message.component.scss'
+  styleUrls: ['./slsp-topbar-message.component.scss']
 })
 
 export class SlspTopbarMessageComponent {
@@ -40,7 +40,7 @@ export class SlspTopbarMessageComponent {
   private slspUtilsService = inject(SlspUtilsService);
   private store = inject(Store);
 
-  vid = this.store.selectSignal(selectConfig)()?.vid;
+  vid = this.store.selectSignal(selectConfig)()?.vid ?? '';
 
   message$: Observable<TopbarMessage | null> = combineLatest([
       this.translate.stream('slsp.topbarMessage.message'),
@@ -54,13 +54,13 @@ export class SlspTopbarMessageComponent {
           if(!nzMessage || nzMessage === 'slsp.topbarMessage.message'){
             nzMessage = null;
           }
-          nzMessage = this.slspUtilsService.sanitizeHtml(nzMessage);
+          nzMessage = nzMessage ? this.slspUtilsService.sanitizeHtml(nzMessage) : null;
           // example: slsp.topbarMessage.message.41SLSP_HPH:Test_NDE
           if(!viewMessage || viewMessage === 'slsp.topbarMessage.message.' + this.vid){
             viewMessage = null;
           }
-          viewMessage = this.slspUtilsService.sanitizeHtml(viewMessage);
-          //console.error({ nzMessage, viewMessage })
+          viewMessage = viewMessage ? this.slspUtilsService.sanitizeHtml(viewMessage) : null;
+
           return nzMessage === null && viewMessage === null
             ? null
             : { nzMessage, viewMessage };

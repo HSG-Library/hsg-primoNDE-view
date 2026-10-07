@@ -19,8 +19,7 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
   @Input() hostComponent!: any;
 
   ngOnInit() {
-    // console.log('HOST COMPONENT:', this.hostComponent);
-    // console.log('HOST COMPONENT refineInProcess:', this.hostComponent?.refineInProcess);
+    
 
     this.lastRefineInProcess = this.hostComponent?.refineInProcess;
 
@@ -28,9 +27,9 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
       this.latestOfferInfo = state['ngrs-general']?.chosenOfferInformation?.offerInformation;
       this.latestTileType = state['ngrs-general']?.chosenOfferInformation?.tileType;
 
-      // console.log('FULL STORE, offerInformation:', this.latestOfferInfo);
-      // console.log('FULL STORE, state:', state);
-      // console.log('FULL STORE, refined:', state["ngrs-general"].refined);
+       console.log('FULL STORE, offerInformation:', this.latestOfferInfo);
+       console.log('FULL STORE, state:', state);
+       console.log('FULL STORE, refined:', state["ngrs-general"].refined);
 
       this.updateRequestButtonState();
     });
@@ -40,11 +39,14 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
     if (this.latestTileType !== 'physicalJournal') {
       return;
     }
-
+    console.log('HOST COMPONENT isDisabled:', this.hostComponent?.isDisabled);
+     console.log('HOST COMPONENT:', this.hostComponent);
+     console.log('HOST COMPONENT refineInProcess:', this.hostComponent?.refineInProcess);
+     
     const currentRefineInProcess = this.hostComponent?.refineInProcess;
 
     if (currentRefineInProcess !== this.lastRefineInProcess) {
-      // console.log('HOST COMPONENT refineInProcess changed:', currentRefineInProcess);
+       console.log('HOST COMPONENT refineInProcess changed:', currentRefineInProcess);
       this.lastRefineInProcess = currentRefineInProcess;
       this.updateRequestButtonState();
     }

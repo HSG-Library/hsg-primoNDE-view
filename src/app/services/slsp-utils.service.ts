@@ -44,6 +44,10 @@ export class SlspUtilsService {
               el.removeAttribute('href');
             }
           }
+          // Enforce rel="noopener noreferrer" for target="_blank" (reverse tabnapping)
+          if (el.getAttribute('target') === '_blank') {
+            el.setAttribute('rel', 'noopener noreferrer');
+          }
         }
       });
       return div.innerHTML;

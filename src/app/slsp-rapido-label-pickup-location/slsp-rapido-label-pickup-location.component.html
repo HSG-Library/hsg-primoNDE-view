@@ -44,3 +44,9 @@
 
     </div>
 </ng-container>
+
+
+<span
+    *ngIf="normalizedFormType === 'RapidoPhysicalRequest' && normalizedTileType === 'physicalJournal'"
+    class="slsp-journal-note-label"
+>{{'customized.journal.note' | translate}}</span>

@@ -120,7 +120,7 @@
   --slsp-color-on-secondary: #111111;
   --slsp-color-secondary-shade: #49cb90;
   --slsp-color-background: #ffffff;
-  --slsp-color-on-background: #00802f;
+  --slsp-color-on-background: #00802f; 
 
 
 
@@ -294,8 +294,9 @@ body.mat-typography.mat-app-background.nde-overrides.custom-nde-theme.cdk-high-c
 
 .cdk-overlay-transparent-backdrop.cdk-overlay-backdrop-showing {
   opacity: 1 !important;
-  z-index: auto !important;
+  /* z-index: auto !important; */
 }
+
 
 /**020 General - Search bar**************************/
 
@@ -438,9 +439,13 @@ li.mat-mdc-tooltip-trigger a,
 /**143 Header - Login Pop up window*****************/
 
 /*Help and registration buttons*/
-mat-dialog-content.mat-mdc-dialog-content.mdc-dialog__content {
+.nde-login-container.cdk-overlay-pane .mdc-dialog .mdc-dialog__content {
   margin-bottom: 30px;
 }
+
+/* mat-dialog-content.mat-mdc-dialog-content.mdc-dialog__content {
+  margin-bottom: 30px; 
+}*/
 
 .slsp-login-box-links {
   position: absolute;
@@ -564,7 +569,7 @@ nde-top-bar button[data-qa="advanced_search_button"],
 
 /**220 Landing page - Boxes****************************/
 
- 
+
 /**221 Landing page - Address Boxes*******************
 
 .main-landing-page .welcome-announcements-container .announcements {
@@ -577,7 +582,7 @@ nde-top-bar button[data-qa="advanced_search_button"],
   display: flex;
   flex-wrap: wrap;
   gap: 16px; */
-  
+
 /* Distance between the elemnts 
   justify-content: flex-start;
   align-items: flex-start;
@@ -702,25 +707,27 @@ a#libraryNavigator {
   font-family: inherit;
   border: unset;
 }
+
 a#libraryMap {
-    white-space: nowrap;
+  white-space: nowrap;
 }
 
 /*Mobiles*/
 
 @media only screen and (min-width: 960px) and (max-width: 1279.98px) {
+
   .main-landing-page .about .about-content .about-text .about-text-description,
   .main-landing-page .about .about-content .about-text .help-sign-in-container {
     font-size: 1em !important;
   }
-  
+
 }
 
 @media only screen and (min-width: 960px) {
   .about-text.flex-column.flex-space-between {
     margin-right: 1rem;
   }
-  
+
 }
 
 @media only screen and (min-width: 601px) and (max-width: 1279.98px) {
@@ -845,8 +852,7 @@ nde-top-bar button[data-qa="advanced_search_button"],
 nde-top-bar button[data-qa="natural-language-search-button"] span.mdc-button__label,
 nde-top-bar button[data-qa="advanced_search_button"] span.mdc-button__label,
 nde-top-bar button[data-qa="natural-language-search-button"] span.mdc-button__label span:hover,
-nde-top-bar button[data-qa="advanced_search_button"] span.mdc-button__label span:hover
- {
+nde-top-bar button[data-qa="advanced_search_button"] span.mdc-button__label span:hover {
   text-decoration: none !important;
   position: relative;
   cursor: pointer;
@@ -951,11 +957,11 @@ mat-panel-title.mat-expansion-panel-header-title.nde-ngrs-get-it-other-location-
 .slsp-pickup {
   margin-bottom: 10px;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 span.slsp-request-details-label {
-  font-weight: 600;
+  font-weight: 500;
   margin-right: 5px;
 }
 
@@ -1442,4 +1448,111 @@ nde-base-request-form.RapidoPhysicalRequest .mat-divider.nde-divider.mat-divider
 
 .slsp-home-address {
   font-weight: 400;
+}
+
+.request-form {
+  padding: 24px !important;
+}
+
+/*************line 440 remove****************
+mat-dialog-content.mat-mdc-dialog-content.mdc-dialog__content {
+     margin-bottom: 0px; 
+}*/
+
+/************************rapido journal message ***************************/
+nde-base-request-form.RapidoPhysicalRequest.physicalJournal nde-formly-item-description {
+  display: none;
+}
+
+.slsp-journal-message-label-container {
+  margin-block-end: 1rem;
+}
+
+
+nde-base-request-form.RapidoPhysicalRequest.physicalJournal formly-field.ng-star-inserted[data-qa="nui.ngrs.request.note"] span {
+  display: none;
+}
+
+/***************** rapido journal refine button *******************/
+nde-base-request-form.RapidoPhysicalRequest.physicalJournal nde-formly-refine-offer-button button:not(:disabled),
+nde-base-request-form.RapidoPhysicalRequest.physicalJournal nde-formly-refine-offer-button button:not(:disabled) .mat-icon svg path {
+  background-color: var(--slsp-color-primary) !important;
+  color: var(--slsp-color-on-primary) !important;
+  border: 1px solid var(--slsp-color-primary) !important;
+  border-radius: 9999px !important;
+  min-width: unset !important;
+  margin-left: 45px;
+}
+
+nde-base-request-form.RapidoPhysicalRequest.physicalJournal nde-formly-refine-offer-button button:disabled,
+nde-base-request-form.RapidoPhysicalRequest.physicalJournal nde-formly-refine-offer-button button:disabled .mat-icon svg path {
+  color: #a7a7a7 !important;
+  background-color: #E4E3E2 !important;
+  border: 1px solid #a7a7a7 !important;
+  border-radius: 9999px !important;
+  min-width: unset !important;
+  margin-left: 45px;
+}
+
+nde-base-request-form.RapidoPhysicalRequest.physicalJournal .rapido-request-description {
+  margin-top: 1rem;
+}
+
+/***************** physical journal label*******************/
+span[data-qa="rapido.tiles.physicalJournalLine2"] {
+  display: none;
+}
+
+
+/*Sections generated from advanced-search-sub-title*/
+.slsp-advanced-search-section {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid #d6d6d6;
+  border-radius: 8px;
+  background-color: var(--slsp-color-background);
+}
+
+.slsp-advanced-search-section .advanced-search-sub-title {
+  margin-bottom: 0.5rem;
+}
+
+.slsp-advanced-search-section .advanced-search-section {
+  grid-template-columns: 9rem 9rem 1fr !important;
+}
+
+.slsp-advanced-search-section .advanced-search-section-additional-container .additional-query-section .select-section .select-item {
+  flex-basis: 9rem !important;
+}
+
+.slsp-advanced-search-section:nth-child(3) .advanced-search-section-for-date {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+.slsp-advanced-search-section:nth-child(4) .advanced-search-section-for-date {
+  grid-template-columns: 49% 23% 23% !important;
+  column-gap: 1rem !important;
+}
+
+.slsp-advanced-search-section .advanced-search-form-for-scope .search-bar-actions {
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+.slsp-advanced-search-section .mat-mdc-form-field-type-mat-select.mat-form-field-appearance-outline .mdc-notched-outline__notch {
+  max-width: calc(100% - 22px);
+}
+
+@media only screen and (max-width: 959.98px) {
+  .slsp-advanced-search-section .advanced-search-section {
+    grid-template-columns: 1fr !important;
+  }
+
+  .slsp-advanced-search-section:nth-child(3) .advanced-search-section-for-date {
+    grid-template-columns: repeat(1, 1fr) !important;
+  }
+
+  .slsp-advanced-search-section:nth-child(4) .advanced-search-section-for-date {
+    grid-template-columns: repeat(1, 1fr) !important;
+    column-gap: 1rem !important;
+  }
 }

@@ -1,10 +1,13 @@
-import { Component, inject, Input } from '@angular/core';
+import { Component, inject, Input, OnDestroy, OnInit } from '@angular/core';
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { Store } from '@ngrx/store';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 interface ItemState {
   selectedRecordId: string;
 }
+
 interface DeliveryState {
   entities: any;
 }
@@ -14,7 +17,6 @@ const selectDeliveryFeature = createFeatureSelector<DeliveryState>('Delivery');
 const selectSelectedRecordId = createSelector(selectItemFeature, state => state.selectedRecordId);
 const selectDeliveryEntities = createSelector(selectDeliveryFeature, state => state.entities);
 
-
 @Component({
   selector: 'custom-slsp-hide-requestbar-for-extds',
   standalone: true,
@@ -22,59 +24,76 @@ const selectDeliveryEntities = createSelector(selectDeliveryFeature, state => st
   templateUrl: './slsp-hide-requestbar-for-extds.component.html',
   styleUrl: './slsp-hide-requestbar-for-extds.component.scss'
 })
-export class SlspHideRequestbarForExtdsComponent {
+export class SlspHideRequestbarForExtdsComponent implements OnInit, OnDestroy {
 
   private store = inject(Store);
+  private destroy$ = new Subject<void>();
+  private reapplyTimeouts: number[] = [];
 
   public selectedDeliveryEntity: any = null;
-  private selectedRecordId: any = null;
+  private selectedRecordId: string | null = null;
   private deliveryEntities: any[] = [];
-
-  public delCat: any[] = [];
   public availability: any[] = [];
-  private readonly debugTargetId = 'nde.request.title';
 
-   @Input() hostComponent!: any;
+  private readonly requestSectionId = 'nde.request.title';
+
+  @Input() hostComponent!: any;
 
   ngOnInit() {
+    this.store.select(selectSelectedRecordId)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => {
+        this.selectedRecordId = value;
+        this.updateSelectedDeliveryEntity();
+      });
 
-    //this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"] ='';
-
-    this.store.subscribe(state => {
-      // console.log('FULL STORE, state:', state);
-    });
-
-    // Subscribe to selectedRecordId
-    this.store.select(selectSelectedRecordId).subscribe(value => {
-      this.selectedRecordId = value;
-      this.updateSelectedDeliveryEntity();
-      //console.log('RAPIDO Selected Record ID (Observable):', value);
-    });
-
-    // Subscribe to deliveryEntities
-    this.store.select(selectDeliveryEntities).subscribe(value => {
-      this.deliveryEntities = Array.isArray(value) ? value : Object.values(value || {});
-      this.updateSelectedDeliveryEntity();
-      // console.log('RAPIDO Delivery Entities (Observable):', value);
-    });
-
+    this.store.select(selectDeliveryEntities)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe(value => {
+        this.deliveryEntities = Array.isArray(value) ? value : Object.values(value || {});
+        this.updateSelectedDeliveryEntity();
+      });
   }
+
+  ngOnDestroy() {
+    this.reapplyTimeouts.forEach(id => window.clearTimeout(id));
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
   private updateSelectedDeliveryEntity() {
-    if (this.selectedRecordId && this.deliveryEntities.length > 0) {
-      this.selectedDeliveryEntity = this.deliveryEntities.find(
-        entity => entity && (entity.recordId === this.selectedRecordId)
-      ) || null;
-
-
-      this.delCat = this.selectedDeliveryEntity?.delivery?.deliveryCategory || [];
-      console.log('SLSP Selected Delivery Entity:', this.selectedDeliveryEntity);
-      console.log('SLSP Delivery Category:', this.delCat);
-
-      this.availability = this.selectedDeliveryEntity?.delivery?.availability || [];
-      console.log('SLSP Availability:', this.availability);
-
-      this.applyDebugBorder(this.hasExtNotRestrictedAvailability());
+    if (!this.selectedRecordId || this.deliveryEntities.length === 0) {
+      return;
     }
+
+    this.selectedDeliveryEntity = this.deliveryEntities.find(
+      entity => entity && entity.recordId === this.selectedRecordId
+    ) || null;
+
+    this.availability = this.selectedDeliveryEntity?.delivery?.availability || [];
+    this.applyRequestSectionVisibilityWithRetry(this.hasExtNotRestrictedAvailability());
+  }
+
+  private applyRequestSectionVisibilityWithRetry(shouldHide: boolean): void {
+    this.reapplyTimeouts.forEach(id => window.clearTimeout(id));
+    this.reapplyTimeouts = [];
+
+    [0, 50, 200].forEach(delay => {
+      const id = window.setTimeout(() => {
+        this.applyRequestSectionVisibility(shouldHide);
+      }, delay);
+      this.reapplyTimeouts.push(id);
+    });
+  }
+
+  private applyRequestSectionVisibility(shouldHide: boolean): void {
+    const target = document.getElementById(this.requestSectionId);
+    if (!target) {
+      return;
+    }
+
+    target.style.display = shouldHide ? 'none' : '';
+    target.setAttribute('aria-hidden', shouldHide ? 'true' : 'false');
   }
 
   private hasExtNotRestrictedAvailability(): boolean {
@@ -99,14 +118,5 @@ export class SlspHideRequestbarForExtdsComponent {
     }
 
     return false;
-  }
-
-  private applyDebugBorder(shouldShow: boolean): void {
-    const target = document.getElementById(this.debugTargetId);
-    if (!target) {
-      return;
-    }
-
-    target.style.border = shouldShow ? '1px solid red' : '';
   }
 }

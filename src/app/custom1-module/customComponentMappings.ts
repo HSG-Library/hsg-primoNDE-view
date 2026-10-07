@@ -1,3 +1,4 @@
+import { SlspHostcomponentTesterComponent } from "../slsp-hostcomponent-tester/slsp-hostcomponent-tester.component";
 import { SlspTranslatePublicnotesComponent } from "../slsp-translate-publicnotes/slsp-translate-publicnotes.component";
 import { SlspClosedFinesBarComponent } from "../slsp-closed-fines-bar/slsp-closed-fines-bar.component";
 import { SlspLoginBoxLinksComponent } from "../slsp-login-box-links/slsp-login-box-links.component";
@@ -5,7 +6,6 @@ import { SlspDisableRequestButtonComponent } from "../slsp-disable-request-butto
 import { SlspCollapseElectronicRelatedComponent } from "../slsp-collapse-electronic-related/slsp-collapse-electronic-related.component";
 import { SlspHideLibrariesFromRapidoComponent } from "../slsp-hide-libraries-from-rapido/slsp-hide-libraries-from-rapido.component";
 import { SlspAdditionalHookComponent } from "../slsp-additional-hook/slsp-additional-hook.component";
-import { SlspHostcomponentTesterComponent } from "../slsp-hostcomponent-tester/slsp-hostcomponent-tester.component";
 import { SlspRequestSectionArrangementComponent } from "../slsp-request-section-arrangement/slsp-request-section-arrangement.component";
 import { SlspEditPersonalDetailsComponent } from "../slsp-edit-personal-details/slsp-edit-personal-details.component";
 import { SlspMultivolumeRequestComponent } from "../slsp-multivolume-request/slsp-multivolume-request.component";
@@ -23,13 +23,20 @@ import { SlspOnlineButtonComponent } from '../slsp-online-button/slsp-online-but
 //import { SlspExternalSearchComponent } from '../slsp-external-search/slsp-external-search.component';
 import { SlspChangeAvailabilityLineComponent } from '../slsp-change-availability-line/slsp-change-availability-line.component';
 import { SlspRefineJournalRequestComponent } from "../slsp-refine-journal-request/slsp-refine-journal-request.component";
+import { SlspRapidoFormMessageComponent } from "../slsp-rapido-form-message/slsp-rapido-form-message.component";
+import { SlspLoanItemComponent } from '../slsp-loan-item/slsp-loan-item.component';
+import { SlspRapidoJournalRequestFormFieldsComponent } from '../slsp-rapido-journal-request-form-fields/slsp-rapido-journal-request-form-fields.component';
+import { SlspAdvancedSearchArrangementComponent } from '../slsp-advanced-search-arrangement/slsp-advanced-search-arrangement.component';
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 
 // Define the map
 export const selectorComponentMap = new Map<string, any>([
 
-// this module translates public notes in the view it card
+// this module is for testing and debugging hostComponent properties and ngrx store values
+//['nde-advanced-search-after', SlspHostcomponentTesterComponent],
+
+    // this module translates public notes in the view it card
 ['nde-view-it-card-top', SlspTranslatePublicnotesComponent],
 
 // this module adds a closed fines bar to the account section results page
@@ -56,8 +63,7 @@ export const selectorComponentMap = new Map<string, any>([
 // this module rearranges the request section in the full display service container
 ['nde-requests-after', SlspRequestSectionArrangementComponent],
 
-// this module is for testing purposes - it displays the host component data and the full store in the selected hook
-//['nde-formly-refine-offer-button-after', SlspHostcomponentTesterComponent],
+['nde-formly-field-custom-input-field-after', SlspRapidoJournalRequestFormFieldsComponent],
 
 // this module adds a link to edit personal details in the personal details view
 ['nde-personal-details-view-bottom', SlspEditPersonalDetailsComponent],
@@ -68,7 +74,7 @@ export const selectorComponentMap = new Map<string, any>([
 // this module disables the cancel request button in the Library card when appropriate
 ['nde-request-item-after', SlspCancelRequestButtonComponent],
 
-// this module adds a rapido label for pickup location in the offer drawer
+// this module adds and repositions custom rapido pickup/journal labels in the request form, applies form/tile CSS classes to nde-base-request-form, and fills pickup/address data from the ngrx store
 ['nde-base-request-form-bottom', SlspRapidoLabelPickupLocationComponent],
 
 // this module changes the language order in the language selector
@@ -86,8 +92,8 @@ export const selectorComponentMap = new Map<string, any>([
 // this module adds a backdrop to popups for better visibility of the popup content
 ['nde-app-layout-after', SlspAddBackdropToPopupsComponent],
 
-// this module hides the request bar in the full display for external data sources
-['nde-full-display-container-before', SlspHideRequestbarForExtdsComponent],
+// *****************************************this module hides the request bar in the full display for external data sources
+['nde-full-display-container-bottom', SlspHideRequestbarForExtdsComponent],
 
 // creates a topbar message for NZ or IZ
 ['nde-app-layout-before',SlspTopbarMessageComponent],
@@ -103,6 +109,15 @@ export const selectorComponentMap = new Map<string, any>([
 
 // adds a refine journal request button to the offer drawer for journals
 ['nde-formly-refine-offer-button-after', SlspRefineJournalRequestComponent],
+
+// adds a message to the rapido form 
+['nde-formly-item-description-after', SlspRapidoFormMessageComponent],
+
+// Customize the Rapido loan items: no link, no export options
+['nde-loans-bottom', SlspLoanItemComponent],
+
+// groups advanced search fields into sections by subtitle
+['nde-advanced-search-after', SlspAdvancedSearchArrangementComponent],
 
 ['nde-requests-before', HsgOpenurlComponent],
 

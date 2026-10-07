@@ -121,8 +121,9 @@ export class SlspDisableRequestButtonComponent implements DoCheck {
       this.updateSelectedDeliveryEntity();
 
       if (this.PhysicalWithoutTerms) {
-        // Button im DOM suchen
-        const btn = document.querySelector('button[data-qa="rapido.tiles.physicalWithoutTermsTileRequest"]') as HTMLButtonElement;
+        // Button im DOM suchen  rapido.tiles.physicalWithoutTermsTileBestellen
+        const btn = document.querySelector('button[data-qa="rapido.tiles.physicalWithoutTermsTileRequest"], button[data-qa="rapido.tiles.physicalWithoutTermsTileBestellen"], button[data-qa="rapido.tiles.physicalWithoutTermsTileDemander"], button[data-qa="rapido.tiles.physicalWithoutTermsTileRichiesta"]') as HTMLButtonElement;
+        //console.log('RAPIDO PhysicalWithoutTerms Button:', btn);
         if (btn) {
           btn.disabled = true; // oder false zum Aktivieren
         }

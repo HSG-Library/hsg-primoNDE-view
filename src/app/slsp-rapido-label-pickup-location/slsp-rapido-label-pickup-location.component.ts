@@ -1,4 +1,4 @@
-import { Component, inject, Input, ElementRef, Renderer2, AfterViewInit, DoCheck } from '@angular/core';
+import { Component, inject, Input, ElementRef, Renderer2, RendererStyleFlags2, AfterViewInit, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { Store } from '@ngrx/store';
@@ -41,10 +41,19 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
   private appliedFormTypeClass: string | null = null;
   private appliedTileTypeClass: string | null = null;
 
+  public get normalizedFormType(): string {
+    const formType = this.hostComponent?.formType;
+    return typeof formType === 'string' ? formType.trim() : '';
+  }
+
+  public get normalizedTileType(): string {
+    return typeof this.tileType === 'string' ? this.tileType.trim() : '';
+  }
+
   constructor(private el: ElementRef, private renderer: Renderer2) { }
 
   ngOnInit() {
-    //console.log('HOST COMPONENT:', this.hostComponent);
+    console.log('HOST COMPONENT:', this.hostComponent);
     //console.log('HOST COMPONENT formType:', this.hostComponent?.formType);
 
     this.requestFormType = this.hostComponent?.formType === 'RapidoPhysicalRequest';
@@ -72,7 +81,7 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
       this.addressZip = addressZip ?? null;
       this.addressCity = addressCity ?? null;
       
-      // console.log('FULL STORE, state:', state);
+       //console.log('FULL STORE, state:', state);
       // console.log('FULL STORE, addressName:', addressName);
       // console.log('FULL STORE, addressStreet:', addressStreet);
       // console.log('FULL STORE, addressCountry:', addressCountry);
@@ -92,6 +101,7 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
     this.applyFormTypeClass();
     // Optional: initialer Versuch, falls das h2 schon da ist
     this.tryMovePickupDivs();
+    this.tryMoveJournalNoteLabel();
   }
 
   ngDoCheck() {
@@ -99,6 +109,7 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
     if (!this.pickupMoved) {
       this.tryMovePickupDivs();
     }
+    this.tryMoveJournalNoteLabel();
   }
 
   private applyFormTypeClass() {
@@ -163,5 +174,31 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
     });
 
     this.pickupMoved = true; // Nur einmal verschieben, wenn beide Blöcke gesetzt sind.
+  }
+
+  private tryMoveJournalNoteLabel() {
+    const noteField = document.querySelector(
+      'nde-base-request-form.RapidoPhysicalRequest.physicalJournal formly-field[data-qa="nui.ngrs.request.note"]'
+    );
+    const customNoteLabel = this.el.nativeElement.querySelector('.slsp-journal-note-label') as HTMLElement | null;
+
+    if (!noteField || !customNoteLabel) {
+      return;
+    }
+
+    this.renderer.setStyle(customNoteLabel, 'display', 'inline', RendererStyleFlags2.Important);
+
+    if (noteField.contains(customNoteLabel)) {
+      return;
+    }
+
+    const originalLabelSpan = noteField.querySelector('span');
+
+    if (originalLabelSpan?.parentNode) {
+      this.renderer.insertBefore(originalLabelSpan.parentNode, customNoteLabel, originalLabelSpan);
+      return;
+    }
+
+    this.renderer.insertBefore(noteField, customNoteLabel, noteField.firstChild);
   }
 }
