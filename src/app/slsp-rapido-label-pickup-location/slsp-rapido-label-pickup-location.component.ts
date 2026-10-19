@@ -53,7 +53,7 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
   constructor(private el: ElementRef, private renderer: Renderer2) { }
 
   ngOnInit() {
-    console.log('HOST COMPONENT:', this.hostComponent);
+    //console.log('HOST COMPONENT:', this.hostComponent);
     //console.log('HOST COMPONENT formType:', this.hostComponent?.formType);
 
     this.requestFormType = this.hostComponent?.formType === 'RapidoPhysicalRequest';
@@ -154,26 +154,29 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
 
   private tryMovePickupDivs() {
     const formlyForm = document.querySelector('formly-form.rapido-request-form') ?? document.querySelector('formly-form');
-    const h2 = document.querySelector('.rapido-request-description');
     const pickupDivs = this.el.nativeElement.querySelectorAll('.slsp-pickup');
+    const stickyHeader = document.querySelector('.request-form .rapido-sticky-request-header');
 
-    if (!formlyForm || !h2 || !pickupDivs.length || !formlyForm.parentNode) {
+    if (!formlyForm || !pickupDivs.length || !formlyForm.parentNode) {
       return;
     }
 
-    // Place both blocks directly after <formly-form> in stable order.
+    // Move sticky header before the pickup blocks, and keep the pickup blocks as a block
+    // directly after <formly-form>. This avoids dependence on a heading created later.
     const parent = formlyForm.parentNode;
     let anchor = formlyForm.nextSibling;
 
-    parent.insertBefore(h2, anchor);
-    anchor = h2.nextSibling;
+    if (stickyHeader && stickyHeader.parentNode) {
+      parent.insertBefore(stickyHeader, anchor);
+      anchor = stickyHeader.nextSibling;
+    }
 
     pickupDivs.forEach((div: HTMLElement) => {
       parent.insertBefore(div, anchor);
       anchor = div.nextSibling;
     });
 
-    this.pickupMoved = true; // Nur einmal verschieben, wenn beide Blöcke gesetzt sind.
+    this.pickupMoved = true;
   }
 
   private tryMoveJournalNoteLabel() {

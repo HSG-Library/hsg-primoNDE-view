@@ -1,7 +1,52 @@
-import { Component, Inject, Input, ElementRef, AfterViewInit, Renderer2 } from '@angular/core';
+import { Component, Input, ElementRef, AfterViewInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
-import { Store } from '@ngrx/store';
+
+const CLONE_CLASS = 'slsp-login-box-links-clone';
+
+// Module-level state: the observer must outlive the component instance and stop only when the login dialog closes.
+let loginFormObserver: MutationObserver | null = null;
+let linksSource: HTMLElement | null = null;
+let loginFormSeen = false;
+
+function stopObserving() {
+  loginFormObserver?.disconnect();
+  loginFormObserver = null;
+  linksSource = null;
+  loginFormSeen = false;
+}
+
+function observeOverlay() {
+  const root = document.querySelector('.cdk-overlay-container') ?? document.body;
+  loginFormObserver?.observe(root, { childList: true, subtree: true });
+}
+
+// Inserts a static clone of the rendered links; moving the host custom element would re-run its lifecycle and fail with NG0203.
+function ensureLinksInserted() {
+  try {
+    if (!linksSource) return;
+    if (document.querySelector('.login-form')) {
+      loginFormSeen = true;
+    } else if (loginFormSeen) {
+      stopObserving();
+      return;
+    }
+    const actions = document.querySelector('.login-form .authentication-method-wrapper');
+    const content = linksSource.querySelector('.slsp-login-box-links');
+    if (!actions || !content || actions.querySelector(`:scope > .${CLONE_CLASS}`)) return;
+
+    const clone = content.cloneNode(true) as HTMLElement;
+    clone.classList.add(CLONE_CLASS);
+    loginFormObserver?.disconnect();
+    actions.appendChild(clone);
+    observeOverlay();
+  } catch (err) {
+    console.error('**SLSP** : SlspLoginBoxLinksComponent.ensureLinksInserted');
+    console.error(err);
+    // Stop observing so a persistent failure is not logged on every mutation
+    stopObserving();
+  }
+}
 
 @Component({
   selector: 'custom-slsp-login-box-links',
@@ -10,37 +55,27 @@ import { Store } from '@ngrx/store';
   templateUrl: './slsp-login-box-links.component.html',
   styleUrl: './slsp-login-box-links.component.scss'
 })
+
 export class SlspLoginBoxLinksComponent implements AfterViewInit {
-
-  public Store = Inject(Store);
+  
   @Input() private hostComponent!: any;
-  public lang!: string; // <--- Property hinzufügen
+  public lang!: string;
 
-
-  constructor(private el: ElementRef, private renderer: Renderer2) {}
-
-  ngOnInit() {
-    this.lang = this.hostComponent.translate.store.currentLang;
-
-    //console.log('host component', this.hostComponent);
-    //console.log('current lang', this.lang);
-
-  }
+  private el = inject(ElementRef);
 
   ngAfterViewInit() {
-    // Warte kurz, bis das Dialog gerendert ist
-    setTimeout(() => {
-      // Finde das Dialog-Element
-      const dialog = document.querySelector('.login-form');
-      if (dialog) {
-        // Hole die Links aus deiner Komponente
-        const links = this.el.nativeElement;
-        // Füge die Links vor dem Abbrechen-Button ein
-        const actions = dialog.querySelector('.mat-mdc-dialog-actions:nth-child(1)');
-        if (actions && actions.parentNode) {
-          actions.parentNode.insertBefore(links, actions);
-        }
-      }
-    }, 100);
+    try {
+      this.lang = this.hostComponent.translate.store.currentLang;
+      stopObserving();
+      linksSource = this.el.nativeElement;
+      // The clone is shown instead; hide the original to avoid duplicate links
+      this.el.nativeElement.style.display = 'none';
+      ensureLinksInserted();
+      loginFormObserver = new MutationObserver(ensureLinksInserted);
+      observeOverlay();
+    } catch (err) {
+      console.error('**SLSP** : SlspLoginBoxLinksComponent.ngAfterViewInit');
+      console.error(err);
+    }
   }
 }

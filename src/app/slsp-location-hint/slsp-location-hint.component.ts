@@ -1,11 +1,11 @@
 // There could be special hints for libraries or locations.
 // We retrieve these from the code tables (the library code is part of the code table code).
 
-import { Component, Input, Renderer2, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
+import { Component, Input, Renderer2, ViewChild, ElementRef, AfterViewInit, ViewEncapsulation, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { catchError, defer, filter, map, Observable, of, switchMap, take, tap } from 'rxjs';
 import { SlspUtilsService } from '../services/slsp-utils.service';
-import { CommonModule } from '@angular/common';
 
 interface LocationHostComponent {
   location?: {
@@ -21,8 +21,9 @@ interface LocationHostComponent {
   templateUrl: './slsp-location-hint.component.html',
   styleUrls: ['./slsp-location-hint.component.scss'],
   standalone: true,   
+  encapsulation: ViewEncapsulation.None,
   imports: [
-    CommonModule,
+    AsyncPipe,
   ]     
 })
 export class SlspLocationHintComponent implements AfterViewInit {
@@ -35,19 +36,16 @@ export class SlspLocationHintComponent implements AfterViewInit {
     this.moveHintIfReady();
   }
 
-  libraryCode!: string; 
-  subLocationCode!: string;
-  id!: string;
+  private translate = inject(TranslateService);
+  private slspUtilsService = inject(SlspUtilsService);
+  private renderer = inject(Renderer2);
+
+  libraryCode = '';
+  subLocationCode = '';
+  id = '';
   private locationHintRef?: ElementRef<HTMLDivElement>;
   private shouldMoveHint = false;
   hint$!: Observable<string | null>;
-
-
-  constructor(
-    private translate: TranslateService,
-    private slspUtilsService: SlspUtilsService,
-    private renderer: Renderer2,
-  ){} 
 
   // 991015197419705501
   ngAfterViewInit(): void {

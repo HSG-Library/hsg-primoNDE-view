@@ -46,7 +46,7 @@ export class SlspDisableRequestButtonComponent implements DoCheck {
 
   ngOnInit() {
 
-    //console.log('RAPIDO hostComponent:', this.hostComponent);
+    console.log('RAPIDO hostComponent:', this.hostComponent);
 
 
     this.store.subscribe(state => {

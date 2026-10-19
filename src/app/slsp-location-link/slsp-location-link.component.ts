@@ -2,11 +2,11 @@
 // If there are no corresponding pages in the codetable, 
 // the SLSP Registry is used.
 
-import { AfterViewInit, Component, Input, ViewEncapsulation } from '@angular/core';
-import { TranslateService, TranslateModule } from '@ngx-translate/core';
+import { Component, Input, ViewEncapsulation, inject } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { TranslateService } from '@ngx-translate/core';
 import { catchError, defer, filter, map, Observable, of, switchMap } from 'rxjs';
 import { SlspUtilsService } from '../services/slsp-utils.service';
-import { CommonModule } from '@angular/common';
 
 interface LocationHostComponent {
   location?: {
@@ -24,11 +24,13 @@ interface LocationHostComponent {
   standalone: true,   
   encapsulation: ViewEncapsulation.None,
   imports: [
-    CommonModule,
-    TranslateModule
+    AsyncPipe,
   ]     
 })
-export class SlspLocationLinkComponent implements AfterViewInit {
+export class SlspLocationLinkComponent {
+
+  private translate = inject(TranslateService);
+  private slspUtilsService = inject(SlspUtilsService);
 
   libraryCode = '';
   subLocationCode = '';
@@ -53,18 +55,6 @@ export class SlspLocationLinkComponent implements AfterViewInit {
       )
     )
   });
-  
-  
-  constructor(
-    private translate: TranslateService,
-    private slspUtilsService: SlspUtilsService
-  ){} 
-
-
-  ngAfterViewInit(): void {
-    // Expand location container
-    //this.hostComponent.expanded = true;
-  }
   
   
   // 991015197419705501

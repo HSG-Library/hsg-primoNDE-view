@@ -72,7 +72,7 @@ describe('SlspOnlineButtonComponent', () => {
     } as any));
     spyOn(component, 'getDeliveryEntity$').and.returnValue(of({
       delivery: {
-        deliveryCategory: ['Alma-D'],
+        deliveryCategory: ['Other', 'Alma-D'],
         electronicServices: [{ serviceUrl: 'https://service.test' }]
       }
     } as any));

@@ -56,15 +56,14 @@ import {
   tap,
   of,
   switchMap,
-  catchError
+  catchError,
+  withLatestFrom
 } from 'rxjs';
-import { withLatestFrom } from 'rxjs/operators';
 
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
-import { TranslateModule } from '@ngx-translate/core';
 import { SafeTranslatePipe } from '../pipes/safe-translate.pipe';
 import { SHELL_ROUTER } from '../injection-tokens';
 import { createFeatureSelector, createSelector, Store } from '@ngrx/store';
@@ -161,8 +160,7 @@ const selectFullDisplayDeliveryEntities = createSelector(selectFullDisplayRecord
   standalone: true,
   encapsulation: ViewEncapsulation.None,  
   imports: [
-    CommonModule,
-    TranslateModule,
+    AsyncPipe,
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
@@ -262,7 +260,7 @@ export class SlspOnlineButtonComponent {
     }
 
     // Alma-D → do nothing: 99120192274305503
-    if(deliveryEntity?.delivery?.deliveryCategory?.[0] === "Alma-D"){
+    if (deliveryEntity?.delivery?.deliveryCategory?.includes('Alma-D')) {
       return [];
     }
 
@@ -380,8 +378,7 @@ export class SlspOnlineButtonComponent {
     if (this.mutationObserver) return;
 
     this.mutationObserver = new MutationObserver((_m, obs) => {
-      const libkey = container.querySelector('.ti-stack-options-container');
-      //console.error('**SLSP** : observeLibkeyAppearance - mutation observed, libkey present:', !!libkey);
+      const libkey = container.querySelector('.ti-stack-options-container, .ti-no-stack-container');
       if (libkey) {
         obs.disconnect();
         this.mutationObserver = undefined;

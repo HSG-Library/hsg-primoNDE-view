@@ -9,6 +9,8 @@ import { AfterViewInit, Component, OnDestroy } from '@angular/core';
 })
 export class SlspAdvancedSearchArrangementComponent {
   private observer?: MutationObserver;
+  private observedContainer?: HTMLElement;
+  private animationFrameId?: number;
   private readonly sectionClassName = 'slsp-advanced-search-section';
   private readonly subtitleClassName = 'advanced-search-sub-title';
   private isGrouping = false;
@@ -22,6 +24,12 @@ export class SlspAdvancedSearchArrangementComponent {
   ngOnDestroy(): void {
     this.observer?.disconnect();
     this.observer = undefined;
+    this.observedContainer = undefined;
+
+    if (this.animationFrameId !== undefined) {
+      cancelAnimationFrame(this.animationFrameId);
+      this.animationFrameId = undefined;
+    }
   }
 
   private observeDomForAdvancedSearchChanges(): void {
@@ -29,11 +37,15 @@ export class SlspAdvancedSearchArrangementComponent {
       return;
     }
 
+    if (!this.observedContainer) {
+      return;
+    }
+
     this.observer = new MutationObserver(() => {
       this.scheduleGrouping();
     });
 
-    this.observer.observe(document.body, {
+    this.observer.observe(this.observedContainer, {
       childList: true,
       subtree: true
     });
@@ -60,6 +72,8 @@ export class SlspAdvancedSearchArrangementComponent {
           containers.add(subtitle.parentElement);
         }
       });
+
+      this.observedContainer = containers.values().next().value;
 
       containers.forEach((container) => this.groupContainer(container));
     } finally {
@@ -108,10 +122,10 @@ export class SlspAdvancedSearchArrangementComponent {
     }
 
     this.regroupScheduled = true;
-    requestAnimationFrame(() => {
+    this.animationFrameId = requestAnimationFrame(() => {
+      this.animationFrameId = undefined;
       this.regroupScheduled = false;
       this.groupAdvancedSearchSections();
     });
   }
-
 }

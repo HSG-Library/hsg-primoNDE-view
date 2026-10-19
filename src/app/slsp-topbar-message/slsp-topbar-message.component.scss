@@ -5,17 +5,23 @@
     border-bottom: 1px solid #ccc;  
     background-color: var(--slsp-color-secondary);
     color: var(--slsp-color-on-secondary);
+
+    a {
+        color: var(--slsp-color-primary);
+        text-decoration: underline;
+    }
+
+    a:hover {
+        text-decoration-thickness: 2px;        
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--slsp-color-secondary);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
 }
-.slsp-topbar-message-container a {
-    color: var(--sys-primary);
-}
-.slsp-topbar-message-container a:hover {
-    text-decoration: underline;
-}
-.slsp-topbar-message-container a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-}
+
 #slspTopbarHeading {
     position: absolute;
     width: 1px;

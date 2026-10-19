@@ -1,0 +1,21 @@
+.slsp-offcampus-warning{
+    background-color: var(--slsp-color-secondary);
+    color: var(--slsp-color-on-secondary);
+    padding: 1rem;
+    border-radius: .25rem;
+
+    a {
+        color: var(--slsp-color-primary);
+        text-decoration: underline;
+    }
+
+    a:hover {
+        text-decoration-thickness: 2px;  
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--slsp-color-on-secondary);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+}

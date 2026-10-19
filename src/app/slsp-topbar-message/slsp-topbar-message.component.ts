@@ -8,10 +8,10 @@ If the value is NOT_DEFINED: message='' -> !message = falsy
 If the code does not exist in the codetables: message = 'slsp.topbarMessage.message'
 */
 
-import { Component, inject } from '@angular/core';
+import { Component, inject, ViewEncapsulation } from '@angular/core';
 import { catchError,  combineLatest,  map, Observable, of } from 'rxjs';
 import { TranslateService, TranslateModule } from '@ngx-translate/core';
-import { CommonModule } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { SafeHtml } from '@angular/platform-browser';
 import { SlspUtilsService } from '../services/slsp-utils.service';
 import { createFeatureSelector, createSelector, Store } from '@ngrx/store';
@@ -27,8 +27,9 @@ const selectConfig = createSelector(selectViewConfigState,(state) => state.confi
 @Component({
   selector: 'custom-slsp-topbar-message',
   standalone: true,
+  encapsulation: ViewEncapsulation.None,  
   imports: [
-    CommonModule,
+    AsyncPipe,
     TranslateModule
   ],   
   templateUrl: './slsp-topbar-message.component.html',

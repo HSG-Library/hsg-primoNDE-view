@@ -20,7 +20,7 @@ const proxyRules = [
   },
   {
     context: [
-      '/nde/custom/41SLSP_HSG/**'
+      '/nde/custom/41SLSP_HSG-HSGswisscovery_TestNDE/**'
     ],
     target: PROXY_TARGET,
     secure: true,
@@ -33,7 +33,7 @@ const proxyRules = [
       '/custom/*/assets/**',
       '/nde/custom/*/assets',
       '/nde/custom/*/assets/**',
-      '!/nde/custom/41SLSP_HSG/**'
+      '!/nde/custom/41SLSP_HSG-HSGswisscovery_TestNDE/**'
     ],
     target: 'not-needed',
     router: (req) => `${req.protocol}://${req.get('host')}`,
@@ -45,7 +45,7 @@ const proxyRules = [
   {
     context: [
       '/nde/custom/*/CENTRAL_CODE.txt',
-      '!/nde/custom/41SLSP_HSG/**'
+      '!/nde/custom/41SLSP_HSG-HSGswisscovery_TestNDE/**'
     ],
     target: PROXY_TARGET,
     secure: true,
@@ -80,7 +80,7 @@ const proxyRules = [
   {
     context: [
       '/nde/custom/**',
-      '!/nde/custom/41SLSP_HSG/**'
+      '!/nde/custom/41SLSP_HSG-HSGswisscovery_TestNDE/**'
     ],
     target: 'not-needed',
     router: (req) => {

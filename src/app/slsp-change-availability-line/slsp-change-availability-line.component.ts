@@ -1,7 +1,6 @@
 // change text of availability line in full display view for Alma-P records with no inventory,
 // based on almaInstitutionsList availabilityStatus
 
-import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, Input, AfterViewInit, OnDestroy, ElementRef } from '@angular/core';
 import { Store, createFeatureSelector, createSelector } from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
@@ -65,7 +64,7 @@ const selectFullDisplayDeliveryEntities = createSelector(selectFullDisplayRecord
 @Component({
   selector: 'custom-slsp-change-availability-line',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: '',
   styleUrl: './slsp-change-availability-line.component.scss'
 })
@@ -137,9 +136,6 @@ export class SlspChangeAvailabilityLineComponent implements AfterViewInit, OnDes
   private updateAvailabilityCodeText(text: string): void {
     const hostElement = this.el.nativeElement?.parentElement?.parentElement as HTMLElement | null;
     const selector = 'button .availability-code';
-    //const selector = '.mdc-button__label > span';
-    // mdc-button__label span  -- cdi_globaltitleindex_catalog_44617012  --- Further request options
-    // mdc-button__label span.availability-code  --  991093191089705501  -- check for available services
     const element = hostElement?.querySelector<HTMLElement>(selector);
     const sanitizedText = this.slspUtilsService.sanitizeHtml(text) ?? '';
     if (element) {
@@ -215,7 +211,6 @@ export function checkAvailabilityTranslationKey(delivery?: StoreDeliveryEntity['
   if (!delivery) {
     return null;
   }
-  //console.error("SlspChangeAvailabilityLineComponent delivery",delivery)
   const isAlmaP = delivery.deliveryCategory?.includes('Alma-P') ?? false;
   const isNoInventory = delivery.availability?.[0] === 'no_inventory';
   if (!isNoInventory || !isAlmaP) {

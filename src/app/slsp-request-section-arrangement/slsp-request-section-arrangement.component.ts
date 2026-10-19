@@ -114,10 +114,14 @@ export class SlspRequestSectionArrangementComponent {
       }
     });
 
-    const removeElements = document.querySelector('.nde-ngrs-get-it-other-location-vertical-line-container.ng-star-inserted, .nde-ngrs-get-it-other-location-separator.ng-star-inserted, mat-panel-title.mat-expansion-panel-header-title.mat-title-request.ng-star-inserted') as HTMLElement;
+
+
+    const removeElements = document.querySelector('.nde-ngrs-get-it-other-location-vertical-line-container.ng-star-inserted, .nde-ngrs-get-it-other-location-separator.ng-star-inserted') as HTMLElement;
     if (removeElements && removeElements.parentNode) {
       removeElements.parentNode.removeChild(removeElements);
     }
+
+    
     // Replace SVG for mat-icon[data-mat-icon-name="Mail"]
     const mailIcon = document.querySelector('mat-icon[data-mat-icon-name="Mail"] svg');
     if (mailIcon && mailIcon.parentNode) {

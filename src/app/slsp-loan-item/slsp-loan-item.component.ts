@@ -1,12 +1,13 @@
 /**
  * Handles DOM customizations for the loans list.
- * Problem: no original record exists for Rapido loans in Primo only copies with a new MMS ID.
+ * Problem: no original record exists for Rapido loans in Primo, only copies with a new MMS ID.
  *
  * - Identifies Rapido and ILL loans (barcode contains "RAPIDO" or "41SLSP") via the NgRx store.
  * - Disables the selection checkbox for each Rapido loan and replaces the title link with a span
  * - Observes the "select all" checkbox: when triggered, simulates a click on each
  *   temporarily re-enabled Rapido checkbox, so Angular Material deselects it in the store,
  *   then re-applies the disabled state and WCAG attributes.
+ * - if there are only rapido loans, disables the "select all" checkbox to avoid confusion, since it won't select any loans.
 */
 
 import { AfterViewInit, Component, DestroyRef, inject, OnDestroy, ViewEncapsulation } from '@angular/core';
@@ -41,7 +42,7 @@ export class SlspLoanItemComponent implements AfterViewInit, OnDestroy {
   private domUpdateTimeoutId: ReturnType<typeof setTimeout> | null = null;
   private selectAllTimeoutId: ReturnType<typeof setTimeout> | null = null;
   private reapplyDisabledTimeoutId: ReturnType<typeof setTimeout> | null = null;
-  private selectAllCheckbox: HTMLInputElement | null = null;
+  private inputSelectAllCheckbox: HTMLInputElement | null = null;
   private selectAllChangeHandler: (() => void) | null = null;
   private rapidoMMSIds = new Set<string>();
   private clickInterceptors = new Map<Element, EventListener>();
@@ -85,9 +86,9 @@ export class SlspLoanItemComponent implements AfterViewInit, OnDestroy {
       el.removeEventListener('click', handler, { capture: true });
     });
     this.clickInterceptors.clear();
-    if (this.selectAllCheckbox && this.selectAllChangeHandler) {
-      this.selectAllCheckbox.removeEventListener('change', this.selectAllChangeHandler);
-      this.selectAllCheckbox = null;
+    if (this.inputSelectAllCheckbox && this.selectAllChangeHandler) {
+      this.inputSelectAllCheckbox.removeEventListener('change', this.selectAllChangeHandler);
+      this.inputSelectAllCheckbox = null;
       this.selectAllChangeHandler = null;
     }
   }
@@ -139,7 +140,7 @@ export class SlspLoanItemComponent implements AfterViewInit, OnDestroy {
 
     });
 
-    this.setupSelectAllListener();
+    this.setupSelectAllListener(loans);
   }
 
   private extractDocId(href: string): string | null {
@@ -161,21 +162,35 @@ export class SlspLoanItemComponent implements AfterViewInit, OnDestroy {
   }
 
   // "Select All" checkbox
-  private setupSelectAllListener(): void {
-    const selectAllCheckbox = document.querySelector<HTMLInputElement>(
+  private setupSelectAllListener(loans: LoanItem[]): void {
+    const inputSelectAllCheckbox = document.querySelector<HTMLInputElement>(
       'input[aria-labelledby="main-checkbox-label"]'
     );
 
-    if (!selectAllCheckbox || selectAllCheckbox === this.selectAllCheckbox) {
+    if (!inputSelectAllCheckbox || inputSelectAllCheckbox === this.inputSelectAllCheckbox) {
       return;
     }
 
-    // Remove previous listener if the DOM element was replaced
-    if (this.selectAllCheckbox && this.selectAllChangeHandler) {
-      this.selectAllCheckbox.removeEventListener('change', this.selectAllChangeHandler);
+    // If there are only Rapido loans, disable the "select all" checkbox to avoid confusion, since it won't select any loans.
+    if (this.rapidoMMSIds.size === loans.length) {
+      const matSelectAllCheckbox = inputSelectAllCheckbox.closest('mat-checkbox');
+      if (matSelectAllCheckbox) {
+        matSelectAllCheckbox.classList.remove('mat-mdc-tooltip-trigger');
+        matSelectAllCheckbox.classList.add('slsp-checkbox-disabled');
+        matSelectAllCheckbox.setAttribute('aria-disabled', 'true');
+        matSelectAllCheckbox.setAttribute('aria-hidden', 'true');
+      }
+      inputSelectAllCheckbox.disabled = true;
+      inputSelectAllCheckbox.setAttribute('aria-disabled', 'true');
+      inputSelectAllCheckbox.setAttribute('tabindex', '-1');
     }
 
-    this.selectAllCheckbox = selectAllCheckbox;
+    // Remove previous listener if the DOM element was replaced
+    if (this.inputSelectAllCheckbox && this.selectAllChangeHandler) {
+      this.inputSelectAllCheckbox.removeEventListener('change', this.selectAllChangeHandler);
+    }
+
+    this.inputSelectAllCheckbox = inputSelectAllCheckbox;
     this.selectAllChangeHandler = () => {
       if (this.selectAllTimeoutId) {
         clearTimeout(this.selectAllTimeoutId);
@@ -185,7 +200,7 @@ export class SlspLoanItemComponent implements AfterViewInit, OnDestroy {
         this.unselectRapidoCheckboxes();
       }, 0);
     };
-    this.selectAllCheckbox.addEventListener('change', this.selectAllChangeHandler);
+    this.inputSelectAllCheckbox.addEventListener('change', this.selectAllChangeHandler);
   }
 
   // Remove selection from disabled checkboxes after "select all" is clicked

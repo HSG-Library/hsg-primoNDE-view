@@ -91,7 +91,7 @@ describe('SlspChangeAvailabilityLineComponent', () => {
 
   it('should sanitize and write availability text when element exists', () => {
     const hostElement = document.createElement('div');
-    hostElement.innerHTML = '<button class="mdc-button"><span class="mdc-button__label"><span>Original</span></span></button>';
+    hostElement.innerHTML = '<button class="mdc-button"><span class="availability-code">Original</span></button>';
     const existingObserver = jasmine.createSpyObj<MutationObserver>('MutationObserver', ['disconnect']);
 
     Object.defineProperty(component as object, 'el', {
@@ -103,7 +103,7 @@ describe('SlspChangeAvailabilityLineComponent', () => {
 
     (component as any).updateAvailabilityCodeText('<strong>unsafe</strong>');
 
-    const target = hostElement.querySelector('.mdc-button__label > span') as HTMLElement;
+    const target = hostElement.querySelector('button .availability-code') as HTMLElement;
     const button = hostElement.querySelector('button.mdc-button') as HTMLButtonElement;
     expect(slspUtilsServiceMock.sanitizeHtml).toHaveBeenCalledWith('<strong>unsafe</strong>');
     expect(target.innerHTML).toBe('SAFE_TEXT');
@@ -144,7 +144,7 @@ describe('SlspChangeAvailabilityLineComponent', () => {
     (component as any).updateAvailabilityCodeText('<img src=x onerror=alert(1)>');
 
     expect(slspUtilsServiceMock.sanitizeHtml).toHaveBeenCalledWith('<img src=x onerror=alert(1)>');
-    expect(observeForElementSpy).toHaveBeenCalledWith(hostElement, '.mdc-button__label > span', 'SAFE_TEXT');
+    expect(observeForElementSpy).toHaveBeenCalledWith(hostElement, 'button .availability-code', 'SAFE_TEXT');
   });
 
   it('should clear mutation observer on destroy', () => {

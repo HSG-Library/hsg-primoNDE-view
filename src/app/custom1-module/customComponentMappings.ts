@@ -25,8 +25,12 @@ import { SlspChangeAvailabilityLineComponent } from '../slsp-change-availability
 import { SlspRefineJournalRequestComponent } from "../slsp-refine-journal-request/slsp-refine-journal-request.component";
 import { SlspRapidoFormMessageComponent } from "../slsp-rapido-form-message/slsp-rapido-form-message.component";
 import { SlspLoanItemComponent } from '../slsp-loan-item/slsp-loan-item.component';
-import { SlspRapidoJournalRequestFormFieldsComponent } from '../slsp-rapido-journal-request-form-fields/slsp-rapido-journal-request-form-fields.component';
 import { SlspAdvancedSearchArrangementComponent } from '../slsp-advanced-search-arrangement/slsp-advanced-search-arrangement.component';
+import { SlspOffcampusWarningComponent } from '../slsp-offcampus-warning/slsp-offcampus-warning.component';
+import { SlspGetitItemReservationComponent } from "../slsp-getit-item-reservation/slsp-getit-item-reservation.component";
+import { SlspGetitHoldingReservationComponent } from "../slsp-getit-holding-reservation/slsp-getit-holding-reservation.component";
+import { SlspRapidoLabelReservationComponent } from "../slsp-rapido-label-reservation/slsp-rapido-label-reservation.component";
+import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangement/slsp-rapido-box-arrangement.component";
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 
@@ -63,8 +67,6 @@ export const selectorComponentMap = new Map<string, any>([
 // this module rearranges the request section in the full display service container
 ['nde-requests-after', SlspRequestSectionArrangementComponent],
 
-['nde-formly-field-custom-input-field-after', SlspRapidoJournalRequestFormFieldsComponent],
-
 // this module adds a link to edit personal details in the personal details view
 ['nde-personal-details-view-bottom', SlspEditPersonalDetailsComponent],
 
@@ -92,7 +94,7 @@ export const selectorComponentMap = new Map<string, any>([
 // this module adds a backdrop to popups for better visibility of the popup content
 ['nde-app-layout-after', SlspAddBackdropToPopupsComponent],
 
-// *****************************************this module hides the request bar in the full display for external data sources
+// this module hides the request bar in the full display for external data sources
 ['nde-full-display-container-bottom', SlspHideRequestbarForExtdsComponent],
 
 // creates a topbar message for NZ or IZ
@@ -118,6 +120,21 @@ export const selectorComponentMap = new Map<string, any>([
 
 // groups advanced search fields into sections by subtitle
 ['nde-advanced-search-after', SlspAdvancedSearchArrangementComponent],
+
+//  create hint for e-resources vpn activation
+['nde-view-it-before', SlspOffcampusWarningComponent],
+
+// this module eventually changes the GetIt button text on item level from "Loan" to "Reserve"
+['nde-location-item-bottom', SlspGetitItemReservationComponent],
+
+// this module eventually changes the GetIt button on holding level text from "Loan" to "Reserve"
+['nde-location-items-requests-bottom', SlspGetitHoldingReservationComponent],
+
+// this module eventually changes the rapido request button text from "Loan" to "Reserve"
+['nde-ngrs-offer-drawer-bottom', SlspRapidoLabelReservationComponent],
+
+// adds a Rapido box arrangement component to the offer bottom
+['nde-ngrs-offer-drawer-top', SlspRapidoBoxArrangementComponent],
 
 ['nde-requests-before', HsgOpenurlComponent],
 

@@ -14,6 +14,7 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
   private storeSubscription?: Subscription;
   private latestOfferInfo: unknown;
   private latestTileType?: string;
+  private hasOffer?: boolean;
   private lastRefineInProcess?: boolean;
 
   @Input() hostComponent!: any;
@@ -22,15 +23,18 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
     
 
     this.lastRefineInProcess = this.hostComponent?.refineInProcess;
+    
 
     this.storeSubscription = this.store.subscribe(state => {
       this.latestOfferInfo = state['ngrs-general']?.chosenOfferInformation?.offerInformation;
       this.latestTileType = state['ngrs-general']?.chosenOfferInformation?.tileType;
 
-       console.log('FULL STORE, offerInformation:', this.latestOfferInfo);
-       console.log('FULL STORE, state:', state);
-       console.log('FULL STORE, refined:', state["ngrs-general"].refined);
+       //console.log('FULL STORE, offerInformation:', this.latestOfferInfo);
+       //console.log('FULL STORE, state:', state);
+       //console.log('FULL STORE, refined:', state["ngrs-general"].refined);
 
+       
+       
       this.updateRequestButtonState();
     });
   }
@@ -39,14 +43,18 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
     if (this.latestTileType !== 'physicalJournal') {
       return;
     }
-    console.log('HOST COMPONENT isDisabled:', this.hostComponent?.isDisabled);
-     console.log('HOST COMPONENT:', this.hostComponent);
-     console.log('HOST COMPONENT refineInProcess:', this.hostComponent?.refineInProcess);
-     
+    //console.log('HOST COMPONENT isDisabled:', this.hostComponent?.isDisabled);
+    // console.log('HOST COMPONENT:', this.hostComponent);
+    // console.log('HOST COMPONENT offer[Symbol(SIGNAL)].value', this.hostComponent.offer());
+     //console.log('HOST COMPONENT refineInProcess:', this.hostComponent?.refineInProcess);
+    // console.log('offer unavailableResource:', this.hostComponent.offer().offerInformation?.unavailableResource);
+  
+    this.updateRefineButtonState();
+
     const currentRefineInProcess = this.hostComponent?.refineInProcess;
 
     if (currentRefineInProcess !== this.lastRefineInProcess) {
-       console.log('HOST COMPONENT refineInProcess changed:', currentRefineInProcess);
+      //console.log('HOST COMPONENT refineInProcess changed:', currentRefineInProcess);
       this.lastRefineInProcess = currentRefineInProcess;
       this.updateRequestButtonState();
     }
@@ -72,6 +80,19 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
 
     requestButton.disabled = this.latestOfferInfo === undefined || !!this.hostComponent?.refineInProcess;
     requestButton.dataset['physicalJournalOverride'] = 'true';
+  }
+
+  private updateRefineButtonState() {
+    const refineButton = document.querySelector(
+      'nde-formly-refine-offer-button button'
+    ) as HTMLButtonElement | null;
+
+    if (!refineButton) {
+      return;
+    }
+
+    const publicationDate = this.hostComponent?.form?.controls?.publicationDate?.value;
+    refineButton.disabled = !/^\d{4}$/.test(String(publicationDate ?? ''));
   }
 
   ngOnDestroy() {
