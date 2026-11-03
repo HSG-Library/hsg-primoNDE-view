@@ -1,4 +1,4 @@
-import {ApplicationRef, DoBootstrap, Injector, NgModule} from '@angular/core';
+import {ApplicationRef, DoBootstrap, ErrorHandler, Injector, NgModule} from '@angular/core';
 import {BrowserModule} from '@angular/platform-browser';
 import {AppComponent} from './app.component';
 import {createCustomElement, NgElementConstructor} from "@angular/elements";
@@ -10,6 +10,7 @@ import { AutoAssetSrcDirective } from './services/auto-asset-src.directive';
 import {SHELL_ROUTER} from "./injection-tokens";
 import { provideHttpClient } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { HsgErrorHandler, installHsgGlobalErrorListeners } from './hsg-error-handler/hsg-error-handler';
 
 
 
@@ -29,7 +30,8 @@ export const AppModule = ({providers, shellRouter}: {providers:any, shellRouter:
     providers: [
       ...providers, 
       {provide: SHELL_ROUTER, useValue: shellRouter},
-      provideHttpClient()
+      provideHttpClient(),
+      {provide: ErrorHandler, useClass: HsgErrorHandler}
     ],
     bootstrap: []
   })
@@ -41,6 +43,7 @@ export const AppModule = ({providers, shellRouter}: {providers:any, shellRouter:
     }
 
     ngDoBootstrap(appRef: ApplicationRef) {
+      installHsgGlobalErrorListeners();
       for (const [key, value] of selectorComponentMap) {
         const customElement = createCustomElement(value, {injector: this.injector});
         this.webComponentSelectorMap.set(key, customElement);
