@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideMockStore } from '@ngrx/store/testing';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { HsgOpenurlComponent } from './hsg-openurl.component';
 
@@ -8,7 +10,8 @@ describe('HsgOpenurlComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HsgOpenurlComponent]
+      imports: [HsgOpenurlComponent, TranslateModule.forRoot()],
+      providers: [provideMockStore({ initialState: {} })]
     })
     .compileComponents();
 

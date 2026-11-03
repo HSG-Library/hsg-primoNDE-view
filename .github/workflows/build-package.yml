@@ -1,0 +1,63 @@
+# Reusable workflow: runs the HSG tests, builds the customization package for one view
+# and uploads the zip as workflow artifact. Called by ci.yml, develop-package.yml and release.yml.
+#
+# INST_ID / VIEW_ID are passed as environment variables. postbuild.js loads build-settings.env via dotenv,
+# which does not override variables that are already set - so build-settings.env stays as is for local development.
+
+name: Build package
+
+on:
+  workflow_call:
+    inputs:
+      inst_id:
+        description: Institution code, e.g. 41SLSP_HSG
+        required: true
+        type: string
+      view_id:
+        description: View code, e.g. HSGswisscovery_TestNDE
+        required: true
+        type: string
+    outputs:
+      package_name:
+        description: Name of the package (zip without extension, also the top folder in the zip)
+        value: ${{ jobs.build.outputs.package_name }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      package_name: ${{ steps.package.outputs.name }}
+    env:
+      INST_ID: ${{ inputs.inst_id }}
+      VIEW_ID: ${{ inputs.view_id }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # only the HSG specs - the SLSP code (and its specs) is maintained by SLSP
+      - name: Test (HSG components)
+        run: npm run test:hsg
+
+      - name: Build
+        run: npm run build
+
+      - name: Package name
+        id: package
+        run: echo "name=${INST_ID}-${VIEW_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.name }}
+          path: dist/${{ steps.package.outputs.name }}.zip
+          if-no-files-found: error

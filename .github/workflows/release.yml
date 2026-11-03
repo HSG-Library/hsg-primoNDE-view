@@ -1,0 +1,61 @@
+# Push to main: builds the package for the production view and creates a release vYYYY.MM.DD-HHMMSS (Europe/Zurich).
+# The package still has to be uploaded in Alma manually (Discovery > View List > Edit > Manage Customization Package).
+
+name: Create release package
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  INST_ID: 41SLSP_HSG
+  # production view - TODO: set the view code of the production NDE view (still unknown).
+  # As long as it starts with TODO_ the release job fails on purpose, so no wrongly named package is published.
+  VIEW_ID: TODO_PROD_VIEW_ID
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    outputs:
+      inst_id: ${{ env.INST_ID }}
+      view_id: ${{ env.VIEW_ID }}
+    steps:
+      - name: Check view id
+        run: |
+          if [[ "$VIEW_ID" == TODO_* ]]; then
+            echo "::error::VIEW_ID of the production view is not set yet (.github/workflows/release.yml)"
+            exit 1
+          fi
+
+  build:
+    needs: config
+    uses: ./.github/workflows/build-package.yml
+    with:
+      inst_id: ${{ needs.config.outputs.inst_id }}
+      view_id: ${{ needs.config.outputs.view_id }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PACKAGE: ${{ needs.build.outputs.package_name }}
+
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.PACKAGE }}
+
+      - name: Create release
+        run: |
+          VERSION="v$(TZ=Europe/Zurich date +'%Y.%m.%d-%H%M%S')"
+          gh release create "$VERSION" "$PACKAGE.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Release $VERSION" \
+            --generate-notes

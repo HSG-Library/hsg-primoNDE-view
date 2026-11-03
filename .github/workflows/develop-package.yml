@@ -1,0 +1,61 @@
+# Push to develop: builds the package for the test view (sandbox) and replaces the pre-release "latest-develop".
+# The package still has to be uploaded in Alma manually (Discovery > View List > Edit > Manage Customization Package).
+
+name: Create latest develop package
+
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+# only one run at a time, the latest push wins
+concurrency:
+  group: develop-package
+  cancel-in-progress: true
+
+env:
+  INST_ID: 41SLSP_HSG
+  # test view (sandbox)
+  VIEW_ID: HSGswisscovery_TestNDE
+
+jobs:
+  config:
+    runs-on: ubuntu-latest
+    outputs:
+      inst_id: ${{ env.INST_ID }}
+      view_id: ${{ env.VIEW_ID }}
+    steps:
+      - run: echo "Building ${INST_ID}-${VIEW_ID}"
+
+  build:
+    needs: config
+    uses: ./.github/workflows/build-package.yml
+    with:
+      inst_id: ${{ needs.config.outputs.inst_id }}
+      view_id: ${{ needs.config.outputs.view_id }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PACKAGE: ${{ needs.build.outputs.package_name }}
+
+    steps:
+      - name: Download package
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ env.PACKAGE }}
+
+      - name: Replace pre-release latest-develop
+        run: |
+          gh release delete latest-develop --repo "$GITHUB_REPOSITORY" --cleanup-tag --yes || true
+          gh release create latest-develop "$PACKAGE.zip" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Latest development package" \
+            --notes "Package for the test view ${PACKAGE}, built from develop (${GITHUB_SHA::7})."
