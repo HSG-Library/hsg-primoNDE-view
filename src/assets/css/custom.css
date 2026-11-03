@@ -102,7 +102,7 @@
 
   /* view color definitions */
   /* Union View */
-  /*--slsp-color-primary: #4E4A99;
+  --slsp-color-primary: #4E4A99;
   --slsp-color-on-primary: #ffffff;
   --slsp-color-primary-shade: #5b5bb5;
   --slsp-color-secondary: #8adbd0;
@@ -110,19 +110,6 @@
   --slsp-color-secondary-shade: #2d9184;
   --slsp-color-background: #ffffff;
   --slsp-color-on-background: #070059;
-  */
-
-  /* HSG View  */
-  --slsp-color-primary: #00802f;
-  --slsp-color-on-primary: #ffffff;;
-  --slsp-color-primary-shade: #4dbb5a;
-  --slsp-color-secondary: #49cb90;
-  --slsp-color-on-secondary: #111111;
-  --slsp-color-secondary-shade: #49cb90;
-  --slsp-color-background: #ffffff;
-  --slsp-color-on-background: #00802f;
-
-
 
   /* === MAPPING TO MDC COMPONENTS === */
 
@@ -1680,3 +1667,28 @@ mat-panel-title.mat-expansion-panel-header-title span.title-first-upper.mat-titl
 nde-request-card mat-card {
   margin-bottom: 1rem !important;
 }
+
+
+/*****************************************************/
+/*===================== HSG START ===================*/
+/*****************************************************/
+/* HSG customizations.
+   SLSP update: replace everything ABOVE this marker with the new SLSP file, keep this block as is.
+   Rules here override SLSP rules with the same selector (and same !important), because they come later.
+   Keep this file excluded from automatic formatting, so diffs against the SLSP version stay small. */
+
+/* HSG color scheme - overrides the view color definitions in "010 General - Color scheme" */
+:root {
+  --slsp-color-primary: #00802f;
+  --slsp-color-on-primary: #ffffff;
+  --slsp-color-primary-shade: #4dbb5a;
+  --slsp-color-secondary: #49cb90;
+  --slsp-color-on-secondary: #111111;
+  --slsp-color-secondary-shade: #49cb90;
+  --slsp-color-background: #ffffff;
+  --slsp-color-on-background: #00802f;
+}
+
+/*****************************************************/
+/*===================== HSG END =====================*/
+/*****************************************************/
