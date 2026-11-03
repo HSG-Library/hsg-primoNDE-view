@@ -1,0 +1,11 @@
+# Files from SLSP - keep their formatting, so diffs against the SLSP versions stay small
+src/assets/css/custom.css
+src/assets/js/custom.js
+src/app/slsp-*/
+
+# Files from the ExLibris customModule (upstream) - keep their formatting
+proxy/
+README-exlibris.md
+
+# build output
+dist/
