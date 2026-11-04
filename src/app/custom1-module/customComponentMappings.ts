@@ -80,7 +80,8 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-base-request-form-bottom', SlspRapidoLabelPickupLocationComponent],
 
 // this module changes the language order in the language selector
-['nde-language-selector-presenter-after', SlspChangeLanguageOrderComponent],
+// Not needed in the HSG-View since we only have German and English and the default order is alright.
+//['nde-language-selector-presenter-after', SlspChangeLanguageOrderComponent],
 
 // this module replaces the library logo with a white version for better visibility in the windows high contrast mode
 ['nde-logo-before', SlspWhiteLibraryLogoComponent],
