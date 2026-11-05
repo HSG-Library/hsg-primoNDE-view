@@ -31,10 +31,16 @@ Project overview, setup and releases: [README.md](README.md).
 - **Signals over observables.** Use `signal()`, `computed()` and `store.selectSignal(...)` for state. Use RxJS only where it fits better (HTTP, event streams) and convert with `toSignal()` for templates. Signal Forms are not available in Angular 18 – use `ngModel` with signals.
 - **Explicit access modifiers.** Always write `public` or `private` (or `protected`) on properties and methods.
 - **Meaningful names.** Names say what something is or does (`fullDisplayRecord`, `isOpenAccess()`), no abbreviations or generic names (`data`, `tmp`, `x`).
-- **Comments** explain _why_, not _what_. Every component starts with a short header comment: what it does, which hook it uses, which label keys it needs.
+- **Comments** explain _why_, not _what_.
+- **README per component:** every component folder (`src/app/hsg-*/`) has a short `README.md` instead of a header comment in the code:
+  - what the component does (2–3 sentences)
+  - hook (e.g. `nde-view-it-after`) and where it shows up in Primo
+  - how to see it: test URL(s), search terms or example records (no personal data)
+  - label keys it needs (Alma: _Discovery > Labels > NDE Custom Defined Labels_)
+  - optional: config, special cases, known limitations
 - **Language:** code, comments and docs in English.
 - **Console output:** no leftover debug `console.log`. Logs and errors from HSG code use the prefix `**HSG-SWISSCOVERY**` (`HSG_ERROR_LOG_PREFIX` in `src/app/hsg-error-handler/hsg-error-handler.ts`).
-- **Keep docs up to date:** update the component header comment when behavior, hook or label keys change, and the README when setup, scripts, workflows or conventions change.
+- **Keep docs up to date:** update the component `README.md` when behavior, hook, test URLs or label keys change, and the README when setup, scripts, workflows or conventions change.
 - **Existing code:** apply these rules to new code. Bring existing code up to them only where your task touches it anyway – and as a separate change, not mixed into a feature.
 
 ## Accessibility
@@ -53,7 +59,7 @@ The NDE must stay accessible – our components too.
 - **Don't change SLSP or ExLibris files** (`src/app/slsp-*`, `src/assets/css/custom.css` above the `HSG START` marker, `src/assets/js/custom.js`, `proxy/`). Prettier and ESLint only cover HSG files (`.prettierignore`, `eslint.config.js`) – keep it that way.
 - **HSG code:** one folder per feature, prefix `hsg-`, selector `custom-hsg-…`, registered in `src/app/custom1-module/customComponentMappings.ts`. Only one component per hook – check that the hook is still free.
 - **CSS overrides** go into the `HSG START` … `HSG END` block at the end of `src/assets/css/custom.css`.
-- **Labels** are never hardcoded: use keys `hsg.<module>.<key>` with `safeTranslate` (not `translate`, see `src/app/pipes/safe-translate.pipe.ts`) and list new keys in the component header – they have to be created in Alma.
+- **Labels** are never hardcoded: use keys `hsg.<module>.<key>` with `safeTranslate` (not `translate`, see `src/app/pipes/safe-translate.pipe.ts`) and list new keys in the component `README.md` – they have to be created in Alma.
 - **Router:** use `inject(SHELL_ROUTER)`, not `inject(Router)` (the module's own router is disabled).
 - **Tests:** write specs for logic (pure functions, component behavior). Only HSG specs run (`npm run test:hsg`).
 - **No new dependencies** without asking.

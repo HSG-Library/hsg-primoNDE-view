@@ -34,7 +34,7 @@ Restart `npm run start:proxy` after changing the proxy config.
 All labels are maintained in Alma, not in the code: _Discovery > Labels > NDE Custom Defined Labels_.
 Key format: `hsg.<module>.<key>`, e.g. `hsg.reportBrokenLink.linkText`.
 Use them in templates with `{{ 'hsg.<module>.<key>' | safeTranslate | async }}` (`src/app/pipes/safe-translate.pipe.ts`).
-List new keys in the component's header comment.
+List new keys in the component's `README.md`.
 
 ## Conventions
 
