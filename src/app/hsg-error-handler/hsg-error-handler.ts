@@ -48,9 +48,12 @@ export function installHsgGlobalErrorListeners(): void {
     }
   });
 
-  window.addEventListener('unhandledrejection', (event: PromiseRejectionEvent) => {
-    if (isFromCustomCode(event.reason)) {
-      logError(event.reason, 'unhandledrejection');
-    }
-  });
+  window.addEventListener(
+    'unhandledrejection',
+    (event: PromiseRejectionEvent) => {
+      if (isFromCustomCode(event.reason)) {
+        logError(event.reason, 'unhandledrejection');
+      }
+    },
+  );
 }

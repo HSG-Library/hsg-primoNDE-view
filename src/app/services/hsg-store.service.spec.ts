@@ -8,7 +8,7 @@ describe('HsgStoreService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideMockStore({ initialState: {} })]
+      providers: [provideMockStore({ initialState: {} })],
     });
     service = TestBed.inject(HsgStoreService);
   });

@@ -17,7 +17,7 @@ Project overview, setup and releases: [README.md](README.md).
 - **Ask if you are not sure** – about requirements, behavior, naming or where something belongs. Don't guess.
 - **Never commit, never push.** Leave all changes in the working tree for a human to review.
 - **Verify before you say it's done:**
-  - format the files you changed: `npx prettier --write <files>` (not `npm run format` on the whole repo – that is a separate, deliberate change)
+  - format: `npm run format` (only HSG files, see `.prettierignore`)
   - lint: `npm run lint` (only HSG code, see `eslint.config.js`) – fix errors, don't add new warnings
   - run the tests: `npm run test:hsg`
   - build: `npm run build`
@@ -50,7 +50,7 @@ The NDE must stay accessible – our components too.
 
 ## Project rules
 
-- **Don't change SLSP or ExLibris files** (`src/app/slsp-*`, `src/assets/css/custom.css` above the `HSG START` marker, `src/assets/js/custom.js`, `proxy/`). They are listed in `.prettierignore` – don't format them either.
+- **Don't change SLSP or ExLibris files** (`src/app/slsp-*`, `src/assets/css/custom.css` above the `HSG START` marker, `src/assets/js/custom.js`, `proxy/`). Prettier and ESLint only cover HSG files (`.prettierignore`, `eslint.config.js`) – keep it that way.
 - **HSG code:** one folder per feature, prefix `hsg-`, selector `custom-hsg-…`, registered in `src/app/custom1-module/customComponentMappings.ts`. Only one component per hook – check that the hook is still free.
 - **CSS overrides** go into the `HSG START` … `HSG END` block at the end of `src/assets/css/custom.css`.
 - **Labels** are never hardcoded: use keys `hsg.<module>.<key>` with `safeTranslate` (not `translate`, see `src/app/pipes/safe-translate.pipe.ts`) and list new keys in the component header – they have to be created in Alma.

@@ -31,27 +31,26 @@ Restart `npm run start:proxy` after changing the proxy config.
 
 ## Translations
 
-All labels are maintained in Alma, not in the code: *Discovery > Labels > NDE Custom Defined Labels*.
+All labels are maintained in Alma, not in the code: _Discovery > Labels > NDE Custom Defined Labels_.
 Key format: `hsg.<module>.<key>`, e.g. `hsg.reportBrokenLink.linkText`.
 Use them in templates with `{{ 'hsg.<module>.<key>' | safeTranslate | async }}` (`src/app/pipes/safe-translate.pipe.ts`).
 List new keys in the component's header comment.
 
 ## Conventions
 
-- Format files with [Prettier](https://prettier.io/) (`.prettierrc.json`). SLSP and ExLibris files are excluded in `.prettierignore` to keep diffs against their versions small.
-- `npm run format` / `npm run format:check` format or check the whole repo.
+- Format with [Prettier](https://prettier.io/): `npm run format` / `npm run format:check` (also run in CI). Only HSG files are formatted – `.prettierignore` is an allowlist, SLSP and ExLibris files keep their formatting to keep diffs against their versions small.
 - Coding guidelines for humans and AI agents: [AGENTS.md](AGENTS.md).
 
 ## Branches and releases
 
-| Branch / event | Workflow | Result |
-|---|---|---|
-| Pull request to `develop` / `main` | `ci.yml` | tests + build |
-| Push to `develop` | `develop-package.yml` | pre-release `latest-develop` with the package for the test view |
-| Push to `main` | `release.yml` | release `vYYYY.MM.DD-HHMMSS` with the package for the production view |
+| Branch / event                     | Workflow              | Result                                                                |
+| ---------------------------------- | --------------------- | --------------------------------------------------------------------- |
+| Pull request to `develop` / `main` | `ci.yml`              | tests + build                                                         |
+| Push to `develop`                  | `develop-package.yml` | pre-release `latest-develop` with the package for the test view       |
+| Push to `main`                     | `release.yml`         | release `vYYYY.MM.DD-HHMMSS` with the package for the production view |
 
 The view codes are set in the workflow files (`env: VIEW_ID`).
-Upload the zip from the release in Alma: *Discovery > View List > Edit > Manage Customization Package*. There is no API for this, it stays manual.
+Upload the zip from the release in Alma: _Discovery > View List > Edit > Manage Customization Package_. There is no API for this, it stays manual.
 
 ## Contact
 

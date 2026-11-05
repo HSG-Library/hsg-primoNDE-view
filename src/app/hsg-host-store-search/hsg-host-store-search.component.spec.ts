@@ -8,7 +8,7 @@ describe('HsgHostStoreSearchComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HsgHostStoreSearchComponent]
+      imports: [HsgHostStoreSearchComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HsgHostStoreSearchComponent);

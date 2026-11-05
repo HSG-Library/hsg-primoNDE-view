@@ -11,9 +11,8 @@ describe('HsgOpenurlComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HsgOpenurlComponent, TranslateModule.forRoot()],
-      providers: [provideMockStore({ initialState: {} })]
-    })
-    .compileComponents();
+      providers: [provideMockStore({ initialState: {} })],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(HsgOpenurlComponent);
     component = fixture.componentInstance;

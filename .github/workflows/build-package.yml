@@ -44,6 +44,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # only HSG files are checked (see .prettierignore)
+      - name: Check formatting (HSG files)
+        run: npm run format:check
+
       # only HSG code is linted (see eslint.config.js)
       - name: Lint (HSG code)
         run: npm run lint

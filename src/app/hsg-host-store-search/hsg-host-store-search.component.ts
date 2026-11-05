@@ -3,7 +3,7 @@ import { Component, Input, OnDestroy, OnInit, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
 
-// Example usage in console: 
+// Example usage in console:
 // window.hsgHostStoreSearch.search("pickup", { searchMode: "both", searchTarget: "both", caseSensitive: false })
 
 type SearchMode = 'both' | 'key' | 'value';
@@ -40,7 +40,7 @@ declare global {
   standalone: true,
   imports: [],
   templateUrl: './hsg-host-store-search.component.html',
-  styleUrl: './hsg-host-store-search.component.scss'
+  styleUrl: './hsg-host-store-search.component.scss',
 })
 export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
   @Input() public hostComponent: any = {};
@@ -64,13 +64,14 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
 
     console.log('[HSG HostStoreSearch] HostComponent:', this.hostComponent);
     console.log(
-      '[HSG HostStoreSearch] Console API bereit: window.hsgHostStoreSearch.search("deinSuchbegriff", { searchMode: "both", searchTarget: "both", caseSensitive: false })'
+      '[HSG HostStoreSearch] Console API bereit: window.hsgHostStoreSearch.search("deinSuchbegriff", { searchMode: "both", searchTarget: "both", caseSensitive: false })',
     );
 
     window.hsgHostStoreSearch = {
-      search: (query: string, options?: ConsoleSearchOptions) => this.searchInConsole(query, options),
+      search: (query: string, options?: ConsoleSearchOptions) =>
+        this.searchInConsole(query, options),
       hostComponent: this.hostComponent,
-      getStoreSnapshot: () => this.storeSnapshot
+      getStoreSnapshot: () => this.storeSnapshot,
     };
   }
 
@@ -82,7 +83,10 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
     }
   }
 
-  public searchInConsole(query: string, options: ConsoleSearchOptions = {}): SearchResult[] {
+  public searchInConsole(
+    query: string,
+    options: ConsoleSearchOptions = {},
+  ): SearchResult[] {
     this.query = query ?? '';
     this.searchMode = options.searchMode ?? 'both';
     this.searchTarget = options.searchTarget ?? 'both';
@@ -92,7 +96,9 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
 
     if (!trimmedQuery) {
       this.results = [];
-      console.log('[HSG HostStoreSearch] Leere Query. Keine Suche ausgefuehrt.');
+      console.log(
+        '[HSG HostStoreSearch] Leere Query. Keine Suche ausgefuehrt.',
+      );
       return this.results;
     }
 
@@ -101,13 +107,23 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
 
     if (this.searchTarget === 'both' || this.searchTarget === 'host') {
       allResults.push(
-        ...this.findMatches(this.hostComponent, 'hostComponent', normalizedQuery, 'hostComponent')
+        ...this.findMatches(
+          this.hostComponent,
+          'hostComponent',
+          normalizedQuery,
+          'hostComponent',
+        ),
       );
     }
 
     if (this.searchTarget === 'both' || this.searchTarget === 'store') {
       allResults.push(
-        ...this.findMatches(this.storeSnapshot, 'store', normalizedQuery, 'store')
+        ...this.findMatches(
+          this.storeSnapshot,
+          'store',
+          normalizedQuery,
+          'store',
+        ),
       );
     }
 
@@ -118,7 +134,7 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
       query: trimmedQuery,
       searchMode: this.searchMode,
       searchTarget: this.searchTarget,
-      caseSensitive: this.caseSensitive
+      caseSensitive: this.caseSensitive,
     });
     console.log(`[HSG HostStoreSearch] Treffer: ${this.results.length}`);
 
@@ -134,7 +150,7 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
     currentPath: string,
     normalizedQuery: string,
     source: MatchSource,
-    visited: WeakSet<object> = new WeakSet<object>()
+    visited: WeakSet<object> = new WeakSet<object>(),
   ): SearchResult[] {
     if (data === null || data === undefined) {
       return [];
@@ -157,7 +173,9 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
     if (Array.isArray(data)) {
       data.forEach((item, index) => {
         const itemPath = `${currentPath}[${index}]`;
-        localResults.push(...this.findMatches(item, itemPath, normalizedQuery, source, visited));
+        localResults.push(
+          ...this.findMatches(item, itemPath, normalizedQuery, source, visited),
+        );
       });
       return localResults;
     }
@@ -170,14 +188,24 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
           source,
           path: nextPath,
           matchType: 'key',
-          valuePreview: this.toPreview(value)
+          valuePreview: this.toPreview(value),
         });
       }
 
       if (typeof value === 'object' && value !== null) {
-        localResults.push(...this.findMatches(value, nextPath, normalizedQuery, source, visited));
+        localResults.push(
+          ...this.findMatches(
+            value,
+            nextPath,
+            normalizedQuery,
+            source,
+            visited,
+          ),
+        );
       } else {
-        localResults.push(...this.matchValue(value, nextPath, normalizedQuery, source));
+        localResults.push(
+          ...this.matchValue(value, nextPath, normalizedQuery, source),
+        );
       }
     });
 
@@ -188,7 +216,7 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
     value: unknown,
     path: string,
     normalizedQuery: string,
-    source: MatchSource
+    source: MatchSource,
   ): SearchResult[] {
     if (!this.canMatchValue()) {
       return [];
@@ -204,12 +232,14 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
       return [];
     }
 
-    return [{
-      source,
-      path,
-      matchType: 'value',
-      valuePreview: this.toPreview(value)
-    }];
+    return [
+      {
+        source,
+        path,
+        matchType: 'value',
+        valuePreview: this.toPreview(value),
+      },
+    ];
   }
 
   private canMatchKey(): boolean {
@@ -231,7 +261,9 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
 
     try {
       const serialized = JSON.stringify(value);
-      return serialized.length > 200 ? `${serialized.slice(0, 200)}...` : serialized;
+      return serialized.length > 200
+        ? `${serialized.slice(0, 200)}...`
+        : serialized;
     } catch {
       return String(value);
     }
