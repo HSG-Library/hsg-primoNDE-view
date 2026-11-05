@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- debug tool: prints hostComponent/store search results to the console on purpose */
 import { Component, Input, OnDestroy, OnInit, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';
@@ -42,7 +43,7 @@ declare global {
   styleUrl: './hsg-host-store-search.component.scss'
 })
 export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
-  @Input() hostComponent: any = {};
+  @Input() public hostComponent: any = {};
 
   private query = '';
   private searchMode: SearchMode = 'both';
@@ -54,7 +55,7 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
   private storeSnapshot: any = {};
   private storeSubscription?: Subscription;
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     if (this.store) {
       this.storeSubscription = this.store.subscribe((state: any) => {
         this.storeSnapshot = state;
@@ -73,7 +74,7 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
     };
   }
 
-  ngOnDestroy(): void {
+  public ngOnDestroy(): void {
     this.storeSubscription?.unsubscribe();
 
     if (window.hsgHostStoreSearch) {
@@ -81,7 +82,7 @@ export class HsgHostStoreSearchComponent implements OnInit, OnDestroy {
     }
   }
 
-  searchInConsole(query: string, options: ConsoleSearchOptions = {}): SearchResult[] {
+  public searchInConsole(query: string, options: ConsoleSearchOptions = {}): SearchResult[] {
     this.query = query ?? '';
     this.searchMode = options.searchMode ?? 'both';
     this.searchTarget = options.searchTarget ?? 'both';

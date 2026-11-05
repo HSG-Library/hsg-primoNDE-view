@@ -1,21 +1,49 @@
-<div *ngIf="showText$ | async" class="hsg-openurl-container">
-        <p>{{'hsg.openurl.text' | translate}}</p>
-        <a *ngIf="isBookOrUnknown$ | async" href="{{ 'hsg.openurl.link.interlib' | translate }}" target="_blank"
-                rel="noopener noreferrer">{{'hsg.openurl.linkText.interlib' | translate}}
-                <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fit=""
-                        preserveAspectRatio="xMidYMid meet" focusable="false">
-                        <path
-                                d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z">
-                        </path>
-                </svg>
-                <br></a>
-        <a *ngIf="isJournalOrUnknown$ | async" href="{{ 'hsg.openurl.link.journal' | translate }}" target="_blank"
-                rel="noopener noreferrer">{{'hsg.openurl.linkText.journal' | translate}}
-                <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fit=""
-                        preserveAspectRatio="xMidYMid meet" focusable="false">
-                        <path
-                                d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z">
-                        </path>
-                </svg>
-                <br></a>
-</div>
+@if (showText$ | async) {
+  <div class="hsg-openurl-container">
+    <p>{{ 'hsg.openurl.text' | translate }}</p>
+    @if (isBookOrUnknown$ | async) {
+      <a
+        href="{{ 'hsg.openurl.link.interlib' | translate }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ 'hsg.openurl.linkText.interlib' | translate }}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          fit=""
+          preserveAspectRatio="xMidYMid meet"
+          focusable="false"
+        >
+          <path
+            d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"
+          ></path>
+        </svg>
+        <br
+      /></a>
+    }
+    @if (isJournalOrUnknown$ | async) {
+      <a
+        href="{{ 'hsg.openurl.link.journal' | translate }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ 'hsg.openurl.linkText.journal' | translate }}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          fit=""
+          preserveAspectRatio="xMidYMid meet"
+          focusable="false"
+        >
+          <path
+            d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"
+          ></path>
+        </svg>
+        <br
+      /></a>
+    }
+  </div>
+}

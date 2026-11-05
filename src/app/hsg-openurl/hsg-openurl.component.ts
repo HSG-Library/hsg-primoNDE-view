@@ -18,19 +18,19 @@ export class HsgOpenurlComponent {
 
   private readonly openurl$: Observable<boolean> = this.hsgStoreService.checkRouterState$('openurl')
 
-  readonly noAvailability$: Observable<boolean> = this.hsgStoreService.availability$.pipe(
+  public readonly noAvailability$: Observable<boolean> = this.hsgStoreService.availability$.pipe(
     map(availability => availability?.includes('no_inventory') ?? false)
   );
 
-  readonly showText$: Observable<boolean> = combineLatest([this.openurl$, this.noAvailability$]).pipe(
+  public readonly showText$: Observable<boolean> = combineLatest([this.openurl$, this.noAvailability$]).pipe(
     map(([openurl, noAvailability]) => openurl && noAvailability)
   );
 
-  readonly isBookOrUnknown$: Observable<boolean> = combineLatest([this.hsgStoreService.containsIsbn$, this.hsgStoreService.containsIssn$]).pipe(
+  public readonly isBookOrUnknown$: Observable<boolean> = combineLatest([this.hsgStoreService.containsIsbn$, this.hsgStoreService.containsIssn$]).pipe(
     map(([isbn, issn]) => !!isbn || (!isbn && !issn))
   );
 
-  readonly isJournalOrUnknown$: Observable<boolean> = combineLatest([this.hsgStoreService.containsIsbn$, this.hsgStoreService.containsIssn$]).pipe(
+  public readonly isJournalOrUnknown$: Observable<boolean> = combineLatest([this.hsgStoreService.containsIsbn$, this.hsgStoreService.containsIssn$]).pipe(
     map(([isbn, issn]) => !!issn || (!isbn && !issn))
   );
 
