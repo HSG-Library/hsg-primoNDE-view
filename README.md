@@ -26,6 +26,7 @@ Restart `npm run start:proxy` after changing the proxy config.
 - **SLSP code:** `slsp-*` components, `src/assets/css/custom.css` and `src/assets/js/custom.js` come from SLSP – don't change them, take updates from the SLSP repo.
 - **CSS:** HSG styles go into the block `HSG START` … `HSG END` at the end of `src/assets/css/custom.css`. Same selector as SLSP is enough to override. On SLSP updates replace everything above the block.
 - **Tests:** `npm run test:hsg`, also run in CI. Only the unit tests of the HSG modules (`src/app/hsg-*`, `src/app/services/hsg-*`) run – the SLSP specs are not maintained by us and are skipped.
+- **Lint:** `npm run lint`, also run in CI. Only HSG code is linted (`eslint.config.js`), including accessibility checks for templates.
 - **Build:** `npm run build` → `dist/41SLSP_HSG-<VIEW_ID>.zip`. View code for local builds: `build-settings.env`.
 
 ## Translations
@@ -38,6 +39,8 @@ List new keys in the component's header comment.
 ## Conventions
 
 - Format files with [Prettier](https://prettier.io/) (`.prettierrc.json`). SLSP and ExLibris files are excluded in `.prettierignore` to keep diffs against their versions small.
+- `npm run format` / `npm run format:check` format or check the whole repo.
+- Coding guidelines for humans and AI agents: [AGENTS.md](AGENTS.md).
 
 ## Branches and releases
 

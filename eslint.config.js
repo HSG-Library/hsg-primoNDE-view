@@ -1,0 +1,56 @@
+// ESLint config - lints only HSG code (src/app/hsg-*, src/app/services/hsg-*).
+// SLSP and ExLibris files are not matched by any `files` pattern and therefore not linted.
+// Rules enforce the guidelines in AGENTS.md where a tool can check them.
+// @ts-check
+const eslint = require('@eslint/js');
+const tseslint = require('typescript-eslint');
+const angular = require('angular-eslint');
+
+const hsgTypeScriptFiles = [
+  'src/app/hsg-*/**/*.ts',
+  'src/app/services/hsg-*.ts',
+];
+const hsgTemplateFiles = ['src/app/hsg-*/**/*.html'];
+
+module.exports = tseslint.config(
+  {
+    // HSG code is TypeScript/HTML only - don't let ESLint walk build output and plain JS files
+    ignores: ['dist/**', '**/*.js', '**/*.mjs', '**/*.cjs'],
+  },
+  {
+    files: hsgTypeScriptFiles,
+    extends: [
+      eslint.configs.recommended,
+      ...tseslint.configs.recommended,
+      ...angular.configs.tsRecommended,
+    ],
+    processor: angular.processInlineTemplates,
+    rules: {
+      '@angular-eslint/component-selector': [
+        'error',
+        { type: 'element', prefix: 'custom', style: 'kebab-case' },
+      ],
+      '@angular-eslint/prefer-standalone': 'error',
+      // AGENTS.md: always write public / private / protected
+      '@typescript-eslint/explicit-member-accessibility': [
+        'error',
+        { accessibility: 'explicit', overrides: { constructors: 'no-public' } },
+      ],
+      // AGENTS.md: no leftover debug output
+      'no-console': ['error', { allow: ['warn', 'error'] }],
+      // data from the NDE shell (PNX records, store state) is untyped - `any` is tolerated there, but should stay visible
+      '@typescript-eslint/no-explicit-any': 'warn',
+    },
+  },
+  {
+    files: hsgTemplateFiles,
+    extends: [
+      ...angular.configs.templateRecommended,
+      ...angular.configs.templateAccessibility,
+    ],
+    rules: {
+      '@angular-eslint/template/prefer-control-flow': 'error',
+      '@angular-eslint/template/button-has-type': 'error',
+    },
+  },
+);

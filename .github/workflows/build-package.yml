@@ -44,6 +44,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # only HSG code is linted (see eslint.config.js)
+      - name: Lint (HSG code)
+        run: npm run lint
+
       # only the HSG specs - the SLSP code (and its specs) is maintained by SLSP
       - name: Test (HSG components)
         run: npm run test:hsg
