@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Signal } from '@angular/core';
 import { createFeatureSelector, createSelector, Store } from '@ngrx/store';
 import { Params, Data } from '@angular/router';
 import { Observable, map } from 'rxjs';
+import { PnxDoc, StoreDeliveryEntity } from '../models/hsg.models';
 
 interface Router {
   state: RouterRootState;
@@ -31,11 +32,10 @@ interface RouterState {
   routerState: string;
 }
 
-type DeliveryEntity = Record<string, any>;
-type DeliveryObject = Record<string, DeliveryEntity>;
+type DeliveryObject = Record<string, StoreDeliveryEntity>;
 type DeliveryEntities = { entities: DeliveryObject };
 type FullDisplayState = { selectedRecordId: string };
-type SearchState = { entities: Record<string, any> };
+type SearchState = { entities: Record<string, PnxDoc> };
 type UserState = { decodedJwt?: { onCampus?: string } };
 
 const selectRouterFeature = createFeatureSelector<Router>('router');
@@ -60,7 +60,8 @@ const selectRouterState = createSelector(
 
 const selectFullDisplayRecordId = createSelector(
   selectFullDisplayFeature,
-  (state) => state.selectedRecordId,
+  // the full-display feature is not in the store on every page
+  (state) => state?.selectedRecordId,
 );
 
 const selectFullDisplayDeliveryEntity = createSelector(
@@ -107,8 +108,8 @@ export class HsgStoreService {
   public readonly containsIsbn$: Observable<boolean>;
   public readonly containsIssn$: Observable<boolean>;
   public readonly availability$: Observable<string[] | null>;
-  public readonly fullDisplayRecord$: Observable<any>;
-  public readonly isOnCampus$: Observable<boolean>;
+  public readonly fullDisplayRecord: Signal<PnxDoc | null>;
+  public readonly isOnCampus: Signal<boolean>;
 
   constructor(private store: Store) {
     this.containsIsbn$ = this.store
@@ -118,8 +119,8 @@ export class HsgStoreService {
       .select(selectIssn)
       .pipe(map((issn) => !!issn));
     this.availability$ = this.store.select(selectAvailability);
-    this.fullDisplayRecord$ = this.store.select(selectFullDisplayRecord);
-    this.isOnCampus$ = this.store.select(selectIsOnCampus);
+    this.fullDisplayRecord = this.store.selectSignal(selectFullDisplayRecord);
+    this.isOnCampus = this.store.selectSignal(selectIsOnCampus);
   }
 
   public checkRouterState$(routerStateValue: string): Observable<boolean> {

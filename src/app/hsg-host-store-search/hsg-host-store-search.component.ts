@@ -1,4 +1,4 @@
-/* eslint-disable no-console -- debug tool: prints hostComponent/store search results to the console on purpose */
+/* eslint-disable no-console, @typescript-eslint/no-explicit-any -- debug tool: walks arbitrary hostComponent/store objects and prints the results to the console on purpose */
 import { Component, Input, OnDestroy, OnInit, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Subscription } from 'rxjs';

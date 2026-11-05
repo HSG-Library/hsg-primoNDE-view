@@ -45,7 +45,7 @@ export interface HostComponent {
   tileType?: string;
   formType?: string;
   physicalTile?: boolean;
-  data?: any;
+  data?: unknown;
 }
 export interface HostComponentService {
   type?: string;
@@ -101,6 +101,7 @@ export interface PnxDoc {
     addata?: {
       doi?: string[];
       openaccess?: string[];
+      oa?: string[];
       atitle?: string[];
       btitle?: string[];
       jtitle?: string[];

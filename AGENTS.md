@@ -29,6 +29,7 @@ Project overview, setup and releases: [README.md](README.md).
 - **Simple over clever.** Write code a colleague understands on first read. No premature abstractions, no tricks.
 - **Modern Angular** (v18 – the version is bound to the NDE shell, don't upgrade): standalone components, `inject()`, built-in control flow (`@if`, `@for`, `@switch`), `input()` / `output()` / `model()`. Features that are still developer preview in v18 (signal inputs, `model()`, `toSignal()`) are stable in later versions – use them.
 - **Signals over observables.** Use `signal()`, `computed()` and `store.selectSignal(...)` for state. Use RxJS only where it fits better (HTTP, event streams) and convert with `toSignal()` for templates. Signal Forms are not available in Angular 18 – use `ngModel` with signals.
+- **No `any`.** Type data from the NDE shell with the interfaces in `src/app/models/hsg.models.ts` (extend them if a field is missing) or use `unknown` and narrow it. `npm run lint` fails on `any`.
 - **Explicit access modifiers.** Always write `public` or `private` (or `protected`) on properties and methods.
 - **Meaningful names.** Names say what something is or does (`fullDisplayRecord`, `isOpenAccess()`), no abbreviations or generic names (`data`, `tmp`, `x`).
 - **Comments** explain _why_, not _what_.
