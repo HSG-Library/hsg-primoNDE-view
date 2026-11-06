@@ -21,6 +21,7 @@
 
 # HSG docs and config
 !/README.md
+!/OPEN-POINTS.md
 !/AGENTS.md
 !/CLAUDE.md
 !/eslint.config.js

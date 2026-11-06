@@ -33,6 +33,7 @@ import { SlspRapidoLabelReservationComponent } from "../slsp-rapido-label-reserv
 import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangement/slsp-rapido-box-arrangement.component";
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
+import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
 
 // Define the map
 export const selectorComponentMap = new Map<string, any>([
@@ -140,7 +141,10 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-requests-before', HsgOpenurlComponent],
 
 // this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
-['nde-requests-after', HsgHostStoreSearchComponent]
+['nde-requests-after', HsgHostStoreSearchComponent],
+
+// adds a "report broken link" link and dialog below the online section (view it)
+['nde-view-it-after', HsgReportBrokenLinkComponent],
 
 ]);
 

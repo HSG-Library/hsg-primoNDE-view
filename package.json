@@ -52,6 +52,7 @@
     "angular-eslint": "18.4.3",
     "archiver": "^7.0.1",
     "eslint": "9.39.5",
+    "eslint-plugin-rxjs-x": "0.9.6",
     "jasmine-core": "~4.6.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",

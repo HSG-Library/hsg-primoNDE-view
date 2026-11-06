@@ -1,0 +1,30 @@
+@if (isVisible()) {
+  <div class="hsg-report-broken-link">
+    <button
+      type="button"
+      class="hsg-report-broken-link-button"
+      (click)="openReportDialog()"
+      [disabled]="status() === 'sending'"
+    >
+      <mat-icon aria-hidden="true">mail_outline</mat-icon>
+      <span>{{ 'hsg.reportBrokenLink.linkText' | safeTranslate | async }}</span>
+    </button>
+
+    <span
+      class="hsg-report-broken-link-status"
+      role="status"
+      aria-live="polite"
+    >
+      @switch (status()) {
+        @case ('sent') {
+          <span aria-hidden="true">✓</span>
+          {{ 'hsg.reportBrokenLink.successMessage' | safeTranslate | async }}
+        }
+        @case ('error') {
+          <span aria-hidden="true">✗</span>
+          {{ 'hsg.reportBrokenLink.errorMessage' | safeTranslate | async }}
+        }
+      }
+    </span>
+  </div>
+}
