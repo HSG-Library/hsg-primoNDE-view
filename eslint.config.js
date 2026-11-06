@@ -5,6 +5,7 @@
 const eslint = require('@eslint/js');
 const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
+const rxjsX = require('eslint-plugin-rxjs-x');
 
 const hsgTypeScriptFiles = [
   'src/app/hsg-*/**/*.ts',
@@ -26,6 +27,11 @@ module.exports = tseslint.config(
       ...angular.configs.tsRecommended,
     ],
     processor: angular.processInlineTemplates,
+    // type information is needed by the rxjs-x rules
+    languageOptions: {
+      parserOptions: { projectService: true, tsconfigRootDir: __dirname },
+    },
+    plugins: { 'rxjs-x': rxjsX },
     rules: {
       '@angular-eslint/component-selector': [
         'error',
@@ -41,6 +47,8 @@ module.exports = tseslint.config(
       'no-console': ['error', { allow: ['warn', 'error'] }],
       // use the interfaces in src/app/models/hsg.models.ts (or `unknown`) for data from the NDE shell
       '@typescript-eslint/no-explicit-any': 'error',
+      // AGENTS.md: logic in pipe(), empty subscribe()
+      'rxjs-x/no-subscribe-handlers': 'warn',
     },
   },
   {

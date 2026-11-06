@@ -15,6 +15,7 @@ Project overview, setup and releases: [README.md](README.md).
 - **Be critical, don't just agree.** Question the approach if you see a simpler way, a risk or a conflict with these guidelines – also when the idea comes from us. Say so before implementing, not afterwards.
 - **Work in reviewable packages.** Keep each change small and focused (one feature or fix). Don't mix refactoring, formatting and features in one change.
 - **Ask if you are not sure** – about requirements, behavior, naming or where something belongs. Don't guess.
+- **All code must be reviewed by a human** before it is committed – also code written by AI agents.
 - **Never commit, never push.** Leave all changes in the working tree for a human to review.
 - **Verify before you say it's done:**
   - format: `npm run format` (only HSG files, see `.prettierignore`)
@@ -29,6 +30,7 @@ Project overview, setup and releases: [README.md](README.md).
 - **Simple over clever.** Write code a colleague understands on first read. No premature abstractions, no tricks.
 - **Modern Angular** (v18 – the version is bound to the NDE shell, don't upgrade): standalone components, `inject()`, built-in control flow (`@if`, `@for`, `@switch`), `input()` / `output()` / `model()`. Features that are still developer preview in v18 (signal inputs, `model()`, `toSignal()`) are stable in later versions – use them.
 - **Signals over observables.** Use `signal()`, `computed()` and `store.selectSignal(...)` for state. Use RxJS only where it fits better (HTTP, event streams) and convert with `toSignal()` for templates. Signal Forms are not available in Angular 18 – use `ngModel` with signals.
+- **RxJS: logic in `pipe()`, empty `subscribe()`.** Side effects go into `tap()`, transformations into the matching operators (`map`, `filter`, `switchMap`, …), error handling into `catchError` at the end of the chain (return `EMPTY` or a fallback value). Call `subscribe()` without handlers. Long-lived streams (store, router events) also need `takeUntilDestroyed()`; HTTP requests and `afterClosed()` complete on their own.
 - **No `any`.** Type data from the NDE shell with the interfaces in `src/app/models/hsg.models.ts` (extend them if a field is missing) or use `unknown` and narrow it. `npm run lint` fails on `any`.
 - **Explicit access modifiers.** Always write `public` or `private` (or `protected`) on properties and methods.
 - **Meaningful names.** Names say what something is or does (`fullDisplayRecord`, `isOpenAccess()`), no abbreviations or generic names (`data`, `tmp`, `x`).

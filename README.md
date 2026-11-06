@@ -3,6 +3,8 @@
 Customizations for the HSG view of Primo NDE (New Discovery Experience).
 Based on the [ExLibris customModule](https://github.com/ExLibrisGroup/customModule) (see [README-exlibris.md](README-exlibris.md)) and the [SLSP customModule](https://github.com/Swiss-Library-Service-Platform/slsp-primo-nde-customModule).
 
+All coding guidelines (for humans and AI agents) are in [AGENTS.md](AGENTS.md).
+
 ## Quickstart
 
 ```bash
@@ -51,6 +53,10 @@ List new keys in the component's `README.md`.
 
 The view codes are set in the workflow files (`env: VIEW_ID`).
 Upload the zip from the release in Alma: _Discovery > View List > Edit > Manage Customization Package_. There is no API for this, it stays manual.
+
+## Open points
+
+Known issues and open decisions: [OPEN-POINTS.md](OPEN-POINTS.md)
 
 ## Contact
 
