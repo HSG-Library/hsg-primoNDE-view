@@ -29,7 +29,7 @@ function logError(error: unknown, source: string): void {
 
 @Injectable()
 export class HsgErrorHandler implements ErrorHandler {
-  handleError(error: unknown): void {
+  public handleError(error: unknown): void {
     if (isFromCustomCode(error)) {
       logError(error, 'angular');
     }
@@ -48,9 +48,12 @@ export function installHsgGlobalErrorListeners(): void {
     }
   });
 
-  window.addEventListener('unhandledrejection', (event: PromiseRejectionEvent) => {
-    if (isFromCustomCode(event.reason)) {
-      logError(event.reason, 'unhandledrejection');
-    }
-  });
+  window.addEventListener(
+    'unhandledrejection',
+    (event: PromiseRejectionEvent) => {
+      if (isFromCustomCode(event.reason)) {
+        logError(event.reason, 'unhandledrejection');
+      }
+    },
+  );
 }

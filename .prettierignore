@@ -1,11 +1,27 @@
-# Files from SLSP - keep their formatting, so diffs against the SLSP versions stay small
-src/assets/css/custom.css
-src/assets/js/custom.js
-src/app/slsp-*/
+# Prettier formats only HSG files - everything else (SLSP and ExLibris files) keeps its original formatting,
+# so diffs against their versions stay small. Applies to `npm run format` and to format-on-save in the editor.
+#
+# Allowlist: ignore everything, then re-include our files.
+# A file can only be re-included if its parent folder is re-included too, hence the `!/folder/` + `/folder/*` pairs.
 
-# Files from the ExLibris customModule (upstream) - keep their formatting
-proxy/
-README-exlibris.md
+/*
 
-# build output
-dist/
+# HSG code
+!/src/
+/src/*
+!/src/app/
+/src/app/*
+!/src/app/hsg-*/
+!/src/app/models/
+/src/app/models/*
+!/src/app/models/hsg.*
+!/src/app/services/
+/src/app/services/*
+!/src/app/services/hsg-*
+
+# HSG docs and config
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/eslint.config.js
+!/.github/
