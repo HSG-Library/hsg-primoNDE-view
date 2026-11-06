@@ -1,0 +1,83 @@
+<form #form="ngForm" (ngSubmit)="form.valid && send()">
+  <h2 mat-dialog-title>
+    {{ 'hsg.reportBrokenLink.popupTitle' | safeTranslate | async }}
+  </h2>
+
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="hsg-report-broken-link-field">
+      <mat-label>{{
+        'hsg.reportBrokenLink.commentLabel' | safeTranslate | async
+      }}</mat-label>
+      <textarea
+        matInput
+        rows="3"
+        name="comment"
+        placeholder="…"
+        cdkFocusInitial
+        [(ngModel)]="comment"
+      ></textarea>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="hsg-report-broken-link-field">
+      <mat-label>{{
+        'hsg.reportBrokenLink.contactLabel' | safeTranslate | async
+      }}</mat-label>
+      <input
+        matInput
+        type="email"
+        name="contact"
+        email
+        placeholder="name@email.com"
+        autocomplete="email"
+        [(ngModel)]="contact"
+        (ngModelChange)="confirmNoContact.set(false)"
+      />
+    </mat-form-field>
+
+    <p>{{ 'hsg.reportBrokenLink.popupInfo' | safeTranslate | async }}</p>
+    <details>
+      <summary>Details</summary>
+      <dl class="hsg-report-broken-link-info-list">
+        <dt>Report Date</dt>
+        <dd>{{ report.reportDate }}</dd>
+        <dt>Title</dt>
+        <dd>{{ report.title }}</dd>
+        <dt>Creator</dt>
+        <dd>{{ report.creator }}</dd>
+        <dt>Creation Date</dt>
+        <dd>{{ report.creationdate }}</dd>
+        <dt>Type</dt>
+        <dd>{{ report.type }}</dd>
+        <dt>MMS-ID</dt>
+        <dd>{{ report.mmsId }}</dd>
+        <dt>Identifier</dt>
+        <dd>{{ report.identifier }}</dd>
+        <dt>On Campus</dt>
+        <dd>{{ report.onCampus }}</dd>
+        <dt>User Agent</dt>
+        <dd>{{ report.userAgent }}</dd>
+        <dt>URL</dt>
+        <dd>{{ report.url }}</dd>
+      </dl>
+    </details>
+
+    @if (confirmNoContact()) {
+      <p class="hsg-report-broken-link-no-contact" role="alert">
+        {{ 'hsg.reportBrokenLink.noContactMessage' | safeTranslate | async }}
+      </p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>
+      {{ 'hsg.reportBrokenLink.cancelLabel' | safeTranslate | async }}
+    </button>
+    <button mat-flat-button type="submit">
+      @if (confirmNoContact()) {
+        {{ 'hsg.reportBrokenLink.okAnywayLabel' | safeTranslate | async }}
+      } @else {
+        {{ 'hsg.reportBrokenLink.okLabel' | safeTranslate | async }}
+      }
+    </button>
+  </mat-dialog-actions>
+</form>
