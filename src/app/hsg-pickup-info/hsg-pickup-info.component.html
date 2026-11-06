@@ -1,0 +1,13 @@
+<!-- The live region stays in the DOM so screen readers announce the info when it appears -->
+<div role="status">
+  @if (showInfo()) {
+    <div class="hsg-pickup-info">
+      <p class="hsg-pickup-info-title">
+        {{ 'hsg.pickupInfo.title' | safeTranslate | async }}
+      </p>
+      <p class="hsg-pickup-info-text">
+        {{ 'hsg.pickupInfo.text' | safeTranslate | async }}
+      </p>
+    </div>
+  }
+</div>

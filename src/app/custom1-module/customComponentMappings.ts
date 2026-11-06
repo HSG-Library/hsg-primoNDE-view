@@ -34,6 +34,7 @@ import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangemen
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
+import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
 
 // Define the map
 export const selectorComponentMap = new Map<string, any>([
@@ -71,7 +72,7 @@ export const selectorComponentMap = new Map<string, any>([
 // this module adds a link to edit personal details in the personal details view
 ['nde-personal-details-view-bottom', SlspEditPersonalDetailsComponent],
 
-// this module prevents request in Rapido for multivolume request 
+// this module prevents request in Rapido for multivolume request
 ['nde-base-request-form-after', SlspMultivolumeRequestComponent],
 
 // this module disables the cancel request button in the Library card when appropriate
@@ -114,7 +115,7 @@ export const selectorComponentMap = new Map<string, any>([
 // adds a refine journal request button to the offer drawer for journals
 ['nde-formly-refine-offer-button-after', SlspRefineJournalRequestComponent],
 
-// adds a message to the rapido form 
+// adds a message to the rapido form
 ['nde-formly-item-description-after', SlspRapidoFormMessageComponent],
 
 // Customize the Rapido loan items: no link, no export options
@@ -145,6 +146,7 @@ export const selectorComponentMap = new Map<string, any>([
 
 // adds a "report broken link" link and dialog below the online section (view it)
 ['nde-view-it-after', HsgReportBrokenLinkComponent],
+// shows a hint in the request form when the pickup location is SGKBV Bibliothek Hauptpost
+['nde-base-request-form-top', HsgPickupInfoComponent],
 
 ]);
-
