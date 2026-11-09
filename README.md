@@ -31,6 +31,12 @@ Restart `npm run start:proxy` after changing the proxy config.
 - **Lint:** `npm run lint`, also run in CI. Only HSG code is linted (`eslint.config.js`), including accessibility checks for templates.
 - **Build:** `npm run build` → `dist/41SLSP_HSG-<VIEW_ID>.zip`. View code for local builds: `build-settings.env`.
 
+### Debugging
+
+- **Console errors:** errors from our code are logged with the prefix `**HSG-SWISSCOVERY**` (`src/app/hsg-error-handler/hsg-error-handler.ts`). Errors without the prefix come from the NDE shell and are logged by its own handler (`custom-error-handler.ts`, ExLibris code – not ours).
+- **Real source of an error:** the console links every error to the handler that logged it, not to the code that threw. Look at the first app frame in the stack trace, or add both handlers to the DevTools ignore list (_Settings > Ignore list > Add regex rule_: `custom-error-handler\.ts|hsg-error-handler\.ts`) so the link points to the first frame outside them.
+- **Store and hostComponent:** `src/app/hsg-host-store-search` adds a console API to search the shell's NgRx store, see its `README.md`.
+
 ## Translations
 
 All labels are maintained in Alma, not in the code: _Discovery > Labels > NDE Custom Defined Labels_.

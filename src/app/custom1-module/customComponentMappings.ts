@@ -141,12 +141,13 @@ export const selectorComponentMap = new Map<string, any>([
 
 ['nde-requests-before', HsgOpenurlComponent],
 
-// this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
-['nde-requests-after', HsgHostStoreSearchComponent],
-
 // adds a "report broken link" link and dialog below the online section (view it)
 ['nde-view-it-after', HsgReportBrokenLinkComponent],
+
 // shows a hint in the request form when the pickup location is SGKBV Bibliothek Hauptpost
 ['nde-base-request-form-top', HsgPickupInfoComponent],
+
+// this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
+['nde-back-to-top-after', HsgHostStoreSearchComponent]
 
 ]);
