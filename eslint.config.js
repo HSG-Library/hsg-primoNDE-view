@@ -1,4 +1,4 @@
-// ESLint config - lints only HSG code (src/app/hsg-*, src/app/services/hsg-*, src/app/models/hsg.*).
+// ESLint config - lints only HSG code (src/app/hsg-*, src/app/services/hsg-*, src/app/models/hsg.*, scripts/).
 // SLSP and ExLibris files are not matched by any `files` pattern and therefore not linted.
 // Rules enforce the guidelines in AGENTS.md where a tool can check them.
 // @ts-check
@@ -16,8 +16,18 @@ const hsgTemplateFiles = ['src/app/hsg-*/**/*.html'];
 
 module.exports = tseslint.config(
   {
-    // HSG code is TypeScript/HTML only - don't let ESLint walk build output and plain JS files
-    ignores: ['dist/**', '**/*.js', '**/*.mjs', '**/*.cjs'],
+    // HSG app code is TypeScript/HTML - don't let ESLint walk build output and plain JS files
+    // (except our Node scripts in scripts/)
+    ignores: ['dist/**', '**/*.js', '**/*.mjs', '**/*.cjs', '!scripts/*.mjs'],
+  },
+  {
+    // Node scripts (e.g. the SLSP sync) - plain JavaScript, ES modules
+    files: ['scripts/*.mjs'],
+    extends: [eslint.configs.recommended],
+    languageOptions: {
+      sourceType: 'module',
+      globals: { console: 'readonly', process: 'readonly', Buffer: 'readonly' },
+    },
   },
   {
     files: hsgTypeScriptFiles,

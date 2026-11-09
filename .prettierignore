@@ -19,6 +19,9 @@
 /src/app/services/*
 !/src/app/services/hsg-*
 
+# HSG scripts
+!/scripts/
+
 # HSG docs and config
 !/README.md
 !/OPEN-POINTS.md

@@ -56,6 +56,9 @@ jobs:
       - name: Test (HSG components)
         run: npm run test:hsg
 
+      - name: Test (scripts)
+        run: npm run test:scripts
+
       - name: Build
         run: npm run build
 

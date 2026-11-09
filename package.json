@@ -13,6 +13,8 @@
     "format": "prettier --write .",
     "lint": "eslint .",
     "format:check": "prettier --check .",
+    "test:scripts": "node --test scripts/slsp-sync.test.mjs",
+    "slsp-sync": "node scripts/slsp-sync.mjs",
     "test:hsg": "ng test --watch=false --browsers=ChromeHeadlessCI --include='src/app/hsg-*/**/*.spec.ts' --include='src/app/services/hsg-*.spec.ts'",
     "postbuild": "node postbuild.js",
     "prebuild": "node prebuild.js",
