@@ -47,6 +47,19 @@ export interface HostComponent {
   physicalTile?: boolean;
   data?: unknown;
 }
+/* hostComponent of the hook nde-base-request-form-* (request form in the "Get it" section) */
+export interface RequestFormHostComponent {
+  form?: RequestForm;
+}
+/* Subset of the shell's Angular FormGroup that we read */
+export interface RequestForm {
+  value?: RequestFormValue;
+  valueChanges?: Observable<RequestFormValue>;
+}
+export interface RequestFormValue {
+  pickupLocation?: string;
+}
+
 export interface HostComponentService {
   type?: string;
 }

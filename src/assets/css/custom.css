@@ -1689,6 +1689,21 @@ nde-request-card mat-card {
   --slsp-color-on-background: #00802f;
 }
 
+/* hsg-pickup-info: show the hint below the dialog title and close button.
+   The hook nde-base-request-form-top renders above .request-form-container, which holds
+   both the title row and the form - no hook sits in between. So flatten the container
+   (it has no padding/background of its own) and move the title row to the top. */
+nde-base-request-form:has(.hsg-pickup-info-host) {
+  display: flex;
+  flex-direction: column;
+}
+nde-base-request-form:has(.hsg-pickup-info-host) > .request-form-container {
+  display: contents;
+}
+nde-base-request-form:has(.hsg-pickup-info-host) > .request-form-container > div:has(> .request-title) {
+  order: -1;
+}
+
 /*****************************************************/
 /*===================== HSG END =====================*/
 /*****************************************************/

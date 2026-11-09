@@ -101,6 +101,14 @@ const selectAvailability = createSelector(
   (deliveryEntity) => deliveryEntity?.['delivery']?.availability ?? null,
 );
 
+const selectFullDisplayHoldingLibraryCodes = createSelector(
+  selectFullDisplayDeliveryEntity,
+  (deliveryEntity) =>
+    deliveryEntity?.delivery?.holding
+      ?.map((holding) => holding.libraryCode)
+      .filter((libraryCode): libraryCode is string => !!libraryCode) ?? [],
+);
+
 @Injectable({
   providedIn: 'root',
 })
@@ -110,6 +118,7 @@ export class HsgStoreService {
   public readonly availability$: Observable<string[] | null>;
   public readonly fullDisplayRecord: Signal<PnxDoc | null>;
   public readonly isOnCampus: Signal<boolean>;
+  public readonly fullDisplayHoldingLibraryCodes: Signal<string[]>;
 
   constructor(private store: Store) {
     this.containsIsbn$ = this.store
@@ -121,6 +130,9 @@ export class HsgStoreService {
     this.availability$ = this.store.select(selectAvailability);
     this.fullDisplayRecord = this.store.selectSignal(selectFullDisplayRecord);
     this.isOnCampus = this.store.selectSignal(selectIsOnCampus);
+    this.fullDisplayHoldingLibraryCodes = this.store.selectSignal(
+      selectFullDisplayHoldingLibraryCodes,
+    );
   }
 
   public checkRouterState$(routerStateValue: string): Observable<boolean> {
