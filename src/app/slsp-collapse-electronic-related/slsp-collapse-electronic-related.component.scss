@@ -1,0 +1,9 @@
+/* SVG rotation for collapse arrow */
+.collapse-arrow {
+	transition: transform 0.2s ease;
+    fill: #616161;
+    width: 20px;
+}
+.collapse-arrow.rotated {
+	transform: rotate(180deg);
+}

@@ -1,0 +1,13 @@
+@if (message$ | async; as message) {
+  <section role="alert" aria-labelledby="slspTopbarHeading">
+    <h2 id="slspTopbarHeading">{{('slsp.topbarMessage.heading' | translate)}}</h2>
+    <div>
+      @if (message.nzMessage) {
+        <div class="slsp-topbar-message-container" [innerHTML]="message.nzMessage"></div>
+      }
+      @if (message.viewMessage) {
+        <div class="slsp-topbar-message-container" [innerHTML]="message.viewMessage"></div>
+      }
+    </div>
+  </section>
+}

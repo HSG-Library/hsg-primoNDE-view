@@ -1,0 +1,140 @@
+import { SlspHostcomponentTesterComponent } from "../slsp-hostcomponent-tester/slsp-hostcomponent-tester.component";
+import { SlspTranslatePublicnotesComponent } from "../slsp-translate-publicnotes/slsp-translate-publicnotes.component";
+import { SlspClosedFinesBarComponent } from "../slsp-closed-fines-bar/slsp-closed-fines-bar.component";
+import { SlspLoginBoxLinksComponent } from "../slsp-login-box-links/slsp-login-box-links.component";
+import { SlspDisableRequestButtonComponent } from "../slsp-disable-request-button/slsp-disable-request-button.component";
+import { SlspCollapseElectronicRelatedComponent } from "../slsp-collapse-electronic-related/slsp-collapse-electronic-related.component";
+import { SlspHideLibrariesFromRapidoComponent } from "../slsp-hide-libraries-from-rapido/slsp-hide-libraries-from-rapido.component";
+import { SlspAdditionalHookComponent } from "../slsp-additional-hook/slsp-additional-hook.component";
+import { SlspRequestSectionArrangementComponent } from "../slsp-request-section-arrangement/slsp-request-section-arrangement.component";
+import { SlspEditPersonalDetailsComponent } from "../slsp-edit-personal-details/slsp-edit-personal-details.component";
+import { SlspMultivolumeRequestComponent } from "../slsp-multivolume-request/slsp-multivolume-request.component";
+import { SlspCancelRequestButtonComponent } from "../slsp-cancel-request-button/slsp-cancel-request-button.component";
+import { SlspRapidoLabelPodComponent } from "../slsp-rapido-label-pod/slsp-rapido-label-pod.component";
+import { SlspRapidoLabelPickupLocationComponent } from "../slsp-rapido-label-pickup-location/slsp-rapido-label-pickup-location.component";
+import { SlspChangeLanguageOrderComponent } from "../slsp-change-language-order/slsp-change-language-order.component";
+import { SlspWhiteLibraryLogoComponent } from "../slsp-white-library-logo/slsp-white-library-logo.component";
+import { SlspLocationHintComponent } from '../slsp-location-hint/slsp-location-hint.component';
+import { SlspLocationLinkComponent } from '../slsp-location-link/slsp-location-link.component';
+import { SlspAddBackdropToPopupsComponent } from "../slsp-add-backdrop-to-popups/slsp-add-backdrop-to-popups.component";
+import { SlspHideRequestbarForExtdsComponent } from "../slsp-hide-requestbar-for-extds/slsp-hide-requestbar-for-extds.component";
+import { SlspTopbarMessageComponent } from '../slsp-topbar-message/slsp-topbar-message.component';
+import { SlspOnlineButtonComponent } from '../slsp-online-button/slsp-online-button.component';
+//import { SlspExternalSearchComponent } from '../slsp-external-search/slsp-external-search.component';
+import { SlspChangeAvailabilityLineComponent } from '../slsp-change-availability-line/slsp-change-availability-line.component';
+import { SlspRefineJournalRequestComponent } from "../slsp-refine-journal-request/slsp-refine-journal-request.component";
+import { SlspRapidoFormMessageComponent } from "../slsp-rapido-form-message/slsp-rapido-form-message.component";
+import { SlspLoanItemComponent } from '../slsp-loan-item/slsp-loan-item.component';
+import { SlspAdvancedSearchArrangementComponent } from '../slsp-advanced-search-arrangement/slsp-advanced-search-arrangement.component';
+import { SlspOffcampusWarningComponent } from '../slsp-offcampus-warning/slsp-offcampus-warning.component';
+import { SlspGetitItemReservationComponent } from "../slsp-getit-item-reservation/slsp-getit-item-reservation.component";
+import { SlspGetitHoldingReservationComponent } from "../slsp-getit-holding-reservation/slsp-getit-holding-reservation.component";
+import { SlspRapidoLabelReservationComponent } from "../slsp-rapido-label-reservation/slsp-rapido-label-reservation.component";
+import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangement/slsp-rapido-box-arrangement.component";
+
+
+// Define the map
+export const selectorComponentMap = new Map<string, any>([
+
+// this module is for testing and debugging hostComponent properties and ngrx store values
+//['nde-base-request-form-top', SlspHostcomponentTesterComponent],
+
+// this module translates public notes in the view it card
+['nde-view-it-card-top', SlspTranslatePublicnotesComponent],
+
+// this module adds a closed fines bar to the account section results page
+['nde-account-section-results-before', SlspClosedFinesBarComponent],
+
+// this module adds links to the login box
+['nde-login-form-content-before', SlspLoginBoxLinksComponent],
+
+// this module disables the request button in the offer drawer when appropriate
+['nde-ngrs-offer-after', SlspDisableRequestButtonComponent],
+
+// this module collapses the electronic related items in the view it section
+['nde-view-it-section-top', SlspCollapseElectronicRelatedComponent],
+
+// this module hides certain libraries from rapido pickup options based on user group and global hiddenIds - listed in custom.js
+['nde-ngrs-offer-drawer-before', SlspHideLibrariesFromRapidoComponent],
+
+// this module adds a rapido label pod component
+['nde-ngrs-offer-drawer-after', SlspRapidoLabelPodComponent],
+
+// this module adds an additional hook for custom code (subdirective in ve+), loads the components "slsp-collapse-related" and "slsp-additional-hook-test"
+['nde-location-after', SlspAdditionalHookComponent],
+
+// this module rearranges the request section in the full display service container
+['nde-requests-after', SlspRequestSectionArrangementComponent],
+
+// this module adds a link to edit personal details in the personal details view
+['nde-personal-details-view-bottom', SlspEditPersonalDetailsComponent],
+
+// this module prevents request in Rapido for multivolume request 
+['nde-base-request-form-after', SlspMultivolumeRequestComponent],
+
+// this module disables the cancel request button in the Library card when appropriate
+['nde-request-item-after', SlspCancelRequestButtonComponent],
+
+// this module adds and repositions custom rapido pickup/journal labels in the request form, applies form/tile CSS classes to nde-base-request-form, and fills pickup/address data from the ngrx store
+['nde-base-request-form-bottom', SlspRapidoLabelPickupLocationComponent],
+
+// this module changes the language order in the language selector
+['nde-language-selector-presenter-after', SlspChangeLanguageOrderComponent],
+
+// this module replaces the library logo with a white version for better visibility in the windows high contrast mode
+['nde-logo-before', SlspWhiteLibraryLogoComponent],
+
+// render links to library/location websites. If there are no corresponding entries in the codetable, the SLSP Registry is used.
+['nde-location-bottom', SlspLocationLinkComponent],
+
+// render special hints for libraries or locations from codetables
+['nde-location-items-container-top', SlspLocationHintComponent],
+
+// this module adds a backdrop to popups for better visibility of the popup content
+['nde-app-layout-after', SlspAddBackdropToPopupsComponent],
+
+// this module hides the request bar in the full display for external data sources
+['nde-full-display-container-bottom', SlspHideRequestbarForExtdsComponent],
+
+// creates a topbar message for NZ or IZ
+['nde-app-layout-before',SlspTopbarMessageComponent],
+
+// creates direct online links to online resources
+['nde-online-availability-before', SlspOnlineButtonComponent],
+
+// changes availability line, if only other institutions serve online or print
+['nde-record-availability-bottom',SlspChangeAvailabilityLineComponent],
+
+// integrates external search options: Open Knowledge Map, Open Data Navigator etc
+//['nde-expand-options-top', SlspExternalSearchComponent],
+
+// adds a refine journal request button to the offer drawer for journals
+['nde-formly-refine-offer-button-after', SlspRefineJournalRequestComponent],
+
+// adds a message to the rapido form 
+['nde-formly-item-description-after', SlspRapidoFormMessageComponent],
+
+// Customize the Rapido loan items: no link, no export options
+['nde-loans-bottom', SlspLoanItemComponent],
+
+// groups advanced search fields into sections by subtitle
+['nde-advanced-search-after', SlspAdvancedSearchArrangementComponent],
+
+//  create hint for e-resources vpn activation
+['nde-view-it-before', SlspOffcampusWarningComponent],
+
+// this module eventually changes the GetIt button text on item level from "Loan" to "Reserve"
+['nde-location-item-bottom', SlspGetitItemReservationComponent],
+
+// this module eventually changes the GetIt button on holding level text from "Loan" to "Reserve"
+['nde-location-items-requests-bottom', SlspGetitHoldingReservationComponent],
+
+// this module eventually changes the rapido request button text from "Loan" to "Reserve"
+['nde-ngrs-offer-drawer-bottom', SlspRapidoLabelReservationComponent],
+
+// adds a Rapido box arrangement component to the offer bottom
+['nde-ngrs-offer-drawer-top', SlspRapidoBoxArrangementComponent]
+
+
+]);
+

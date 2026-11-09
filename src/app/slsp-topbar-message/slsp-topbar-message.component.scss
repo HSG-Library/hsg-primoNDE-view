@@ -1,0 +1,35 @@
+.slsp-topbar-message-container {
+    text-align: center;
+    max-width: 100%;    
+    padding: .5rem;
+    border-bottom: 1px solid #ccc;  
+    background-color: var(--slsp-color-secondary);
+    color: var(--slsp-color-on-secondary);
+
+    a {
+        color: var(--slsp-color-primary);
+        text-decoration: underline;
+    }
+
+    a:hover {
+        text-decoration-thickness: 2px;        
+    }
+
+    a:focus-visible {
+        outline: 2px solid var(--slsp-color-secondary);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+}
+
+#slspTopbarHeading {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

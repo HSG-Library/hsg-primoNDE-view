@@ -1,0 +1,20 @@
+.slsp-location-hint{
+    padding: 1rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    background-color: var(--slsp-color-secondary);
+    color: var(--slsp-color-on-secondary);
+
+    a{
+        color: var(--slsp-color-primary)!important;
+        text-decoration: underline;
+    }
+    a:hover {
+        text-decoration-thickness: 2px;  
+    }
+    a:focus-visible {
+        outline: 2px solid var(--slsp-color-on-secondary);
+        outline-offset: 2px;
+        border-radius: 2px;
+    }
+}
