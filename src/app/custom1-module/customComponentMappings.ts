@@ -36,13 +36,14 @@ import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-s
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
 import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
 
+
 // Define the map
 export const selectorComponentMap = new Map<string, any>([
 
 // this module is for testing and debugging hostComponent properties and ngrx store values
-//['nde-advanced-search-after', SlspHostcomponentTesterComponent],
+//['nde-base-request-form-top', SlspHostcomponentTesterComponent],
 
-    // this module translates public notes in the view it card
+// this module translates public notes in the view it card
 ['nde-view-it-card-top', SlspTranslatePublicnotesComponent],
 
 // this module adds a closed fines bar to the account section results page
@@ -72,7 +73,7 @@ export const selectorComponentMap = new Map<string, any>([
 // this module adds a link to edit personal details in the personal details view
 ['nde-personal-details-view-bottom', SlspEditPersonalDetailsComponent],
 
-// this module prevents request in Rapido for multivolume request
+// this module prevents request in Rapido for multivolume request 
 ['nde-base-request-form-after', SlspMultivolumeRequestComponent],
 
 // this module disables the cancel request button in the Library card when appropriate
@@ -115,7 +116,7 @@ export const selectorComponentMap = new Map<string, any>([
 // adds a refine journal request button to the offer drawer for journals
 ['nde-formly-refine-offer-button-after', SlspRefineJournalRequestComponent],
 
-// adds a message to the rapido form
+// adds a message to the rapido form 
 ['nde-formly-item-description-after', SlspRapidoFormMessageComponent],
 
 // Customize the Rapido loan items: no link, no export options

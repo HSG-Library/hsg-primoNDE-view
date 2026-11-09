@@ -111,6 +111,18 @@
   --slsp-color-background: #ffffff;
   --slsp-color-on-background: #070059;
 
+  /* UB Basel View 
+  --slsp-color-primary: #A5D7D2;
+  --slsp-color-on-primary: #14413c;
+  --slsp-color-primary-shade: #D2EBE8;
+  --slsp-color-secondary: #D2EBE8;
+  --slsp-color-on-secondary: #111111;
+  --slsp-color-secondary-shade: #A5D7D2;
+  --slsp-color-background: #ffffff;
+  --slsp-color-on-background: #3a3a3a;*/
+
+
+
   /* === MAPPING TO MDC COMPONENTS === */
 
   /* Main text (e.g. body, headings, etc.) */
