@@ -12,7 +12,8 @@ on:
 env:
   INST_ID: 41SLSP_HSG
   # production view - TODO: set the view code of the production NDE view (still unknown).
-  # As long as it starts with TODO_ the release job fails on purpose, so no wrongly named package is published.
+  # As long as it starts with TODO_ no package is built and no release is created (the run shows a warning),
+  # so no wrongly named package is published.
   VIEW_ID: TODO_PROD_VIEW_ID
 
 jobs:
@@ -21,16 +22,23 @@ jobs:
     outputs:
       inst_id: ${{ env.INST_ID }}
       view_id: ${{ env.VIEW_ID }}
+      view_id_set: ${{ steps.check.outputs.view_id_set }}
     steps:
       - name: Check view id
+        id: check
         run: |
           if [[ "$VIEW_ID" == TODO_* ]]; then
-            echo "::error::VIEW_ID of the production view is not set yet (.github/workflows/release.yml)"
-            exit 1
+            echo "::warning::No release created: VIEW_ID of the production view is not set yet (.github/workflows/release.yml)"
+            echo "No release created: \`VIEW_ID\` of the production view is not set yet (\`.github/workflows/release.yml\`)." >> "$GITHUB_STEP_SUMMARY"
+            echo "view_id_set=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "view_id_set=true" >> "$GITHUB_OUTPUT"
           fi
 
+  # skipped while the view id is a TODO - the release job is then skipped too
   build:
     needs: config
+    if: needs.config.outputs.view_id_set == 'true'
     uses: ./.github/workflows/build-package.yml
     with:
       inst_id: ${{ needs.config.outputs.inst_id }}
