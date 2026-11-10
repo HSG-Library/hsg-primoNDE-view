@@ -17,6 +17,11 @@ on:
         description: View code, e.g. HSGswisscovery_TestNDE
         required: true
         type: string
+      ref:
+        description: Branch, tag or SHA to build (default - the ref that triggered the calling workflow)
+        required: false
+        type: string
+        default: ''
     outputs:
       package_name:
         description: Name of the package (zip without extension, also the top folder in the zip)
@@ -34,6 +39,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - name: Use Node.js 20.x
         uses: actions/setup-node@v4

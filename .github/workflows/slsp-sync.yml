@@ -1,0 +1,106 @@
+# Started by hand when SLSP announces a new package: takes over the new SLSP version, merges it with our
+# HSG changes (3-way merge via branch slsp-upstream, see scripts/README.md) and opens a PR against develop.
+# The PR is then reviewed, conflicts are resolved and it is merged with "Create a merge commit".
+#
+# This workflow commits and pushes to its own branches (slsp-upstream, slsp-sync) – the human review
+# happens in the PR. Needs the secret SLSP_REPO_TOKEN (read access to the private SLSP repo).
+# Always merges into develop. Start it from main or develop: the workflow and build-package.yml come from
+# the branch it is started from, the script from develop - other branches may have outdated versions.
+
+name: SLSP sync
+
+on:
+  workflow_dispatch:
+    inputs:
+      slsp_ref:
+        description: SLSP branch, tag or commit to take over
+        required: false
+        type: string
+        default: main
+
+# never two syncs at the same time: a second run waits; a third one replaces the waiting run
+concurrency:
+  group: slsp-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push slsp-upstream and slsp-sync
+      pull-requests: write # open the sync PR
+    outputs:
+      synced: ${{ steps.sync.outputs.synced }}
+      sha: ${{ steps.sync.outputs.sha }}
+    steps:
+      - name: Check start branch
+        if: github.ref_name != 'main' && github.ref_name != 'develop'
+        env:
+          START_BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "::error::Start the SLSP sync from main or develop, not from '$START_BRANCH' (see scripts/README.md)."
+          exit 1
+
+      # full history: the 3-way merge needs the merge base (the last synced SLSP version)
+      - name: Checkout develop
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+
+      - name: Use Node.js 20.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.x
+
+      - name: Set git identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      # the script has no npm dependencies, so no npm ci
+      - name: Sync SLSP and open PR
+        id: sync
+        env:
+          SLSP_REPO_TOKEN: ${{ secrets.SLSP_REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          SLSP_REF: ${{ inputs.slsp_ref }}
+        run: node scripts/slsp-sync.mjs --push --ref "$SLSP_REF"
+
+  # a PR opened with GITHUB_TOKEN does not start ci.yml, so the pushed commit is built and tested here
+  # (the SHA, not the branch name: someone may push to slsp-sync in the meantime).
+  # Red if the merge had conflicts - expected, they are resolved in the PR.
+  build:
+    needs: sync
+    # also when the sync job failed after pushing (e.g. PR creation) - the pushed commit still gets built
+    if: ${{ !cancelled() && needs.sync.outputs.synced == 'true' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build-package.yml
+    with:
+      inst_id: 41SLSP_HSG
+      view_id: HSGswisscovery_TestNDE
+      ref: ${{ needs.sync.outputs.sha }}
+
+  # shows the build result as a check on the sync PR (otherwise it would only be visible in this run)
+  status:
+    needs: [sync, build]
+    if: ${{ !cancelled() && needs.sync.outputs.synced == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - name: Report build result on the sync PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          SHA: ${{ needs.sync.outputs.sha }}
+          BUILD_RESULT: ${{ needs.build.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$BUILD_RESULT" = "success" ]; then state=success; else state=failure; fi
+          gh api "repos/$REPOSITORY/statuses/$SHA" \
+            -f state="$state" \
+            -f context="SLSP sync / build + tests" \
+            -f description="build + tests: $BUILD_RESULT" \
+            -f target_url="$RUN_URL"

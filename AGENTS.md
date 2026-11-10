@@ -60,6 +60,7 @@ The NDE must stay accessible – our components too.
 ## Project rules
 
 - **Don't change SLSP or ExLibris files** (`src/app/slsp-*`, `src/assets/css/custom.css` above the `HSG START` marker, `src/assets/js/custom.js`, `proxy/`). Prettier and ESLint only cover HSG files (`.prettierignore`, `eslint.config.js`) – keep it that way.
+- **SLSP updates only via the SLSP sync** ([scripts/README.md](scripts/README.md)) – don't copy SLSP code by hand. Resolving conflicts in a sync PR is the only place where SLSP files are edited. Sync PRs are merged with a merge commit, never squashed. The sync workflow commits and pushes to its own branches (`slsp-upstream`, `slsp-sync`) – an exception to "never commit, never push", the human review happens in the PR. Never edit `slsp-upstream` (only exception: the documented reset after a closed sync PR).
 - **HSG code:** one folder per feature, prefix `hsg-`, selector `custom-hsg-…`, registered in `src/app/custom1-module/customComponentMappings.ts`. Only one component per hook – check that the hook is still free.
 - **CSS overrides** go into the `HSG START` … `HSG END` block at the end of `src/assets/css/custom.css`.
 - **Labels** are never hardcoded: use keys `hsg.<module>.<key>` with `safeTranslate` (not `translate`, see `src/app/pipes/safe-translate.pipe.ts`) and list new keys in the component `README.md` – they have to be created in Alma.

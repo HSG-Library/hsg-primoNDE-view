@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SLSP sync: takes over a new version of the SLSP customModule and merges it with our HSG changes.
-// How it works and how to run it: README, section "SLSP sync".
+// How it works and how to run it: scripts/README.md
 //
 // - Branch `slsp-upstream` (the "vendor branch") contains only SLSP files, exactly as in the SLSP repo,
 //   one commit per synced SLSP version (trailer `SLSP-Commit: <sha>`).
@@ -14,10 +14,12 @@
 // Options:
 //   --slsp-repo <path>   use a local clone of the SLSP repo instead of cloning from GitHub
 //   --report <file>      where to write the Markdown report (default: temp dir)
+//   --push               push `slsp-upstream` + `slsp-sync` and open the PR (used by .github/workflows/slsp-sync.yml)
 // Env:
 //   SLSP_REPO_TOKEN      read token for the (private) SLSP repo; not needed with --slsp-repo or a public repo
+//   GH_TOKEN             token for `gh` (only with --push; locally `gh auth login` is enough)
 //
-// The script never pushes and never changes the current working tree.
+// Without --push the script never pushes. It never changes the current working tree.
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -45,6 +47,7 @@ export function parseArguments(argv) {
     base: 'origin/develop',
     slspRepo: undefined,
     report: undefined,
+    push: false,
   };
   for (let index = 0; index < argv.length; index++) {
     const argument = argv[index];
@@ -71,6 +74,9 @@ export function parseArguments(argv) {
       case '--report':
         options.report = nextValue();
         break;
+      case '--push':
+        options.push = true;
+        break;
       default:
         throw new Error(`Unknown argument: ${argument}`);
     }
@@ -79,8 +85,21 @@ export function parseArguments(argv) {
   if (options.init && !options.ref) {
     throw new Error('--init needs --ref <slsp sha>');
   }
+  // the baseline is pushed and merged by a human (see scripts/README.md)
+  if (options.init && options.push) {
+    throw new Error('--init cannot be combined with --push');
+  }
   options.ref ??= 'main';
   return options;
+}
+
+/** The PR target: `origin/develop` → `develop`. Only remote branches make sense for a PR. */
+export function pullRequestBaseBranch(base) {
+  const match = base.match(/^origin\/(.+)$/);
+  if (!match) {
+    throw new Error(`--push needs --base origin/<branch>, got "${base}"`);
+  }
+  return match[1];
 }
 
 /** Active (not commented out) entries like `['nde-view-it-after', HsgReportBrokenLinkComponent],` */
@@ -240,6 +259,33 @@ function log(message) {
   console.log(`${LOG_PREFIX} ${message}`);
 }
 
+function gh(args) {
+  try {
+    return execFileSync('gh', args, {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    }).trim();
+  } catch (error) {
+    throw new Error(
+      `gh ${args.slice(0, 2).join(' ')} failed: ${error.stderr?.trim() || error.message}`,
+    );
+  }
+}
+
+/** Step output and job summary for the GitHub workflow – no-ops when run locally. */
+function writeWorkflowResult({ synced, syncSha, summary }) {
+  if (process.env.GITHUB_OUTPUT) {
+    const outputs = [
+      `synced=${synced}`,
+      ...(syncSha ? [`sha=${syncSha}`] : []),
+    ];
+    fs.appendFileSync(process.env.GITHUB_OUTPUT, `${outputs.join('\n')}\n`);
+  }
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summary}\n`);
+  }
+}
+
 function lines(output) {
   return output.split('\n').filter(Boolean);
 }
@@ -283,9 +329,19 @@ function fetchSlspCommit(workDirectory, { ref, slspRepo }) {
     : `https://github.com/${SLSP_REPO}.git`;
   log(`cloning ${slspRepo ? source : SLSP_REPO}`);
   // full clone: the commit list for the report needs the history (the repo is small)
-  git(['clone', '--quiet', '--no-checkout', source, cloneDirectory], {
-    env: slspCloneEnvironment(),
-  });
+  try {
+    // cwd outside our repo: its config (e.g. the auth header of actions/checkout) must not mix in
+    git(['clone', '--quiet', '--no-checkout', source, cloneDirectory], {
+      cwd: workDirectory,
+      env: slspCloneEnvironment(),
+    });
+  } catch (error) {
+    const hint =
+      !slspRepo && !process.env.SLSP_REPO_TOKEN
+        ? ' – the SLSP repo is private: set SLSP_REPO_TOKEN (in the workflow: repository secret SLSP_REPO_TOKEN)'
+        : '';
+    throw new Error(`${error.message}${hint}`);
+  }
   // branches only exist as origin/<name> in a fresh clone; tags and SHAs resolve directly
   const sha =
     resolveCommit(`origin/${ref}`, { cwd: cloneDirectory }) ??
@@ -424,6 +480,9 @@ function init(workDirectory, options) {
 }
 
 function sync(workDirectory, options) {
+  const pullRequestBase = options.push
+    ? pullRequestBaseBranch(options.base)
+    : undefined;
   // a previous sync branch may contain conflict resolutions that haven't been pushed yet
   if (resolveCommit(`refs/heads/${SYNC_BRANCH}`)) {
     throw new Error(
@@ -432,26 +491,58 @@ function sync(workDirectory, options) {
   }
   // stale local refs would give a wrong merge base or a misleading error
   log('fetching origin');
-  git(['fetch', '--quiet', 'origin']);
+  // --prune: a deleted remote slsp-sync (auto-deleted after merge) must not linger as a stale lease value
+  git(['fetch', '--quiet', '--prune', 'origin']);
+  if (options.push) {
+    // a new run would overwrite the open PR's branch, including conflict resolutions
+    const openPullRequest = gh([
+      'pr',
+      'list',
+      '--head',
+      SYNC_BRANCH,
+      '--state',
+      'open',
+      '--json',
+      'url',
+      '--jq',
+      '.[0].url // empty',
+    ]);
+    if (openPullRequest) {
+      throw new Error(
+        `a sync PR is still open: ${openPullRequest} – merge or close it first`,
+      );
+    }
+  }
   const previousVendorSha = syncVendorBranchWithOrigin();
   if (!resolveCommit(options.base)) {
     throw new Error(`base ${options.base} not found`);
   }
   // without this link git has no merge base and everything conflicts
   if (!isAncestor(previousVendorSha, options.base)) {
+    const lastMergedVendorSha = git(
+      ['merge-base', previousVendorSha, options.base],
+      { allowFailure: true },
+    );
+    if (!lastMergedVendorSha) {
+      throw new Error(
+        `${VENDOR_BRANCH} is not merged into ${options.base} at all – the baseline merge is missing (see scripts/README.md).`,
+      );
+    }
     throw new Error(
-      `${VENDOR_BRANCH} (${previousVendorSha.slice(0, 7)}) is not merged into ${options.base}. ` +
-        'Either the baseline merge is missing, or the last sync PR was squashed/rebased ' +
-        '(sync PRs must be merged with a merge commit).',
+      `${VENDOR_BRANCH} (${previousVendorSha.slice(0, 7)}) has SLSP versions that are not merged into ${options.base}. ` +
+        'Either the last sync PR is still open, or it was squashed/rebased (sync PRs need a merge commit), ' +
+        'or it was closed without merging. If it was closed on purpose, reset the vendor branch: ' +
+        `git push --force-with-lease=${VENDOR_BRANCH}:${previousVendorSha} origin ${lastMergedVendorSha}:refs/heads/${VENDOR_BRANCH} && ` +
+        `git branch -f ${VENDOR_BRANCH} ${lastMergedVendorSha}`,
     );
   }
 
   const previousSlspSha = readLastSyncedSlspSha(previousVendorSha);
   const slspCommit = fetchSlspCommit(workDirectory, options);
   if (slspCommit.sha === previousSlspSha) {
-    log(
-      `nothing to sync – ${VENDOR_BRANCH} already has SLSP ${slspCommit.sha.slice(0, 7)} "${slspCommit.subject}"`,
-    );
+    const message = `nothing to sync – ${VENDOR_BRANCH} already has SLSP ${slspCommit.sha.slice(0, 7)} "${slspCommit.subject}"`;
+    log(message);
+    writeWorkflowResult({ synced: false, summary: message });
     return;
   }
 
@@ -462,6 +553,11 @@ function sync(workDirectory, options) {
   // the branch moves now so conflict markers read "slsp-upstream"; it moves back if anything below fails
   moveVendorBranch(vendorSha, previousVendorSha);
   const worktreeDirectory = path.join(workDirectory, 'sync-worktree');
+  // read before the merge, for the push lease
+  const remoteSyncSha =
+    resolveCommit(`refs/remotes/origin/${SYNC_BRANCH}`) ?? '';
+  let reportFile;
+  let report;
   try {
     const knownPreviousSlspSha = resolveCommit(previousSlspSha, {
       cwd: slspCommit.cloneDirectory,
@@ -566,7 +662,7 @@ function sync(workDirectory, options) {
       ),
     );
 
-    const report = buildReport({
+    report = buildReport({
       slspCommit,
       previousSlspSha,
       slspCommitLog,
@@ -576,7 +672,7 @@ function sync(workDirectory, options) {
       hookCheckNote,
       deviatingSlspFiles,
     });
-    const reportFile = options.report
+    reportFile = options.report
       ? path.resolve(options.report)
       : path.join(os.tmpdir(), 'slsp-sync-report.md');
     fs.writeFileSync(reportFile, report);
@@ -586,6 +682,20 @@ function sync(workDirectory, options) {
     );
     log(`report: ${reportFile}`);
     log(`review: git diff ${options.base}...${SYNC_BRANCH}`);
+
+    if (options.push) {
+      // atomic: both branches or none. The lease makes sure nobody pushed to slsp-sync in the meantime.
+      git([
+        'push',
+        '--quiet',
+        '--atomic',
+        `--force-with-lease=refs/heads/${SYNC_BRANCH}:${remoteSyncSha}`,
+        'origin',
+        `refs/heads/${VENDOR_BRANCH}:refs/heads/${VENDOR_BRANCH}`,
+        `refs/heads/${SYNC_BRANCH}:refs/heads/${SYNC_BRANCH}`,
+      ]);
+      log(`pushed ${VENDOR_BRANCH} and ${SYNC_BRANCH}`);
+    }
   } catch (error) {
     // leave the repo as before the run, so it can simply be started again
     // (the worktree has to go before its branch can be deleted)
@@ -599,6 +709,39 @@ function sync(workDirectory, options) {
     git(['worktree', 'remove', '--force', worktreeDirectory], {
       allowFailure: true,
     });
+  }
+
+  // before the PR is opened: if that fails, the build still runs and the report stays in the job summary
+  writeWorkflowResult({
+    synced: true,
+    syncSha: git(['rev-parse', `refs/heads/${SYNC_BRANCH}`]),
+    summary: report,
+  });
+
+  if (options.push) {
+    // after a successful push there is nothing to roll back – on failure, the PR can be opened by hand
+    const title = `SLSP sync: ${slspCommit.subject}`;
+    try {
+      const pullRequestUrl = gh([
+        'pr',
+        'create',
+        '--base',
+        pullRequestBase,
+        '--head',
+        SYNC_BRANCH,
+        '--title',
+        title,
+        '--body-file',
+        reportFile,
+      ]);
+      log(`pull request: ${pullRequestUrl}`);
+    } catch (error) {
+      // no SLSP subject in the command: quotes or $ in it would break the pasted shell command
+      throw new Error(
+        `${error.message}\nBranches are pushed – open the PR by hand (the report is also in the workflow's job summary): ` +
+          `gh pr create --base ${pullRequestBase} --head ${SYNC_BRANCH} --title 'SLSP sync' --body-file ${reportFile}`,
+      );
+    }
   }
 }
 

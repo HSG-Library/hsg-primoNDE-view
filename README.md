@@ -25,21 +25,15 @@ Restart `npm run start:proxy` after changing the proxy config.
 
 - **Components:** one folder per feature, prefix `hsg-` (selector `custom-hsg-…`). Register the component for a hook in `src/app/custom1-module/customComponentMappings.ts`.
   Hooks: `nde-<component>-before|after|top|bottom`; the bare `nde-<component>` replaces the original component. Only **one** component per hook.
-- **SLSP code:** `slsp-*` components, `src/assets/css/custom.css` and `src/assets/js/custom.js` come from SLSP – don't change them, take updates from the SLSP repo.
-- **CSS:** HSG styles go into the block `HSG START` … `HSG END` at the end of `src/assets/css/custom.css`. Same selector as SLSP is enough to override. On SLSP updates replace everything above the block.
+- **SLSP code:** `slsp-*` components, `src/assets/css/custom.css` and `src/assets/js/custom.js` come from SLSP – don't change them, updates come via the [SLSP sync](scripts/README.md).
+- **CSS:** HSG styles go into the block `HSG START` … `HSG END` at the end of `src/assets/css/custom.css`. Same selector as SLSP is enough to override. Everything above the block is SLSP's and is updated by the SLSP sync.
 - **Tests:** `npm run test:hsg`, also run in CI. Only the unit tests of the HSG modules (`src/app/hsg-*`, `src/app/services/hsg-*`) run – the SLSP specs are not maintained by us and are skipped. Tests of the Node scripts in `scripts/`: `npm run test:scripts` (also in CI).
 - **Lint:** `npm run lint`, also run in CI. Only HSG code is linted (`eslint.config.js`), including accessibility checks for templates.
 - **Build:** `npm run build` → `dist/41SLSP_HSG-<VIEW_ID>.zip`. View code for local builds: `build-settings.env`.
 
 ### SLSP sync
 
-`npm run slsp-sync` takes over a new SLSP version and merges it with our HSG changes – no copying by hand.
-
-- Branch `slsp-upstream` contains only SLSP's files (exact copies, one commit per SLSP version). Never edit it by hand.
-- The script adds the new SLSP version to `slsp-upstream` and merges it into a new branch `slsp-sync` (from `origin/develop`). git does a 3-way merge with the last synced SLSP version as base: HSG changes are kept, SLSP changes are taken over, conflicts are committed as they are. The report (conflicts, hooks used twice, SLSP commits, changed files) is written to a Markdown file.
-- Options: `--ref <slsp branch/tag/sha>` (default `main`), `--base <ref>` (default `origin/develop`), `--slsp-repo <local clone>`, `--report <file>`. Read token for the private SLSP repo: env `SLSP_REPO_TOKEN`.
-- The script never pushes and doesn't touch your working tree. Review with `git diff origin/develop...slsp-sync`.
-- **Merge sync PRs with "Create a merge commit"** – squash or rebase drops the link to `slsp-upstream` and the next sync conflicts everywhere (the script stops with an error in that case).
+New SLSP versions are taken over with _Actions > SLSP sync > Run workflow_, which opens a PR against `develop` (merge it with "Create a merge commit"). How it works, review, local runs and troubleshooting: [scripts/README.md](scripts/README.md).
 
 ### Debugging
 
@@ -61,11 +55,12 @@ List new keys in the component's `README.md`.
 
 ## Branches and releases
 
-| Branch / event                     | Workflow              | Result                                                                |
-| ---------------------------------- | --------------------- | --------------------------------------------------------------------- |
-| Pull request to `develop` / `main` | `ci.yml`              | tests + build                                                         |
-| Push to `develop`                  | `develop-package.yml` | pre-release `latest-develop` with the package for the test view       |
-| Push to `main`                     | `release.yml`         | release `vYYYY.MM.DD-HHMMSS` with the package for the production view |
+| Branch / event                     | Workflow              | Result                                                                                   |
+| ---------------------------------- | --------------------- | ---------------------------------------------------------------------------------------- |
+| Pull request to `develop` / `main` | `ci.yml`              | tests + build                                                                            |
+| Push to `develop`                  | `develop-package.yml` | pre-release `latest-develop` with the package for the test view                          |
+| Push to `main`                     | `release.yml`         | release `vYYYY.MM.DD-HHMMSS` with the package for the production view                    |
+| Manual (_Run workflow_)            | `slsp-sync.yml`       | PR `slsp-sync` → `develop` with the new SLSP version, see [SLSP sync](scripts/README.md) |
 
 The view codes are set in the workflow files (`env: VIEW_ID`).
 Upload the zip from the release in Alma: _Discovery > View List > Edit > Manage Customization Package_. There is no API for this, it stays manual.

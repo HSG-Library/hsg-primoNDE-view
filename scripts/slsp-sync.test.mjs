@@ -7,6 +7,7 @@ import {
   findDuplicateHooks,
   findHookMappings,
   parseArguments,
+  pullRequestBaseBranch,
 } from './slsp-sync.mjs';
 
 describe('parseArguments', () => {
@@ -17,6 +18,7 @@ describe('parseArguments', () => {
       base: 'origin/develop',
       slspRepo: undefined,
       report: undefined,
+      push: false,
     });
   });
 
@@ -30,6 +32,7 @@ describe('parseArguments', () => {
       '../slsp',
       '--report',
       'report.md',
+      '--push',
     ]);
     assert.deepEqual(options, {
       init: false,
@@ -37,6 +40,7 @@ describe('parseArguments', () => {
       base: 'develop',
       slspRepo: '../slsp',
       report: 'report.md',
+      push: true,
     });
   });
 
@@ -45,10 +49,29 @@ describe('parseArguments', () => {
     assert.equal(parseArguments(['--init', '--ref', 'abc123']).init, true);
   });
 
+  it('does not push the baseline', () => {
+    assert.throws(
+      () => parseArguments(['--init', '--ref', 'abc123', '--push']),
+      /--init cannot be combined with --push/,
+    );
+  });
+
   it('rejects unknown arguments and missing values', () => {
     assert.throws(() => parseArguments(['--dry-run']), /Unknown argument/);
     assert.throws(() => parseArguments(['--ref']), /needs a value/);
     assert.throws(() => parseArguments(['--ref', '--init']), /needs a value/);
+  });
+});
+
+describe('pullRequestBaseBranch', () => {
+  it('turns a remote branch into the PR base', () => {
+    assert.equal(pullRequestBaseBranch('origin/develop'), 'develop');
+    assert.equal(pullRequestBaseBranch('origin/release/2026'), 'release/2026');
+  });
+
+  it('rejects local branches and SHAs', () => {
+    assert.throws(() => pullRequestBaseBranch('develop'), /--push needs/);
+    assert.throws(() => pullRequestBaseBranch('8a33498'), /--push needs/);
   });
 });
 
