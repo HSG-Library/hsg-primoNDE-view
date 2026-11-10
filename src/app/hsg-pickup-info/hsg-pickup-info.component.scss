@@ -1,0 +1,20 @@
+// Note: more CSS for this component is global, in the HSG START block of src/assets/css/custom.css.
+// It moves the dialog title above the hint - component styles can't reach the shell's elements.
+
+.hsg-pickup-info {
+  margin: 0 24px;
+  padding: 1em;
+  color: var(--slsp-color-on-background);
+  background-color: var(--slsp-color-background);
+  border: 2px solid var(--slsp-color-primary);
+  border-radius: 12px;
+}
+
+.hsg-pickup-info-title {
+  margin: 0 0 0.5em;
+  font-weight: bold;
+}
+
+.hsg-pickup-info-text {
+  margin: 0;
+}

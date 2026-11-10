@@ -33,14 +33,17 @@ import { SlspRapidoLabelReservationComponent } from "../slsp-rapido-label-reserv
 import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangement/slsp-rapido-box-arrangement.component";
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
+import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
+import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
+
 
 // Define the map
 export const selectorComponentMap = new Map<string, any>([
 
 // this module is for testing and debugging hostComponent properties and ngrx store values
-//['nde-advanced-search-after', SlspHostcomponentTesterComponent],
+//['nde-base-request-form-top', SlspHostcomponentTesterComponent],
 
-    // this module translates public notes in the view it card
+// this module translates public notes in the view it card
 ['nde-view-it-card-top', SlspTranslatePublicnotesComponent],
 
 // this module adds a closed fines bar to the account section results page
@@ -80,7 +83,8 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-base-request-form-bottom', SlspRapidoLabelPickupLocationComponent],
 
 // this module changes the language order in the language selector
-['nde-language-selector-presenter-after', SlspChangeLanguageOrderComponent],
+// Not needed in the HSG-View since we only have German and English and the default order is alright.
+//['nde-language-selector-presenter-after', SlspChangeLanguageOrderComponent],
 
 // this module replaces the library logo with a white version for better visibility in the windows high contrast mode
 ['nde-logo-before', SlspWhiteLibraryLogoComponent],
@@ -138,8 +142,13 @@ export const selectorComponentMap = new Map<string, any>([
 
 ['nde-requests-before', HsgOpenurlComponent],
 
+// adds a "report broken link" link and dialog below the online section (view it)
+['nde-view-it-after', HsgReportBrokenLinkComponent],
+
+// shows a hint in the request form when the pickup location is SGKBV Bibliothek Hauptpost
+['nde-base-request-form-top', HsgPickupInfoComponent],
+
 // this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
-['nde-requests-after', HsgHostStoreSearchComponent]
+['nde-back-to-top-after', HsgHostStoreSearchComponent]
 
 ]);
-

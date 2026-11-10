@@ -1,0 +1,16 @@
+# Tests and build for pull requests - no release is created.
+
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  build:
+    uses: ./.github/workflows/build-package.yml
+    with:
+      inst_id: 41SLSP_HSG
+      view_id: HSGswisscovery_TestNDE

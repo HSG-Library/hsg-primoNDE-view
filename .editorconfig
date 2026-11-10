@@ -14,3 +14,22 @@ quote_type = single
 [*.md]
 max_line_length = off
 trim_trailing_whitespace = false
+
+# SLSP / ExLibris files: keep them byte-identical to the SLSP repo, otherwise every save
+# creates a diff and the SLSP sync treats it as an HSG change.
+# Use unset, not false: false for insert_final_newline would remove existing final newlines.
+[src/app/slsp-*/**]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+
+[src/assets/**]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+
+[src/app/{app.*,injection-tokens.ts,custom1-module/*,pipes/*,state/**,styles/**}]
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+
+[src/app/services/{slsp-*,asset-base*,auto-asset-src*,assets-public-path*}]
+insert_final_newline = unset
+trim_trailing_whitespace = unset

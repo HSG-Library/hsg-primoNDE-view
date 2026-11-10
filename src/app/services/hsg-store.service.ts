@@ -1,7 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Signal } from '@angular/core';
 import { createFeatureSelector, createSelector, Store } from '@ngrx/store';
 import { Params, Data } from '@angular/router';
-import { Observable, map} from 'rxjs';
+import { Observable, map } from 'rxjs';
+import { PnxDoc, StoreDeliveryEntity } from '../models/hsg.models';
 
 interface Router {
   state: RouterRootState;
@@ -27,63 +28,116 @@ interface RouterNode {
 }
 
 interface RouterState {
-    isFirstNavigation: boolean;
-    routerState: string;
+  isFirstNavigation: boolean;
+  routerState: string;
 }
 
-
-type DeliveryEntity = Record<string, any>;
-type DeliveryObject = Record<string, DeliveryEntity>;
-type DeliveryEntities = {entities: DeliveryObject}
-type FullDisplayState = {selectedRecordId:string};
+type DeliveryObject = Record<string, StoreDeliveryEntity>;
+type DeliveryEntities = { entities: DeliveryObject };
+type FullDisplayState = { selectedRecordId: string };
+type SearchState = { entities: Record<string, PnxDoc> };
+type UserState = { decodedJwt?: { onCampus?: string } };
 
 const selectRouterFeature = createFeatureSelector<Router>('router');
-const selectRouterStateFeature = createFeatureSelector<RouterState>('routerState');
-const selectDeliveryFeature = createFeatureSelector<DeliveryEntities>('Delivery');
-const selectFullDisplayFeature = createFeatureSelector<FullDisplayState>('full-display');
+const selectRouterStateFeature =
+  createFeatureSelector<RouterState>('routerState');
+const selectDeliveryFeature =
+  createFeatureSelector<DeliveryEntities>('Delivery');
+const selectFullDisplayFeature =
+  createFeatureSelector<FullDisplayState>('full-display');
+const selectSearchFeature = createFeatureSelector<SearchState>('Search');
+const selectUserFeature = createFeatureSelector<UserState>('user');
 
-const selectDeliveryEntities = createSelector(selectDeliveryFeature, state => state.entities);
+const selectDeliveryEntities = createSelector(
+  selectDeliveryFeature,
+  (state) => state.entities,
+);
 
-const selectRouterState = createSelector(selectRouterStateFeature, state => state.routerState);
+const selectRouterState = createSelector(
+  selectRouterStateFeature,
+  (state) => state.routerState,
+);
 
-const selectFullDisplayRecordId = createSelector(selectFullDisplayFeature, state => state.selectedRecordId);
+const selectFullDisplayRecordId = createSelector(
+  selectFullDisplayFeature,
+  // the full-display feature is not in the store on every page
+  (state) => state?.selectedRecordId,
+);
 
-const selectFullDisplayDeliveryEntity = createSelector(selectFullDisplayRecordId, selectDeliveryEntities, (recordId, deliveryEntities) => deliveryEntities[recordId]);
+const selectFullDisplayDeliveryEntity = createSelector(
+  selectFullDisplayRecordId,
+  selectDeliveryEntities,
+  (recordId, deliveryEntities) => deliveryEntities[recordId],
+);
 
-const selectIsbn = createSelector(selectRouterFeature, state => (state?.state?.root?.queryParams['rft.isbn'] || state?.state?.root?.queryParams['isbn']) ?? null);
-const selectIssn = createSelector(selectRouterFeature, state => (state?.state?.root?.queryParams['rft.issn'] || state?.state?.root?.queryParams['issn']) ?? null);
+const selectFullDisplayRecord = createSelector(
+  selectFullDisplayRecordId,
+  selectSearchFeature,
+  (recordId, search) => search?.entities?.[recordId] ?? null,
+);
+
+const selectIsOnCampus = createSelector(
+  selectUserFeature,
+  (state) => state?.decodedJwt?.onCampus === 'true',
+);
+
+const selectIsbn = createSelector(
+  selectRouterFeature,
+  (state) =>
+    (state?.state?.root?.queryParams['rft.isbn'] ||
+      state?.state?.root?.queryParams['isbn']) ??
+    null,
+);
+const selectIssn = createSelector(
+  selectRouterFeature,
+  (state) =>
+    (state?.state?.root?.queryParams['rft.issn'] ||
+      state?.state?.root?.queryParams['issn']) ??
+    null,
+);
 
 const selectAvailability = createSelector(
   selectFullDisplayDeliveryEntity,
-  deliveryEntity => deliveryEntity?.['delivery']?.availability ?? null
+  (deliveryEntity) => deliveryEntity?.['delivery']?.availability ?? null,
+);
+
+const selectFullDisplayHoldingLibraryCodes = createSelector(
+  selectFullDisplayDeliveryEntity,
+  (deliveryEntity) =>
+    deliveryEntity?.delivery?.holding
+      ?.map((holding) => holding.libraryCode)
+      .filter((libraryCode): libraryCode is string => !!libraryCode) ?? [],
 );
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class HsgStoreService {
-    readonly containsIsbn$: Observable<boolean>;
-    readonly containsIssn$: Observable<boolean>;
-    readonly availability$: Observable<string[] | null>;
+  public readonly containsIsbn$: Observable<boolean>;
+  public readonly containsIssn$: Observable<boolean>;
+  public readonly availability$: Observable<string[] | null>;
+  public readonly fullDisplayRecord: Signal<PnxDoc | null>;
+  public readonly isOnCampus: Signal<boolean>;
+  public readonly fullDisplayHoldingLibraryCodes: Signal<string[]>;
 
-  constructor(
-    private store: Store
-  ) { 
-        this.containsIsbn$ = this.store.select(selectIsbn).pipe(
-            map(isbn => !!isbn)
-        );          
-        this.containsIssn$ = this.store.select(selectIssn).pipe(
-            map(issn => !!issn)
-        );
-        this.availability$ = this.store.select(selectAvailability);
-
-  }
-
-  checkRouterState$(routerStateValue: string): Observable<boolean> {
-    return this.store.select(selectRouterState).pipe(
-      map(routerState => routerState === routerStateValue)
+  constructor(private store: Store) {
+    this.containsIsbn$ = this.store
+      .select(selectIsbn)
+      .pipe(map((isbn) => !!isbn));
+    this.containsIssn$ = this.store
+      .select(selectIssn)
+      .pipe(map((issn) => !!issn));
+    this.availability$ = this.store.select(selectAvailability);
+    this.fullDisplayRecord = this.store.selectSignal(selectFullDisplayRecord);
+    this.isOnCampus = this.store.selectSignal(selectIsOnCampus);
+    this.fullDisplayHoldingLibraryCodes = this.store.selectSignal(
+      selectFullDisplayHoldingLibraryCodes,
     );
   }
 
-
+  public checkRouterState$(routerStateValue: string): Observable<boolean> {
+    return this.store
+      .select(selectRouterState)
+      .pipe(map((routerState) => routerState === routerStateValue));
+  }
 }

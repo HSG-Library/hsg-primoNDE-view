@@ -11,8 +11,8 @@ export interface StoreDeliveryEntity {
     availability?: string[];
     almaOpenurl?: string;
     link?: DeliveryLink[];
-    deliveryCategory?: string[];    
-    holding?:{
+    deliveryCategory?: string[];
+    holding?: {
       libraryCode?: string;
       subLocation?: string;
       subLocationCode?: string;
@@ -45,8 +45,21 @@ export interface HostComponent {
   tileType?: string;
   formType?: string;
   physicalTile?: boolean;
-  data?: any;
+  data?: unknown;
 }
+/* hostComponent of the hook nde-base-request-form-* (request form in the "Get it" section) */
+export interface RequestFormHostComponent {
+  form?: RequestForm;
+}
+/* Subset of the shell's Angular FormGroup that we read */
+export interface RequestForm {
+  value?: RequestFormValue;
+  valueChanges?: Observable<RequestFormValue>;
+}
+export interface RequestFormValue {
+  pickupLocation?: string;
+}
+
 export interface HostComponentService {
   type?: string;
 }
@@ -72,14 +85,14 @@ export interface HostComponentFilterItem {
 }
 
 /* Primo pnx */
-export interface PrimoApiResponse  {
+export interface PrimoApiResponse {
   info?: {
     totalResultsLocal?: number;
   };
   docs?: PnxDoc[];
   records?: unknown[]; // todo
 }
-export interface PnxDoc  {
+export interface PnxDoc {
   pnx?: {
     display?: {
       identifier?: string[];
@@ -88,7 +101,7 @@ export interface PnxDoc  {
       ispartof?: string[];
       creationdate?: string[];
       publisher?: string[];
-      lds02?: string[];      
+      lds02?: string[];
       lds03?: string[];
       lds09?: string[];
       lds10?: string[];
@@ -101,8 +114,9 @@ export interface PnxDoc  {
     addata?: {
       doi?: string[];
       openaccess?: string[];
+      oa?: string[];
       atitle?: string[];
-      btitle?: string[];      
+      btitle?: string[];
       jtitle?: string[];
       au?: string[];
       addau?: string[];
@@ -110,40 +124,40 @@ export interface PnxDoc  {
       pages?: string[];
       issn?: string[];
       isbn?: string[];
-      eisbn?: string[];            
+      eisbn?: string[];
       date?: string[];
     };
     links?: {
       linktorsrcadditional?: string[];
-      openurladditional?: string[]; 
+      openurladditional?: string[];
     };
     control?: {
-      sourcerecordid:   string[];
-      recordid:         string[];
-      sourceid:         string[] | string;
+      sourcerecordid: string[];
+      recordid: string[];
+      sourceid: string[] | string;
       originalsourceid: string[];
-      sourcesystem:     Sourcesystem[];
-      sourceformat?:     Sourceformat[];
-      score?:            Array<number | string>;
-      isDedup?:         boolean;
-      save_score?:      number[];
-      recordtype?:      string[];
-      sourcetype?:      string[];
-      pqid?:            string[];
-      addsrcrecordid?:  string[];
-      jstorid?:         string[];
-      galeid?:          string[];
-      attribute?:       string[];
-    };    
-  }
+      sourcesystem: Sourcesystem[];
+      sourceformat?: Sourceformat[];
+      score?: Array<number | string>;
+      isDedup?: boolean;
+      save_score?: number[];
+      recordtype?: string[];
+      sourcetype?: string[];
+      pqid?: string[];
+      addsrcrecordid?: string[];
+      jstorid?: string[];
+      galeid?: string[];
+      attribute?: string[];
+    };
+  };
 }
 
 export enum Sourceformat {
-  Marc21 = "MARC21",
-  XML = "XML",
+  Marc21 = 'MARC21',
+  XML = 'XML',
 }
 
 export enum Sourcesystem {
-  Ils = "ILS",
-  Other = "Other",
+  Ils = 'ILS',
+  Other = 'Other',
 }
