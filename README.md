@@ -55,12 +55,12 @@ List new keys in the component's `README.md`.
 
 ## Branches and releases
 
-| Branch / event                     | Workflow              | Result                                                                                   |
-| ---------------------------------- | --------------------- | ---------------------------------------------------------------------------------------- |
-| Pull request to `develop` / `main` | `ci.yml`              | tests + build                                                                            |
-| Push to `develop`                  | `develop-package.yml` | pre-release `latest-develop` with the package for the test view                          |
-| Push to `main`                     | `release.yml`         | release `vYYYY.MM.DD-HHMMSS` with the package for the production view                    |
-| Manual (_Run workflow_)            | `slsp-sync.yml`       | PR `slsp-sync` → `develop` with the new SLSP version, see [SLSP sync](scripts/README.md) |
+| Branch / event                     | Workflow              | Result                                                                                                                        |
+| ---------------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Pull request to `develop` / `main` | `ci.yml`              | tests + build                                                                                                                 |
+| Push to `develop`                  | `develop-package.yml` | pre-release `latest-develop` with the package for the test view                                                               |
+| Push to `main`                     | `release.yml`         | release `vYYYY.MM.DD-HHMMSS` with the package for the production view (skipped with a warning while its view code is not set) |
+| Manual (_Run workflow_)            | `slsp-sync.yml`       | PR `slsp-sync` → `develop` with the new SLSP version, see [SLSP sync](scripts/README.md)                                      |
 
 The view codes are set in the workflow files (`env: VIEW_ID`).
 Upload the zip from the release in Alma: _Discovery > View List > Edit > Manage Customization Package_. There is no API for this, it stays manual.
