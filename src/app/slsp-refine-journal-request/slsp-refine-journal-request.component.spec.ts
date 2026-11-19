@@ -7,19 +7,31 @@ import { SlspRefineJournalRequestComponent } from './slsp-refine-journal-request
 describe('SlspRefineJournalRequestComponent', () => {
   let component: SlspRefineJournalRequestComponent;
   let fixture: ComponentFixture<SlspRefineJournalRequestComponent>;
+  let storeState: {
+    'ngrs-general': {
+      chosenOfferInformation: { tileType: string; offerInformation?: unknown };
+      refined: boolean;
+    };
+  };
+  let storeListener: ((state: object) => void) | undefined;
 
   beforeEach(async () => {
+    storeState = {
+      'ngrs-general': {
+        chosenOfferInformation: { tileType: 'physicalJournal' },
+        refined: false
+      }
+    };
+    storeListener = undefined;
+
     await TestBed.configureTestingModule({
       imports: [SlspRefineJournalRequestComponent],
       providers: [{
         provide: Store,
         useValue: {
           subscribe: (callback: (state: object) => void) => {
-            callback({
-              'ngrs-general': {
-                chosenOfferInformation: { tileType: 'physicalJournal' }
-              }
-            });
+            storeListener = callback;
+            callback(storeState);
             return new Subscription();
           }
         }
@@ -65,6 +77,49 @@ describe('SlspRefineJournalRequestComponent', () => {
 
     fixture.detectChanges();
 
+    expect(refineButton.disabled).toBeFalse();
+  });
+
+  it('should disable the refine button when offer information exists', () => {
+    const refineButton = addRefineButton();
+    component.hostComponent = {
+      form: {
+        controls: {
+          publicationDate: { value: '2026' }
+        }
+      }
+    };
+    storeState['ngrs-general'].chosenOfferInformation.offerInformation = { id: 'offer' };
+    storeListener?.(storeState);
+    fixture.detectChanges();
+
+    expect(refineButton.disabled).toBeTrue();
+  });
+
+  it('should reset offer information on year changes and enable refine only for a four-digit year', () => {
+    const refineButton = addRefineButton();
+    component.hostComponent = {
+      form: {
+        controls: {
+          publicationDate: { value: '2026' }
+        }
+      }
+    };
+    fixture.detectChanges();
+
+    storeState['ngrs-general'].chosenOfferInformation.offerInformation = { id: 'offer' };
+    storeState['ngrs-general'].refined = true;
+    storeListener?.(storeState);
+    expect(refineButton.disabled).toBeTrue();
+
+    component.hostComponent.form.controls.publicationDate.value = '202';
+    fixture.detectChanges();
+    expect(storeState['ngrs-general'].chosenOfferInformation.offerInformation).toBeUndefined();
+    expect(storeState['ngrs-general'].refined).toBeFalse();
+    expect(refineButton.disabled).toBeTrue();
+
+    component.hostComponent.form.controls.publicationDate.value = '2027';
+    fixture.detectChanges();
     expect(refineButton.disabled).toBeFalse();
   });
 
