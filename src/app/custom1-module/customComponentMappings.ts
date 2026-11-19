@@ -31,6 +31,9 @@ import { SlspGetitItemReservationComponent } from "../slsp-getit-item-reservatio
 import { SlspGetitHoldingReservationComponent } from "../slsp-getit-holding-reservation/slsp-getit-holding-reservation.component";
 import { SlspRapidoLabelReservationComponent } from "../slsp-rapido-label-reservation/slsp-rapido-label-reservation.component";
 import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangement/slsp-rapido-box-arrangement.component";
+import { SlspAccountMenuInvoicesComponent } from '../slsp-account-menu-invoices/slsp-account-menu-invoices.component';
+import { SlspInvoicesComponent } from '../slsp-invoices/slsp-invoices.component';
+import { SlspGetitItemCugPolicyComponent } from "../slsp-getit-item-cug-policy/slsp-getit-item-cug-policy.component";
 
 
 // Define the map
@@ -72,7 +75,7 @@ export const selectorComponentMap = new Map<string, any>([
 // this module prevents request in Rapido for multivolume request 
 ['nde-base-request-form-after', SlspMultivolumeRequestComponent],
 
-// this module disables the cancel request button in the Library card when appropriate
+// this module disables the cancel request button in the Library card when appropriate and adds a label to the expand button
 ['nde-request-item-after', SlspCancelRequestButtonComponent],
 
 // this module adds and repositions custom rapido pickup/journal labels in the request form, applies form/tile CSS classes to nde-base-request-form, and fills pickup/address data from the ngrx store
@@ -126,6 +129,9 @@ export const selectorComponentMap = new Map<string, any>([
 // this module eventually changes the GetIt button text on item level from "Loan" to "Reserve"
 ['nde-location-item-bottom', SlspGetitItemReservationComponent],
 
+// cug policies for items
+['nde-location-item-top', SlspGetitItemCugPolicyComponent],
+
 // this module eventually changes the GetIt button on holding level text from "Loan" to "Reserve"
 ['nde-location-items-requests-bottom', SlspGetitHoldingReservationComponent],
 
@@ -133,7 +139,13 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-ngrs-offer-drawer-bottom', SlspRapidoLabelReservationComponent],
 
 // adds a Rapido box arrangement component to the offer bottom
-['nde-ngrs-offer-drawer-top', SlspRapidoBoxArrangementComponent]
+['nde-ngrs-offer-drawer-top', SlspRapidoBoxArrangementComponent],
+
+// this module adds an invoices entry below the fines entry of the account menu
+['nde-account-top', SlspAccountMenuInvoicesComponent],
+
+// this module renders the invoices tab in place of the overview, see invoices=true query param
+['nde-account-overview-before', SlspInvoicesComponent]
 
 
 ]);

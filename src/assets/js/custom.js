@@ -650,3 +650,12 @@ window.hiddenIds = [
 	/*Staatsarchiv des Kantons Aargau*/
 	"112403330008281"
 ];
+
+
+
+// The invoices tab replaces the overview page while invoices=true is set. This file is
+// loaded long before the custom module, so the overview page is hidden here already,
+// otherwise it shows up on a reload until the custom module takes over.
+if (new URLSearchParams(window.location.search).get('invoices') === 'true') {
+	document.documentElement.classList.add('slsp-invoices-mode');
+}
