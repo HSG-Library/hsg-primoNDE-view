@@ -44,20 +44,7 @@ export class SlspTranslatePublicnotesComponent implements AfterViewInit {
             this.renderer.removeChild(br.parentNode, br);
           });
 
-          // Richtige Positionierung: <span> vor <div.licence-container>
-          const licenceDiv = container.querySelector('.licence-container');
-          if (licenceDiv) {
-            // Falls <span> nicht bereits davor steht, verschiebe es
-            const isAfter = el.compareDocumentPosition(licenceDiv) & Node.DOCUMENT_POSITION_FOLLOWING;
-            if (isAfter || el.parentElement !== container) {
-              this.renderer.insertBefore(container, el, licenceDiv);
-            }
-          } else {
-            // Fallback: wenn kein licenceDiv existiert, füge einfach am Ende ein
-            if (el.parentElement !== container) {
-              this.renderer.appendChild(container, el);
-            }
-          }
+
         }
       });
     });

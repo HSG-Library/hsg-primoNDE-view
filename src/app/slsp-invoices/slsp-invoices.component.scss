@@ -1,0 +1,81 @@
+/* no padding above the title, the account tabs start theirs at the top of the page */
+.slsp-invoices {
+  display: block;
+}
+
+/*
+ * The section titles of the account tabs are plain h2 elements that only override size and
+ * line height, the rest of the font comes from the mat-typography base of the host. Loans,
+ * fines, requests and the others all carry these two declarations, so no mat-title class
+ * here - it would pin a font size and a tracking of its own.
+ */
+.slsp-invoices-title {
+  font-size: 1.125rem;
+  line-height: 2rem;
+}
+
+.slsp-invoices-table {
+  /* the distance the loans table keeps to its title */
+  margin-block-start: 1.25rem;
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    text-align: start;
+    padding-block: .75rem;
+    padding-inline-end: 1rem;
+    border-block-end: 1px solid var(--sys-outline-variant);
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  td:last-child,
+  th:last-child {
+    padding-inline-end: 0;
+  }
+}
+
+/*
+ * The table is left out entirely when there is nothing to list. The block below takes the
+ * place it has on the loans and the fines page, where nde-no-results renders it: centered
+ * in half of the viewport, followed by its label. The rules are written out instead of
+ * taken from the flex-column and flex-layout-center-center classes of the host, so that a
+ * renaming there cannot flatten the block without anyone noticing. The loading text sits in
+ * the same place, so that it does not jump when the list arrives.
+ */
+.slsp-invoices-empty,
+.slsp-invoices-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /*
+   * The other tabs carry a toolbar between their title and this block, a row of 2rem that
+   * keeps 1.25rem to the title. The invoices tab has nothing to put there, so the height of
+   * that row is kept as a margin - without it the icon sits higher than on the other tabs.
+   */
+  margin-block-start: 3.25rem;
+  height: 50vh;
+}
+
+@media only screen and (min-width: 960px) and (max-width: 1279.98px) {
+  .slsp-invoices-empty,
+  .slsp-invoices-loading {
+    /* the 2rem nde-no-results adds in this range, on top of the row above */
+    margin-block-start: 5.25rem;
+  }
+}
+
+/* the icon carries no meaning of its own, the label below it says the same */
+.slsp-invoices-empty-icon {
+  width: 5.938rem;
+  height: 5.017rem;
+  fill: var(--sys-primary);
+}
+
+.slsp-align-end {
+  text-align: end;
+}

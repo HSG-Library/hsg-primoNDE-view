@@ -1,6 +1,6 @@
 // Changes the request button text ( loan -> reserve ) based on the availability of the resource in all members' pods.
-
-// 991173082007205501
+// alma: 991173082007205501
+// cdi: cdi_globaltitleindex_catalog_567588779
 
 import { Component, DestroyRef, inject } from '@angular/core';
 import { createFeatureSelector, createSelector, Store } from '@ngrx/store';
@@ -21,7 +21,7 @@ const selectNgrsRecord = createSelector(
   selectNgrsRecordData,
   selectFullDisplay,
   (recordData, fullDisplay) => {
-    const recordId = fullDisplay?.selectedRecordId?.replace(/^alma/, '');
+    const recordId = fullDisplay?.selectedRecordId?.replace(/^alma/, '').replace(/^cdi_/, '');
     return recordId
       ? Object.entries(recordData?.entities ?? {}).find(([key]) => key.endsWith(`_${recordId}`))?.[1]
       : undefined;
