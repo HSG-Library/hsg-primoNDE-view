@@ -1,0 +1,7 @@
+<section class="hsg-landing-poc">
+  <h2>{{ 'hsg.landingPoc.title' | safeTranslate | async }}</h2>
+  <button type="button" (click)="increaseClickCount()">
+    {{ 'hsg.landingPoc.button' | safeTranslate | async }}
+  </button>
+  <p role="status" aria-live="polite">{{ clickCount() }}</p>
+</section>

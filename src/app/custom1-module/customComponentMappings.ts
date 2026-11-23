@@ -34,6 +34,8 @@ import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangemen
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
+import { HsgLandingPocComponent } from "../hsg-landing-poc/hsg-landing-poc.component";
+import { HsgLandingPlaceholderPocComponent } from "../hsg-landing-placeholder-poc/hsg-landing-placeholder-poc.component";
 import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
 import { SlspAccountMenuInvoicesComponent } from '../slsp-account-menu-invoices/slsp-account-menu-invoices.component';
 import { SlspInvoicesComponent } from '../slsp-invoices/slsp-invoices.component';
@@ -161,6 +163,13 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-base-request-form-top', HsgPickupInfoComponent],
 
 // this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
-['nde-back-to-top-after', HsgHostStoreSearchComponent]
+['nde-back-to-top-after', HsgHostStoreSearchComponent],
+['nde-requests-after', HsgHostStoreSearchComponent],
+
+// PoC: Angular component on the landing page, below the static homepage HTML
+['nde-landing-page-after', HsgLandingPocComponent],
+
+// PoC: component moves itself into div#hsg-poc-placeholder in the static homepage HTML
+['nde-landing-page-bottom', HsgLandingPlaceholderPocComponent]
 
 ]);
