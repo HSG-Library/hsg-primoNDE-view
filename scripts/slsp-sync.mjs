@@ -129,6 +129,70 @@ export function findDuplicateHooks(hookMappings) {
     .map(([hook, components]) => ({ hook, components }));
 }
 
+const HSG_START_LINE = /^\/\*=+ HSG START =+\*\/$/;
+const HSG_END_LINE = /^\/\*=+ HSG END =+\*\/$/;
+const HSG_BANNER_LINE = /^\/\*{5,}\/$/;
+
+/**
+ * The HSG block of custom.css: from the banner above `HSG START` to the banner below `HSG END`.
+ * Bounded by the markers, not "to the end of the file" – anything after `HSG END` (e.g. a stray `}`) is not ours.
+ */
+export function extractHsgBlock(css) {
+  const cssLines = css.split('\n').map((line) => line.trimEnd());
+  const startIndex = cssLines.findIndex((line) => HSG_START_LINE.test(line));
+  const endIndex = cssLines.findIndex((line) => HSG_END_LINE.test(line));
+  if (startIndex === -1 || endIndex === -1) {
+    throw new Error('custom.css: the HSG START or HSG END marker is missing');
+  }
+  if (endIndex < startIndex) {
+    throw new Error('custom.css: HSG END comes before HSG START');
+  }
+  const first = HSG_BANNER_LINE.test(cssLines[startIndex - 1] ?? '')
+    ? startIndex - 1
+    : startIndex;
+  const last = HSG_BANNER_LINE.test(cssLines[endIndex + 1] ?? '')
+    ? endIndex + 1
+    : endIndex;
+  return cssLines.slice(first, last + 1).join('\n') + '\n';
+}
+
+/** SLSP's custom.css followed by the HSG block, separated by one blank line. */
+export function buildCustomCss(slspCss, hsgBlock) {
+  return `${slspCss.trimEnd()}\n\n${hsgBlock.trimEnd()}\n`;
+}
+
+/**
+ * Number of `{` still open at the end of the CSS (0 = balanced, negative = too many `}`).
+ * Comments and quoted strings are skipped, so braces in them don't count.
+ */
+export function cssBraceDepth(css) {
+  let depth = 0;
+  let quote = null;
+  for (let index = 0; index < css.length; index++) {
+    const char = css[index];
+    if (quote) {
+      if (char === '\\') {
+        index++;
+      } else if (char === quote) {
+        quote = null;
+      }
+    } else if (char === '/' && css[index + 1] === '*') {
+      const commentEnd = css.indexOf('*/', index + 2);
+      if (commentEnd === -1) {
+        break;
+      }
+      index = commentEnd + 1;
+    } else if (char === '"' || char === "'") {
+      quote = char;
+    } else if (char === '{') {
+      depth++;
+    } else if (char === '}') {
+      depth--;
+    }
+  }
+  return depth;
+}
+
 // "us" = the base branch (HSG), "them" = slsp-upstream (SLSP); codes from `git status --porcelain`
 const CONFLICT_DESCRIPTIONS = {
   UU: 'changed by HSG and SLSP',

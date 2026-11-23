@@ -2,8 +2,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  buildCustomCss,
   buildReport,
+  cssBraceDepth,
   describeConflicts,
+  extractHsgBlock,
   findDuplicateHooks,
   findHookMappings,
   parseArguments,
@@ -142,6 +145,107 @@ describe('findDuplicateHooks', () => {
         },
       ]),
       [],
+    );
+  });
+});
+
+const HSG_BLOCK = [
+  '/*****************************************************/',
+  '/*===================== HSG START ===================*/',
+  '/*****************************************************/',
+  '',
+  ':root { --slsp-color-primary: #00802f; }',
+  '',
+  '/*****************************************************/',
+  '/*===================== HSG END =====================*/',
+  '/*****************************************************/',
+  '',
+].join('\n');
+
+describe('extractHsgBlock', () => {
+  it('returns the block from the banner above HSG START to the banner below HSG END', () => {
+    const css = `a { color: red; }\n\n${HSG_BLOCK}`;
+    assert.equal(extractHsgBlock(css), HSG_BLOCK);
+  });
+
+  it('does not copy anything after HSG END (stray closing brace)', () => {
+    const css = `@media print {\n  a { color: red; }\n\n${HSG_BLOCK}\n}\n`;
+    assert.equal(extractHsgBlock(css), HSG_BLOCK);
+  });
+
+  it('works without a trailing newline and with CRLF line endings', () => {
+    const css = `a { color: red; }\r\n${HSG_BLOCK.replaceAll('\n', '\r\n').trimEnd()}`;
+    assert.equal(extractHsgBlock(css), HSG_BLOCK);
+  });
+
+  it('throws when a marker is missing', () => {
+    assert.throws(() => extractHsgBlock('a { color: red; }\n'), /missing/);
+    assert.throws(
+      () => extractHsgBlock(HSG_BLOCK.replace(/.*HSG END.*\n/, '')),
+      /missing/,
+    );
+    assert.throws(
+      () => extractHsgBlock(HSG_BLOCK.replace(/.*HSG START.*\n/, '')),
+      /missing/,
+    );
+  });
+
+  it('throws when HSG END comes before HSG START', () => {
+    const [start, end] = [/.*HSG START.*/, /.*HSG END.*/].map(
+      (pattern) => HSG_BLOCK.match(pattern)[0],
+    );
+    assert.throws(() => extractHsgBlock(`${end}\n${start}\n`), /before/);
+  });
+});
+
+describe('buildCustomCss', () => {
+  it('puts the HSG block after the SLSP css, separated by one blank line', () => {
+    assert.equal(
+      buildCustomCss('a { color: red; }\n', HSG_BLOCK),
+      `a { color: red; }\n\n${HSG_BLOCK}`,
+    );
+  });
+
+  it('adds the missing trailing newline and drops extra blank lines', () => {
+    const expected = `a { color: red; }\n\n${HSG_BLOCK}`;
+    assert.equal(buildCustomCss('a { color: red; }', HSG_BLOCK), expected);
+    assert.equal(
+      buildCustomCss('a { color: red; }\n\n\n', HSG_BLOCK),
+      expected,
+    );
+  });
+
+  it('is stable: extracting the block from the result gives the block back', () => {
+    const css = buildCustomCss('a { color: red; }\n', HSG_BLOCK);
+    assert.equal(extractHsgBlock(css), HSG_BLOCK);
+  });
+});
+
+describe('cssBraceDepth', () => {
+  it('is 0 for balanced css', () => {
+    assert.equal(cssBraceDepth('@media print { a { color: red; } }'), 0);
+  });
+
+  it('is positive when a block is still open', () => {
+    assert.equal(cssBraceDepth('@media print {\n a { color: red; }\n'), 1);
+  });
+
+  it('is negative for a stray closing brace', () => {
+    assert.equal(cssBraceDepth('a { color: red; }\n}\n'), -1);
+  });
+
+  it('ignores braces in comments', () => {
+    assert.equal(cssBraceDepth('/* { { */ a { color: red; } /* } */'), 0);
+    assert.equal(cssBraceDepth('a { /* unterminated { '), 1);
+  });
+
+  it('ignores braces in strings and handles escaped quotes', () => {
+    assert.equal(cssBraceDepth('a { content: "{"; }'), 0);
+    assert.equal(cssBraceDepth("a { content: '}'; }"), 0);
+    assert.equal(cssBraceDepth('a { content: "\\"{"; }'), 0);
+    assert.equal(
+      cssBraceDepth('a { --i: url("data:image/svg+xml,%3Csvg%3E"); }'),
+      0,
     );
   });
 });
