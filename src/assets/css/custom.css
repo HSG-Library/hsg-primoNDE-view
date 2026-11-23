@@ -1839,6 +1839,16 @@ nde-base-request-form:has(.hsg-pickup-info-host) > .request-form-container > div
   order: -1;
 }
 
+/* hsg-collections-show-author: anchor the author line to the card (see the component's scss) */
+.grid-item:has(.hsg-collections-show-author) {
+  position: relative;
+}
+/* the shell sizes the rows by the card content - reserve room for the absolutely positioned author line:
+   card padding + 2 lines (0.875rem * 1.25 each) + gap to the title */
+.grid-item:has(.hsg-collections-show-author) .item-grid-card {
+  padding-bottom: calc(1rem + 2 * 0.875rem * 1.25 + 0.5rem);
+}
+
 /*****************************************************/
 /*===================== HSG END =====================*/
 /*****************************************************/
