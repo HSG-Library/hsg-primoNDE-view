@@ -7,6 +7,7 @@
 // - A sync adds the new SLSP version to `slsp-upstream` and merges it into branch `slsp-sync`
 //   (created from the base branch). git does a 3-way merge with the last synced SLSP version as base,
 //   so HSG changes are kept and SLSP changes are taken over. Conflicts are committed with markers.
+//   Exception: custom.css is rebuilt (SLSP's file + our HSG START … HSG END block), not merged.
 //
 // Usage:
 //   node scripts/slsp-sync.mjs --init --ref <slsp sha>   create `slsp-upstream` (one-time baseline)
