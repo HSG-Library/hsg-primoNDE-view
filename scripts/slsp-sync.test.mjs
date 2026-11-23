@@ -4,8 +4,11 @@ import { describe, it } from 'node:test';
 import {
   buildCustomCss,
   buildReport,
+  checkCustomCss,
+  cssBeforeHsgBlock,
   cssBraceDepth,
   describeConflicts,
+  diffCssLines,
   extractHsgBlock,
   findDuplicateHooks,
   findHookMappings,
@@ -221,6 +224,85 @@ describe('buildCustomCss', () => {
   });
 });
 
+describe('cssBeforeHsgBlock', () => {
+  it('returns the SLSP part without the HSG block', () => {
+    const css = `a { color: red; }\n\n${HSG_BLOCK}`;
+    assert.equal(cssBeforeHsgBlock(css).trim(), 'a { color: red; }');
+  });
+
+  it('throws without markers', () => {
+    assert.throws(() => cssBeforeHsgBlock('a { color: red; }'), /missing/);
+  });
+});
+
+describe('diffCssLines', () => {
+  it('lists lines that only exist on one side and ignores blank lines and indentation', () => {
+    const diff = diffCssLines(
+      'a {\n  color: red;\n}\n\nb { top: 0; }',
+      'a {\ncolor: red;\n}\nb { top: 0; }\nc { left: 0; }',
+    );
+    assert.deepEqual(diff, { added: ['c { left: 0; }'], removed: [] });
+  });
+});
+
+describe('checkCustomCss', () => {
+  const slspCss = 'a { color: red; }\n';
+  const resultCss = buildCustomCss(slspCss, HSG_BLOCK);
+
+  it('has no warnings when SLSP is balanced and nobody edited the SLSP area', () => {
+    assert.deepEqual(
+      checkCustomCss({
+        previousSlspCss: slspCss,
+        baseCss: resultCss,
+        slspCss,
+        resultCss,
+      }),
+      [],
+    );
+  });
+
+  it('does not compare with the previous version on the first sync', () => {
+    assert.deepEqual(
+      checkCustomCss({
+        previousSlspCss: undefined,
+        baseCss: resultCss,
+        slspCss,
+        resultCss,
+      }),
+      [],
+    );
+  });
+
+  it('warns when SLSP css has an open block (the block would land inside it)', () => {
+    const openCss = '@media print {\n a { color: red; }\n';
+    const warnings = checkCustomCss({
+      previousSlspCss: openCss,
+      baseCss: buildCustomCss(openCss, HSG_BLOCK),
+      slspCss: openCss,
+      resultCss: buildCustomCss(openCss, HSG_BLOCK),
+    });
+    assert.equal(warnings.length, 2);
+    assert.match(warnings[0], /SLSP's custom.css is not balanced \(1 unclosed/);
+    assert.match(warnings[1], /depth 1 before HSG START/);
+  });
+
+  it('warns when HSG edited the SLSP area', () => {
+    const editedBase = buildCustomCss(
+      'a { color: red; }\nb { top: 0; }\n',
+      HSG_BLOCK,
+    );
+    const warnings = checkCustomCss({
+      previousSlspCss: slspCss,
+      baseCss: editedBase,
+      slspCss,
+      resultCss,
+    });
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /dropped by the rebuild \(1 line\(s\) added/);
+    assert.match(warnings[0], /\+ b \{ top: 0; \}/);
+  });
+});
+
 describe('cssBraceDepth', () => {
   it('is 0 for balanced css', () => {
     assert.equal(cssBraceDepth('@media print { a { color: red; } }'), 0);
@@ -259,6 +341,7 @@ describe('buildReport', () => {
     conflicts: [],
     duplicateHooks: [],
     deviatingSlspFiles: [],
+    customCssWarnings: [],
   };
 
   it('contains version range, commits, changed files and the merge-commit reminder', () => {
@@ -305,6 +388,14 @@ describe('buildReport', () => {
       hookCheckNote: 'The mapping file has conflicts',
     });
     assert.match(report, /> The mapping file has conflicts/);
+  });
+
+  it('shows css warnings', () => {
+    const report = buildReport({
+      ...baseInput,
+      customCssWarnings: ['SLSP css is not balanced'],
+    });
+    assert.match(report, /## custom.css\n\n- SLSP css is not balanced/);
   });
 
   it('says "none" for empty sections', () => {

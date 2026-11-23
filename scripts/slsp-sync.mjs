@@ -36,6 +36,7 @@ const VENDOR_BRANCH = 'slsp-upstream';
 const SYNC_BRANCH = 'slsp-sync';
 const SLSP_COMMIT_TRAILER = 'SLSP-Commit';
 const MAPPING_FILE = 'src/app/custom1-module/customComponentMappings.ts';
+const CUSTOM_CSS_FILE = 'src/assets/css/custom.css';
 const LOG_PREFIX = '[slsp-sync]';
 
 // ---------- pure functions (tested in slsp-sync.test.mjs) ----------
@@ -138,6 +139,17 @@ const HSG_BANNER_LINE = /^\/\*{5,}\/$/;
  * Bounded by the markers, not "to the end of the file" – anything after `HSG END` (e.g. a stray `}`) is not ours.
  */
 export function extractHsgBlock(css) {
+  const { cssLines, first, last } = locateHsgBlock(css);
+  return cssLines.slice(first, last + 1).join('\n') + '\n';
+}
+
+/** Everything above the HSG block – the part that belongs to SLSP. */
+export function cssBeforeHsgBlock(css) {
+  const { cssLines, first } = locateHsgBlock(css);
+  return cssLines.slice(0, first).join('\n');
+}
+
+function locateHsgBlock(css) {
   const cssLines = css.split('\n').map((line) => line.trimEnd());
   const startIndex = cssLines.findIndex((line) => HSG_START_LINE.test(line));
   const endIndex = cssLines.findIndex((line) => HSG_END_LINE.test(line));
@@ -153,7 +165,66 @@ export function extractHsgBlock(css) {
   const last = HSG_BANNER_LINE.test(cssLines[endIndex + 1] ?? '')
     ? endIndex + 1
     : endIndex;
-  return cssLines.slice(first, last + 1).join('\n') + '\n';
+  return { cssLines, first, last };
+}
+
+/**
+ * Warnings about the rebuilt custom.css (empty = all good):
+ * - SLSP's file is not balanced → the HSG block would land inside an open block (this broke the mobile layout once)
+ * - HSG edited the SLSP area of custom.css → the rebuild replaces it with SLSP's version
+ * - the result is not balanced
+ * `previousSlspCss` is undefined on the first sync.
+ */
+export function checkCustomCss({
+  previousSlspCss,
+  baseCss,
+  slspCss,
+  resultCss,
+}) {
+  const warnings = [];
+  const slspDepth = cssBraceDepth(slspCss);
+  if (slspDepth !== 0) {
+    warnings.push(
+      `SLSP's custom.css is not balanced (${slspDepth > 0 ? `${slspDepth} unclosed \`{\`` : `${-slspDepth} extra \`}\``}) – the HSG block ends up inside that block or after a stray brace. Check the end of the SLSP part.`,
+    );
+  }
+  if (previousSlspCss !== undefined) {
+    const { added, removed } = diffCssLines(
+      previousSlspCss,
+      cssBeforeHsgBlock(baseCss),
+    );
+    if (added.length > 0 || removed.length > 0) {
+      warnings.push(
+        `HSG edits in the SLSP area of custom.css are dropped by the rebuild (${added.length} line(s) added, ${removed.length} removed compared to the previous SLSP version). Move them into the HSG block if they are still needed:\n${[
+          ...added.slice(0, 10).map((line) => `  + ${line}`),
+          ...removed.slice(0, 10).map((line) => `  - ${line}`),
+        ].join('\n')}`,
+      );
+    }
+  }
+  const depthBeforeHsgBlock = cssBraceDepth(cssBeforeHsgBlock(resultCss));
+  const resultDepth = cssBraceDepth(resultCss);
+  if (depthBeforeHsgBlock !== 0 || resultDepth !== 0) {
+    warnings.push(
+      `The rebuilt custom.css is not balanced: depth ${depthBeforeHsgBlock} before HSG START, ${resultDepth} at the end (both must be 0).`,
+    );
+  }
+  return warnings;
+}
+
+/** Non-empty lines that only exist in one of the two versions – good enough to show what was edited. */
+export function diffCssLines(oldCss, newCss) {
+  const significantLines = (css) =>
+    css
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line !== '');
+  const oldLines = significantLines(oldCss);
+  const newLines = significantLines(newCss);
+  return {
+    added: newLines.filter((line) => !oldLines.includes(line)),
+    removed: oldLines.filter((line) => !newLines.includes(line)),
+  };
 }
 
 /** SLSP's custom.css followed by the HSG block, separated by one blank line. */
@@ -233,6 +304,7 @@ export function buildReport({
   duplicateHooks,
   hookCheckNote,
   deviatingSlspFiles,
+  customCssWarnings,
 }) {
   const list = (items, emptyText) =>
     items.length > 0
@@ -245,6 +317,7 @@ export function buildReport({
   return `# SLSP sync: ${slspCommit.subject}
 
 SLSP version ${range} merged with our HSG changes (3-way merge via branch \`${VENDOR_BRANCH}\`).
+\`${CUSTOM_CSS_FILE}\` is not merged but rebuilt: SLSP's file + our HSG block (\`HSG START\` … \`HSG END\`).
 
 > **Merge this PR with "Create a merge commit"** – squash or rebase breaks the next sync.
 
@@ -254,6 +327,10 @@ ${conflicts.length > 0 ? 'Committed as they are – resolve them on this branch 
     conflicts.map(({ file, description }) => `\`${file}\`: ${description}`),
     'none',
   )}
+
+## custom.css
+
+${list(customCssWarnings, 'rebuilt without problems – balanced braces, no HSG edits in the SLSP area')}
 
 ## Hooks used by more than one component
 
@@ -681,6 +758,29 @@ function sync(workDirectory, options) {
           'git merge failed without conflicts – check the repository state',
         );
       }
+    }
+
+    // SLSP appends to the end of custom.css, where our block sits too – a 3-way merge conflicts every time
+    const slspCss = git(['show', `${VENDOR_BRANCH}:${CUSTOM_CSS_FILE}`]);
+    const baseCss = git(['show', `${options.base}:${CUSTOM_CSS_FILE}`]);
+    const previousSlspCss =
+      git(['show', `${previousVendorSha}:${CUSTOM_CSS_FILE}`], {
+        allowFailure: true,
+      }) ?? undefined;
+    const rebuiltCss = buildCustomCss(slspCss, extractHsgBlock(baseCss));
+    const customCssPath = path.join(worktreeDirectory, CUSTOM_CSS_FILE);
+    const customCssChanged =
+      !merged || fs.readFileSync(customCssPath, 'utf8') !== rebuiltCss;
+    fs.writeFileSync(customCssPath, rebuiltCss);
+    conflicts = conflicts.filter(({ file }) => file !== CUSTOM_CSS_FILE);
+    const customCssWarnings = checkCustomCss({
+      previousSlspCss,
+      baseCss,
+      slspCss,
+      resultCss: rebuiltCss,
+    });
+
+    if (!merged) {
       // conflicts are resolved by a human in the PR, so they are committed as they are
       git(['add', '--all'], { cwd: worktreeDirectory });
       git(
@@ -689,11 +789,20 @@ function sync(workDirectory, options) {
           '--quiet',
           '-m',
           mergeMessage,
-          '-m',
-          `Conflicts (resolve in the PR):\n${conflicts.map(({ file }) => file).join('\n')}`,
+          ...(conflicts.length > 0
+            ? [
+                '-m',
+                `Conflicts (resolve in the PR):\n${conflicts.map(({ file }) => file).join('\n')}`,
+              ]
+            : []),
         ],
         { cwd: worktreeDirectory },
       );
+    } else if (customCssChanged) {
+      git(['add', CUSTOM_CSS_FILE], { cwd: worktreeDirectory });
+      git(['commit', '--quiet', '--amend', '--no-edit'], {
+        cwd: worktreeDirectory,
+      });
     }
 
     const mappingPath = path.join(worktreeDirectory, MAPPING_FILE);
@@ -735,6 +844,7 @@ function sync(workDirectory, options) {
       duplicateHooks,
       hookCheckNote,
       deviatingSlspFiles,
+      customCssWarnings,
     });
     reportFile = options.report
       ? path.resolve(options.report)
