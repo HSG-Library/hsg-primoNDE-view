@@ -1803,6 +1803,7 @@ html.slsp-invoices-mode .account-menu-container a[data-qa="account-menu-overview
     -webkit-mask: var(--header-icon) center / contain no-repeat;
     mask: var(--header-icon) center / contain no-repeat;
   }
+}
 
 /*****************************************************/
 /*===================== HSG START ===================*/
@@ -1852,5 +1853,3 @@ nde-base-request-form:has(.hsg-pickup-info-host) > .request-form-container > div
 /*****************************************************/
 /*===================== HSG END =====================*/
 /*****************************************************/
-
-}
