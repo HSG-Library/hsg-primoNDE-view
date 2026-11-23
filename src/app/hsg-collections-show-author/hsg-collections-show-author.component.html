@@ -1,0 +1,8 @@
+@if (shownAuthors()) {
+  <p class="hsg-collections-show-author" [attr.title]="allAuthors()">
+    {{ shownAuthors() }}
+    @if (hasMoreAuthors()) {
+      <span> …</span>
+    }
+  </p>
+}

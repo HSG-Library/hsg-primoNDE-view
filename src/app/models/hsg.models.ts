@@ -60,6 +60,11 @@ export interface RequestFormValue {
   pickupLocation?: string;
 }
 
+/* hostComponent of the hook nde-collection-discovery-gallery-item-* (item card in a collection) */
+export interface CollectionItemHostComponent {
+  item?: PnxDoc;
+}
+
 export interface HostComponentService {
   type?: string;
 }

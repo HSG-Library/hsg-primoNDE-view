@@ -35,6 +35,7 @@ import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
 import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
+import { HsgCollectionsShowAuthorComponent } from "../hsg-collections-show-author/hsg-collections-show-author.component";
 import { SlspAccountMenuInvoicesComponent } from '../slsp-account-menu-invoices/slsp-account-menu-invoices.component';
 import { SlspInvoicesComponent } from '../slsp-invoices/slsp-invoices.component';
 import { SlspGetitItemCugPolicyComponent } from "../slsp-getit-item-cug-policy/slsp-getit-item-cug-policy.component";
@@ -159,6 +160,9 @@ export const selectorComponentMap = new Map<string, any>([
 
 // shows a hint in the request form when the pickup location is SGKBV Bibliothek Hauptpost
 ['nde-base-request-form-top', HsgPickupInfoComponent],
+
+// shows the author(s) below the title of an item in a collection
+['nde-collection-discovery-gallery-item-bottom', HsgCollectionsShowAuthorComponent],
 
 // this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
 ['nde-back-to-top-after', HsgHostStoreSearchComponent]
