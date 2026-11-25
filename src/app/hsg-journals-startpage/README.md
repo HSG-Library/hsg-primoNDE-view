@@ -22,4 +22,3 @@ The following label keys must be created in Alma under **Discovery > Labels > ND
 - `hsg.journalStartpage.listitem2.text` – Text of the second list item
 - `hsg.journalStartpage.listitem2.link` – URL for the second list item link
 - `hsg.journalStartpage.listitem2.linkText` – Display text for the second link
-
