@@ -35,6 +35,7 @@ import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
 import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
+import { HsgJournalsStartpageComponent } from "../hsg-journals-startpage/hsg-journals-startpage.component";
 
 
 // Define the map
@@ -149,6 +150,8 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-base-request-form-top', HsgPickupInfoComponent],
 
 // this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
-['nde-back-to-top-after', HsgHostStoreSearchComponent]
+['nde-back-to-top-after', HsgHostStoreSearchComponent],
+
+['nde-journal-home-page', HsgJournalsStartpageComponent]
 
 ]);

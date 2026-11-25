@@ -1,0 +1,46 @@
+.hsg-journal-startpage {
+  position: relative;
+  padding: 2rem;
+  margin: 2rem;
+  color: var(--slsp-color-on-background);
+}
+
+.hsg-journal-startpage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--slsp-color-primary);
+  opacity: 0.05;
+  pointer-events: none;
+}
+
+.hsg-journal-startpage > * {
+  position: relative;
+}
+
+.hsg-journal-startpage-content {
+  font-size: 1.2em;
+  margin-top: 1rem;
+}
+
+.hsg-journal-startpage-content ul {
+  list-style: disc outside;
+  padding-inline-start: 2em;
+}
+
+a {
+  text-decoration: underline;
+}
+
+@media only screen and (min-width: 960px) and (max-width: 1279.98px) {
+  .hsg-journal-startpage-content {
+    font-size: 1em;
+  }
+}
+
+@media only screen and (max-width: 599.98px) {
+  .hsg-journal-startpage {
+    padding: 1rem;
+    margin: 1rem;
+  }
+}
