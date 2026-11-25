@@ -14,28 +14,24 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
   private storeSubscription?: Subscription;
   private latestOfferInfo: unknown;
   private latestTileType?: string;
-  private hasOffer?: boolean;
   private lastRefineInProcess?: boolean;
+  private latestGeneralState?: {
+    chosenOfferInformation?: { offerInformation?: unknown; tileType?: string };
+    refined?: boolean;
+  };
+  private lastPublicationDate: unknown;
+  private hasPublicationDate = false;
 
   @Input() hostComponent!: any;
 
   ngOnInit() {
-    
-
     this.lastRefineInProcess = this.hostComponent?.refineInProcess;
-    
-
     this.storeSubscription = this.store.subscribe(state => {
-      this.latestOfferInfo = state['ngrs-general']?.chosenOfferInformation?.offerInformation;
-      this.latestTileType = state['ngrs-general']?.chosenOfferInformation?.tileType;
-
-       //console.log('FULL STORE, offerInformation:', this.latestOfferInfo);
-       //console.log('FULL STORE, state:', state);
-       //console.log('FULL STORE, refined:', state["ngrs-general"].refined);
-
-       
-       
+      this.latestGeneralState = state['ngrs-general'];
+      this.latestOfferInfo = this.latestGeneralState?.chosenOfferInformation?.offerInformation;
+      this.latestTileType = this.latestGeneralState?.chosenOfferInformation?.tileType;
       this.updateRequestButtonState();
+      this.updateRefineButtonState();
     });
   }
 
@@ -43,21 +39,35 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
     if (this.latestTileType !== 'physicalJournal') {
       return;
     }
-    //console.log('HOST COMPONENT isDisabled:', this.hostComponent?.isDisabled);
-    // console.log('HOST COMPONENT:', this.hostComponent);
-    // console.log('HOST COMPONENT offer[Symbol(SIGNAL)].value', this.hostComponent.offer());
-     //console.log('HOST COMPONENT refineInProcess:', this.hostComponent?.refineInProcess);
-    // console.log('offer unavailableResource:', this.hostComponent.offer().offerInformation?.unavailableResource);
-  
+
+    const publicationDateControl = this.hostComponent?.form?.controls?.publicationDate;
+    if (publicationDateControl) {
+      const publicationDate = publicationDateControl.value;
+      if (this.hasPublicationDate && publicationDate !== this.lastPublicationDate) {
+        this.resetOfferInformation();
+      }
+      this.lastPublicationDate = publicationDate;
+      this.hasPublicationDate = true;
+    }
+
     this.updateRefineButtonState();
 
     const currentRefineInProcess = this.hostComponent?.refineInProcess;
-
     if (currentRefineInProcess !== this.lastRefineInProcess) {
-      //console.log('HOST COMPONENT refineInProcess changed:', currentRefineInProcess);
       this.lastRefineInProcess = currentRefineInProcess;
       this.updateRequestButtonState();
     }
+  }
+
+  private resetOfferInformation() {
+    this.latestOfferInfo = undefined;
+    if (this.latestGeneralState?.chosenOfferInformation) {
+      this.latestGeneralState.chosenOfferInformation.offerInformation = undefined;
+    }
+    if (this.latestGeneralState) {
+      this.latestGeneralState.refined = false;
+    }
+    this.updateRequestButtonState();
   }
 
   private updateRequestButtonState() {
@@ -92,7 +102,8 @@ export class SlspRefineJournalRequestComponent implements OnInit, DoCheck, OnDes
     }
 
     const publicationDate = this.hostComponent?.form?.controls?.publicationDate?.value;
-    refineButton.disabled = !/^\d{4}$/.test(String(publicationDate ?? ''));
+    refineButton.disabled =
+      this.latestOfferInfo !== undefined || !/^\d{4}$/.test(String(publicationDate ?? ''));
   }
 
   ngOnDestroy() {

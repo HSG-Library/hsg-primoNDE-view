@@ -7,7 +7,7 @@ Files: `scripts/slsp-sync.mjs` (script), `scripts/slsp-sync.test.mjs` (tests, `n
 ## Run a sync
 
 1. **Start:** GitHub _Actions > SLSP sync > Run workflow_ (optional: SLSP branch/tag/commit, default `main`). Start it from `main` or `develop` (other branches are refused, they may have outdated workflow files); it always merges into `develop`. If SLSP has no new commit, it stops with "nothing to sync".
-2. **PR:** the workflow opens a PR `slsp-sync` → `develop`. The description is the report: conflicts (with what to do), hooks used by more than one component, SLSP commits, changed files. The workflow also builds and tests the merge commit and shows the result as check _SLSP sync / build + tests_ on the PR (red if there are conflicts – expected).
+2. **PR:** the workflow opens a PR `slsp-sync` → `develop`. The description is the report: conflicts (with what to do), `custom.css` warnings, hooks used by more than one component, SLSP commits, changed files. The workflow also builds and tests the merge commit and shows the result as check _SLSP sync / build + tests_ on the PR (red if there are conflicts – expected).
 3. **Review:** check out `slsp-sync`, resolve conflicts, check the changed SLSP features in the test view (`npm run start:proxy`), push. Pushing to the PR starts `ci.yml` as usual.
 4. **Merge with "Create a merge commit"** – squash or rebase drops the link to `slsp-upstream` and the next sync conflicts everywhere (the script stops with an error in that case).
 
@@ -25,7 +25,11 @@ Only one sync PR at a time: while one is open, a new run stops (it would overwri
   | yes, same spot  | yes, same spot   | conflict – resolved in the PR |
 
 - Conflicts are committed as they are (with markers), so they show up in the PR.
-- Expect conflicts at the end of `customComponentMappings.ts` and `custom.css` when SLSP adds something there – HSG's entries and CSS block sit at the end of these files.
+- Expect conflicts at the end of `customComponentMappings.ts` when SLSP adds something there – HSG's entries sit at the end of the file.
+- **`custom.css` is not merged but rebuilt:** result = SLSP's file + a blank line + our HSG block (from `HSG START` to `HSG END`, taken from the base branch). SLSP appends to the end of the file, where our block sits too, so a merge would conflict every time (and a wrong resolution once put the HSG block inside an open `@media` block, which broke the mobile layout).
+  - Everything above `HSG START` is replaced by SLSP's version. HSG edits there are dropped – put them into the HSG block.
+  - Anything after `HSG END` is not copied.
+  - The report section _custom.css_ warns (it doesn't fail the run) if SLSP's CSS has unbalanced braces, if HSG edited the SLSP area (it lists the lines), or if the result isn't balanced (brace depth must be 0 before `HSG START` and at the end).
 
 ## Requirements
 

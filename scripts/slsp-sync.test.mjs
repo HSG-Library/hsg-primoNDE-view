@@ -2,8 +2,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import {
+  buildCustomCss,
   buildReport,
+  checkCustomCss,
+  cssBeforeHsgBlock,
+  cssBraceDepth,
   describeConflicts,
+  diffCssLines,
+  extractHsgBlock,
   findDuplicateHooks,
   findHookMappings,
   parseArguments,
@@ -146,6 +152,186 @@ describe('findDuplicateHooks', () => {
   });
 });
 
+const HSG_BLOCK = [
+  '/*****************************************************/',
+  '/*===================== HSG START ===================*/',
+  '/*****************************************************/',
+  '',
+  ':root { --slsp-color-primary: #00802f; }',
+  '',
+  '/*****************************************************/',
+  '/*===================== HSG END =====================*/',
+  '/*****************************************************/',
+  '',
+].join('\n');
+
+describe('extractHsgBlock', () => {
+  it('returns the block from the banner above HSG START to the banner below HSG END', () => {
+    const css = `a { color: red; }\n\n${HSG_BLOCK}`;
+    assert.equal(extractHsgBlock(css), HSG_BLOCK);
+  });
+
+  it('does not copy anything after HSG END (stray closing brace)', () => {
+    const css = `@media print {\n  a { color: red; }\n\n${HSG_BLOCK}\n}\n`;
+    assert.equal(extractHsgBlock(css), HSG_BLOCK);
+  });
+
+  it('works without a trailing newline and with CRLF line endings', () => {
+    const css = `a { color: red; }\r\n${HSG_BLOCK.replaceAll('\n', '\r\n').trimEnd()}`;
+    assert.equal(extractHsgBlock(css), HSG_BLOCK);
+  });
+
+  it('throws when a marker is missing', () => {
+    assert.throws(() => extractHsgBlock('a { color: red; }\n'), /missing/);
+    assert.throws(
+      () => extractHsgBlock(HSG_BLOCK.replace(/.*HSG END.*\n/, '')),
+      /missing/,
+    );
+    assert.throws(
+      () => extractHsgBlock(HSG_BLOCK.replace(/.*HSG START.*\n/, '')),
+      /missing/,
+    );
+  });
+
+  it('throws when HSG END comes before HSG START', () => {
+    const [start, end] = [/.*HSG START.*/, /.*HSG END.*/].map(
+      (pattern) => HSG_BLOCK.match(pattern)[0],
+    );
+    assert.throws(() => extractHsgBlock(`${end}\n${start}\n`), /before/);
+  });
+});
+
+describe('buildCustomCss', () => {
+  it('puts the HSG block after the SLSP css, separated by one blank line', () => {
+    assert.equal(
+      buildCustomCss('a { color: red; }\n', HSG_BLOCK),
+      `a { color: red; }\n\n${HSG_BLOCK}`,
+    );
+  });
+
+  it('adds the missing trailing newline and drops extra blank lines', () => {
+    const expected = `a { color: red; }\n\n${HSG_BLOCK}`;
+    assert.equal(buildCustomCss('a { color: red; }', HSG_BLOCK), expected);
+    assert.equal(
+      buildCustomCss('a { color: red; }\n\n\n', HSG_BLOCK),
+      expected,
+    );
+  });
+
+  it('is stable: extracting the block from the result gives the block back', () => {
+    const css = buildCustomCss('a { color: red; }\n', HSG_BLOCK);
+    assert.equal(extractHsgBlock(css), HSG_BLOCK);
+  });
+});
+
+describe('cssBeforeHsgBlock', () => {
+  it('returns the SLSP part without the HSG block', () => {
+    const css = `a { color: red; }\n\n${HSG_BLOCK}`;
+    assert.equal(cssBeforeHsgBlock(css).trim(), 'a { color: red; }');
+  });
+
+  it('throws without markers', () => {
+    assert.throws(() => cssBeforeHsgBlock('a { color: red; }'), /missing/);
+  });
+});
+
+describe('diffCssLines', () => {
+  it('lists lines that only exist on one side and ignores blank lines and indentation', () => {
+    const diff = diffCssLines(
+      'a {\n  color: red;\n}\n\nb { top: 0; }',
+      'a {\ncolor: red;\n}\nb { top: 0; }\nc { left: 0; }',
+    );
+    assert.deepEqual(diff, { added: ['c { left: 0; }'], removed: [] });
+  });
+});
+
+describe('checkCustomCss', () => {
+  const slspCss = 'a { color: red; }\n';
+  const resultCss = buildCustomCss(slspCss, HSG_BLOCK);
+
+  it('has no warnings when SLSP is balanced and nobody edited the SLSP area', () => {
+    assert.deepEqual(
+      checkCustomCss({
+        previousSlspCss: slspCss,
+        baseCss: resultCss,
+        slspCss,
+        resultCss,
+      }),
+      [],
+    );
+  });
+
+  it('does not compare with the previous version on the first sync', () => {
+    assert.deepEqual(
+      checkCustomCss({
+        previousSlspCss: undefined,
+        baseCss: resultCss,
+        slspCss,
+        resultCss,
+      }),
+      [],
+    );
+  });
+
+  it('warns when SLSP css has an open block (the block would land inside it)', () => {
+    const openCss = '@media print {\n a { color: red; }\n';
+    const warnings = checkCustomCss({
+      previousSlspCss: openCss,
+      baseCss: buildCustomCss(openCss, HSG_BLOCK),
+      slspCss: openCss,
+      resultCss: buildCustomCss(openCss, HSG_BLOCK),
+    });
+    assert.equal(warnings.length, 2);
+    assert.match(warnings[0], /SLSP's custom.css is not balanced \(1 unclosed/);
+    assert.match(warnings[1], /depth 1 before HSG START/);
+  });
+
+  it('warns when HSG edited the SLSP area', () => {
+    const editedBase = buildCustomCss(
+      'a { color: red; }\nb { top: 0; }\n',
+      HSG_BLOCK,
+    );
+    const warnings = checkCustomCss({
+      previousSlspCss: slspCss,
+      baseCss: editedBase,
+      slspCss,
+      resultCss,
+    });
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /dropped by the rebuild \(1 line\(s\) added/);
+    assert.match(warnings[0], /\+ b \{ top: 0; \}/);
+  });
+});
+
+describe('cssBraceDepth', () => {
+  it('is 0 for balanced css', () => {
+    assert.equal(cssBraceDepth('@media print { a { color: red; } }'), 0);
+  });
+
+  it('is positive when a block is still open', () => {
+    assert.equal(cssBraceDepth('@media print {\n a { color: red; }\n'), 1);
+  });
+
+  it('is negative for a stray closing brace', () => {
+    assert.equal(cssBraceDepth('a { color: red; }\n}\n'), -1);
+  });
+
+  it('ignores braces in comments', () => {
+    assert.equal(cssBraceDepth('/* { { */ a { color: red; } /* } */'), 0);
+    assert.equal(cssBraceDepth('a { /* unterminated { '), 1);
+  });
+
+  it('ignores braces in strings and handles escaped quotes', () => {
+    assert.equal(cssBraceDepth('a { content: "{"; }'), 0);
+    assert.equal(cssBraceDepth("a { content: '}'; }"), 0);
+    assert.equal(cssBraceDepth('a { content: "\\"{"; }'), 0);
+    assert.equal(
+      cssBraceDepth('a { --i: url("data:image/svg+xml,%3Csvg%3E"); }'),
+      0,
+    );
+  });
+});
+
 describe('buildReport', () => {
   const baseInput = {
     slspCommit: { sha: 'bbbbbbbbbbbb', subject: 'Sprint 11 / 26' },
@@ -155,6 +341,7 @@ describe('buildReport', () => {
     conflicts: [],
     duplicateHooks: [],
     deviatingSlspFiles: [],
+    customCssWarnings: [],
   };
 
   it('contains version range, commits, changed files and the merge-commit reminder', () => {
@@ -201,6 +388,14 @@ describe('buildReport', () => {
       hookCheckNote: 'The mapping file has conflicts',
     });
     assert.match(report, /> The mapping file has conflicts/);
+  });
+
+  it('shows css warnings', () => {
+    const report = buildReport({
+      ...baseInput,
+      customCssWarnings: ['SLSP css is not balanced'],
+    });
+    assert.match(report, /## custom.css\n\n- SLSP css is not balanced/);
   });
 
   it('says "none" for empty sections', () => {
