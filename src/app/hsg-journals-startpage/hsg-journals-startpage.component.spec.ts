@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TranslateModule } from '@ngx-translate/core';
 
 import { HsgJournalsStartpageComponent } from './hsg-journals-startpage.component';
 
@@ -8,9 +9,8 @@ describe('HsgJournalsStartpageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HsgJournalsStartpageComponent]
-    })
-    .compileComponents();
+      imports: [HsgJournalsStartpageComponent, TranslateModule.forRoot()],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(HsgJournalsStartpageComponent);
     component = fixture.componentInstance;

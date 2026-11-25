@@ -7,8 +7,6 @@ import { SafeTranslatePipe } from '../pipes/safe-translate.pipe';
   standalone: true,
   imports: [SafeTranslatePipe, AsyncPipe],
   templateUrl: './hsg-journals-startpage.component.html',
-  styleUrl: './hsg-journals-startpage.component.scss'
+  styleUrl: './hsg-journals-startpage.component.scss',
 })
-export class HsgJournalsStartpageComponent {
-
-}
+export class HsgJournalsStartpageComponent {}

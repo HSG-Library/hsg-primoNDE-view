@@ -1,20 +1,52 @@
 <div class="hsg-journal-startpage">
-  <h2 class="mat-title-large">{{ 'hsg.journalStartpage.title' | safeTranslate | async }}</h2>
+  <h2 class="mat-title-large">
+    {{ 'hsg.journalStartpage.title' | safeTranslate | async }}
+  </h2>
   <div class="hsg-journal-startpage-content">
     <p>{{ 'hsg.journalStartpage.introText' | safeTranslate | async }}</p>
     <p>{{ 'hsg.journalStartpage.note' | safeTranslate | async }}</p>
     <ul>
-      <li>{{'hsg.journalStartpage.listitem1.text1' | safeTranslate | async}}
-        <a href="{{ 'hsg.journalStartpage.listitem1.link' | safeTranslate | async }}" target="_blank" rel="noopener noreferrer"
-          [attr.aria-label]="('hsg.journalStartpage.listitem1.linkText' | safeTranslate | async) + ' ' + ('nui.aria.newWindow' | safeTranslate | async)">
-          {{ 'hsg.journalStartpage.listitem1.linkText' | safeTranslate | async }}
+      <li>
+        {{ 'hsg.journalStartpage.listitem1.text1' | safeTranslate | async }}
+        <a
+          href="{{
+            'hsg.journalStartpage.listitem1.link' | safeTranslate | async
+          }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="
+            ('hsg.journalStartpage.listitem1.linkText'
+              | safeTranslate
+              | async) +
+            ' ' +
+            ('nui.aria.newWindow' | safeTranslate | async)
+          "
+        >
+          {{
+            'hsg.journalStartpage.listitem1.linkText' | safeTranslate | async
+          }}
         </a>
         {{ 'hsg.journalStartpage.listitem1.text2' | safeTranslate | async }}
       </li>
-      <li>{{'hsg.journalStartpage.listitem2.text' | safeTranslate | async}}
-        <a href="{{ 'hsg.journalStartpage.listitem2.link' | safeTranslate | async }}" target="_blank" rel="noopener noreferrer"
-          [attr.aria-label]="('hsg.journalStartpage.listitem2.linkText' | safeTranslate | async) + ' ' + ('nui.aria.newWindow' | safeTranslate | async)">
-          {{ 'hsg.journalStartpage.listitem2.linkText' | safeTranslate | async }}
+      <li>
+        {{ 'hsg.journalStartpage.listitem2.text' | safeTranslate | async }}
+        <a
+          href="{{
+            'hsg.journalStartpage.listitem2.link' | safeTranslate | async
+          }}"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="
+            ('hsg.journalStartpage.listitem2.linkText'
+              | safeTranslate
+              | async) +
+            ' ' +
+            ('nui.aria.newWindow' | safeTranslate | async)
+          "
+        >
+          {{
+            'hsg.journalStartpage.listitem2.linkText' | safeTranslate | async
+          }}
         </a>
       </li>
     </ul>
