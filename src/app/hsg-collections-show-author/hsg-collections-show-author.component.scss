@@ -1,0 +1,29 @@
+// Note: the grid item (li.grid-item) needs position: relative, see the HSG START block of src/assets/css/custom.css.
+// The hook renders below the card, outside its border. So the author is placed over the bottom
+// of the card instead; custom.css adds padding to the card so the grid rows leave room for it.
+:host {
+  position: absolute;
+  // card padding (1rem) + card border (1px), so the text lines up with the item type
+  left: calc(1rem + 1px);
+  right: calc(1rem + 1px);
+  // same inner spacing as the card padding
+  bottom: calc(1rem + 1px);
+}
+
+.hsg-collections-show-author {
+  margin: 0;
+  // Same look as the item type ("Buch") above the title; --sys-on-surface-variant comes from the shell
+  font-size: 0.875rem;
+  // tighter than the shell's 24px, so two lines of authors still look like one block
+  line-height: 1.25;
+  font-weight: normal;
+  color: var(--sys-on-surface-variant);
+}
+
+// Two lines at most (custom.css reserves room for exactly two); the title has the full list
+.hsg-collections-show-author {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

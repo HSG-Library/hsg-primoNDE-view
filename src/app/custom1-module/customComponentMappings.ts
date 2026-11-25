@@ -31,11 +31,16 @@ import { SlspGetitItemReservationComponent } from "../slsp-getit-item-reservatio
 import { SlspGetitHoldingReservationComponent } from "../slsp-getit-holding-reservation/slsp-getit-holding-reservation.component";
 import { SlspRapidoLabelReservationComponent } from "../slsp-rapido-label-reservation/slsp-rapido-label-reservation.component";
 import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangement/slsp-rapido-box-arrangement.component";
+import { SlspAccountMenuInvoicesComponent } from '../slsp-account-menu-invoices/slsp-account-menu-invoices.component';
+import { SlspInvoicesComponent } from '../slsp-invoices/slsp-invoices.component';
+import { SlspGetitItemCugPolicyComponent } from "../slsp-getit-item-cug-policy/slsp-getit-item-cug-policy.component";
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
 import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
 import { HsgJournalsStartpageComponent } from "../hsg-journals-startpage/hsg-journals-startpage.component";
+import { HsgCollectionsShowAuthorComponent } from "../hsg-collections-show-author/hsg-collections-show-author.component";
+
 
 
 // Define the map
@@ -77,7 +82,7 @@ export const selectorComponentMap = new Map<string, any>([
 // this module prevents request in Rapido for multivolume request 
 ['nde-base-request-form-after', SlspMultivolumeRequestComponent],
 
-// this module disables the cancel request button in the Library card when appropriate
+// this module disables the cancel request button in the Library card when appropriate and adds a label to the expand button
 ['nde-request-item-after', SlspCancelRequestButtonComponent],
 
 // this module adds and repositions custom rapido pickup/journal labels in the request form, applies form/tile CSS classes to nde-base-request-form, and fills pickup/address data from the ngrx store
@@ -132,6 +137,9 @@ export const selectorComponentMap = new Map<string, any>([
 // this module eventually changes the GetIt button text on item level from "Loan" to "Reserve"
 ['nde-location-item-bottom', SlspGetitItemReservationComponent],
 
+// cug policies for items
+['nde-location-item-top', SlspGetitItemCugPolicyComponent],
+
 // this module eventually changes the GetIt button on holding level text from "Loan" to "Reserve"
 ['nde-location-items-requests-bottom', SlspGetitHoldingReservationComponent],
 
@@ -141,6 +149,12 @@ export const selectorComponentMap = new Map<string, any>([
 // adds a Rapido box arrangement component to the offer bottom
 ['nde-ngrs-offer-drawer-top', SlspRapidoBoxArrangementComponent],
 
+// this module adds an invoices entry below the fines entry of the account menu
+['nde-account-top', SlspAccountMenuInvoicesComponent],
+
+// this module renders the invoices tab in place of the overview, see invoices=true query param
+['nde-account-overview-before', SlspInvoicesComponent],
+
 ['nde-requests-before', HsgOpenurlComponent],
 
 // adds a "report broken link" link and dialog below the online section (view it)
@@ -148,6 +162,9 @@ export const selectorComponentMap = new Map<string, any>([
 
 // shows a hint in the request form when the pickup location is SGKBV Bibliothek Hauptpost
 ['nde-base-request-form-top', HsgPickupInfoComponent],
+
+// shows the author(s) below the title of an item in a collection
+['nde-collection-discovery-gallery-item-bottom', HsgCollectionsShowAuthorComponent],
 
 // this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
 ['nde-back-to-top-after', HsgHostStoreSearchComponent],
