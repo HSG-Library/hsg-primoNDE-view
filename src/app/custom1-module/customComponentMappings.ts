@@ -152,6 +152,7 @@ export const selectorComponentMap = new Map<string, any>([
 // this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
 ['nde-back-to-top-after', HsgHostStoreSearchComponent],
 
+// this module displays information about the journal search
 ['nde-journal-home-page', HsgJournalsStartpageComponent]
 
 ]);
