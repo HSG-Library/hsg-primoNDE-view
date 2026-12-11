@@ -27,13 +27,18 @@ export class HsgMediascout implements OnInit, OnDestroy {
     // Capture phase: runs before the shell's own click handler on the button.
     // Delegated, because the Locate buttons are rendered later (accordion panels).
     this.getItElement?.addEventListener('click', this.onClick, true);
+    this.getItElement?.addEventListener('keydown', this.onClick, true);
   }
 
   public ngOnDestroy(): void {
     this.getItElement?.removeEventListener('click', this.onClick, true);
+    this.getItElement?.removeEventListener('keydown', this.onClick, true);
   }
 
-  private onClick = (event: MouseEvent): void => {
+  private onClick = (event: MouseEvent | KeyboardEvent): void => {
+    if (event instanceof KeyboardEvent && event.key !== 'Enter') {
+      return;
+    }
     const target = event.target as Element | null;
     if (!target?.closest('.getit-locate-button')) {
       return;
