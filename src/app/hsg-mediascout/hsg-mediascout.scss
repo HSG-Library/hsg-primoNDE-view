@@ -1,0 +1,14 @@
+// Styles for the MediaScout dialog panel opened via MatDialog
+:host ::ng-deep .hsg-mediascout-dialog {
+  .mat-mdc-dialog-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  .mat-mdc-dialog-content {
+    padding: 0;
+    flex-grow: 1;
+    overflow: hidden;
+  }
+}

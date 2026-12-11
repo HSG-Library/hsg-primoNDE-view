@@ -40,7 +40,7 @@ import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-repo
 import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
 import { HsgJournalsStartpageComponent } from "../hsg-journals-startpage/hsg-journals-startpage.component";
 import { HsgCollectionsShowAuthorComponent } from "../hsg-collections-show-author/hsg-collections-show-author.component";
-
+import { HsgMediascout } from "../hsg-mediascout/hsg-mediascout";
 
 
 // Define the map
@@ -167,9 +167,11 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-collection-discovery-gallery-item-bottom', HsgCollectionsShowAuthorComponent],
 
 // this module is for testing/debugging purposes - it allows searching hostComponent and store by key or value
-['nde-back-to-top-after', HsgHostStoreSearchComponent],
+//['nde-back-to-top-after', HsgHostStoreSearchComponent],
 
 // this module displays information about the journal search
-['nde-journal-home-page', HsgJournalsStartpageComponent]
+['nde-journal-home-page', HsgJournalsStartpageComponent],
+
+['nde-get-it-top', HsgMediascout]
 
 ]);
