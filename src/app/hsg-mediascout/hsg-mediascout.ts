@@ -1,6 +1,13 @@
-import { Component, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { HsgMediascoutDialogComponent } from './hsg-mediascout-dialog.component';
+import { HsgStoreService } from '../services/hsg-store.service';
 
 @Component({
   imports: [],
@@ -11,12 +18,12 @@ import { HsgMediascoutDialogComponent } from './hsg-mediascout-dialog.component'
 })
 export class HsgMediascout implements OnInit, OnDestroy {
   private dialog = inject(MatDialog);
+  private readonly hsgStoreService = inject(HsgStoreService);
   private elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private getItElement: HTMLElement | null = null;
 
   public ngOnInit(): void {
     this.getItElement = this.elementRef.nativeElement.closest('nde-get-it');
-    console.log('HsgMediascout initialized, getItElement:', this.getItElement);
     // Capture phase: runs before the shell's own click handler on the button.
     // Delegated, because the Locate buttons are rendered later (accordion panels).
     this.getItElement?.addEventListener('click', this.onClick, true);
@@ -32,19 +39,12 @@ export class HsgMediascout implements OnInit, OnDestroy {
       return;
     }
 
-    // The button has no href: the shell calls window.open(url). Take over that one
-    // call to get the URL and show it in a dialog instead of a new tab.
-    const originalOpen = window.open;
-    window.open = (url?: string | URL): WindowProxy | null => {
-      window.open = originalOpen;
-      if (url) {
-        this.openDialog(url.toString());
-      }
-      return null;
-    };
-    setTimeout(() => {
-      window.open = originalOpen;
-    }, 0);
+    const stackMapUrl = this.hsgStoreService.stackMapUrl();
+    if (stackMapUrl) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.openDialog(stackMapUrl);
+    }
   };
 
   private openDialog(url: string): void {
@@ -59,5 +59,3 @@ export class HsgMediascout implements OnInit, OnDestroy {
     });
   }
 }
-
-
