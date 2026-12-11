@@ -16,6 +16,7 @@ export class HsgMediascout implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.getItElement = this.elementRef.nativeElement.closest('nde-get-it');
+    console.log('HsgMediascout initialized, getItElement:', this.getItElement);
     // Capture phase: runs before the shell's own click handler on the button.
     // Delegated, because the Locate buttons are rendered later (accordion panels).
     this.getItElement?.addEventListener('click', this.onClick, true);

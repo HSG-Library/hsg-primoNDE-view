@@ -27,5 +27,5 @@ None — this component does not use custom labels.
 - The component relies on the `.getit-locate-button` CSS class (DOM access is unavoidable: the shell exposes no API for this button)
 - The Locate button has no `href`. On click, `window.open` is replaced for that single click to catch the URL the shell opens; if the shell stops using `window.open`, this breaks
 - The external URL is converted from HTTP to HTTPS for security
-- The iframe is displayed full-screen in a modal dialog with a close button
+- The iframe is displayed full-screen in a modal dialog with a close button in the top-right corner
 - The dialog can be closed by clicking the close button or clicking outside the dialog

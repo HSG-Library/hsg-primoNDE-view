@@ -15,14 +15,6 @@ interface DialogData {
   imports: [CommonModule, MatDialogModule, MatButtonModule, MatIconModule],
   template: `
     <div class="hsg-mediascout-dialog-container">
-      <div class="hsg-mediascout-dialog-content">
-        <iframe
-          [src]="iframeSrc()"
-          frameborder="0"
-          allowfullscreen
-          class="hsg-mediascout-iframe"
-        ></iframe>
-      </div>
       <div class="hsg-mediascout-dialog-actions">
         <button
           mat-icon-button
@@ -32,6 +24,14 @@ interface DialogData {
         >
           <mat-icon>close</mat-icon>
         </button>
+      </div>
+      <div class="hsg-mediascout-dialog-content">
+        <iframe
+          [src]="iframeSrc()"
+          frameborder="0"
+          allowfullscreen
+          class="hsg-mediascout-iframe"
+        ></iframe>
       </div>
     </div>
   `,
@@ -65,7 +65,7 @@ interface DialogData {
       display: flex;
       justify-content: flex-end;
       padding: 8px;
-      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
     }
 
     .hsg-mediascout-close-button {
