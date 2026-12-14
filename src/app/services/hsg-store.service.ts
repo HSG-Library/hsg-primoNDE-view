@@ -111,7 +111,8 @@ const selectFullDisplayHoldingLibraryCodes = createSelector(
 
 const selectFullDisplayStackMapUrl = createSelector(
   selectFullDisplayDeliveryEntity,
-  (deliveryEntity) => deliveryEntity?.delivery?.bestlocation?.stackMapUrl ?? null,
+  (deliveryEntity) =>
+    deliveryEntity?.delivery?.bestlocation?.stackMapUrl ?? null,
 );
 
 @Injectable({
