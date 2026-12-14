@@ -60,7 +60,7 @@ export class HsgMediascout implements OnInit, OnDestroy {
       maxWidth: '95vw',
       maxHeight: '95vh',
       panelClass: 'hsg-mediascout-dialog',
-      autoFocus: false,
+      ariaLabelledBy: 'hsg-mediascout-dialog-title'
     });
   }
 }

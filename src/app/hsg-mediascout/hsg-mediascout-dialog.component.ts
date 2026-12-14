@@ -4,6 +4,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { A11yModule } from '@angular/cdk/a11y';
+import { SafeTranslatePipe } from '../pipes/safe-translate.pipe';
 
 interface DialogData {
   url: string;
@@ -12,15 +14,26 @@ interface DialogData {
 @Component({
   selector: 'custom-hsg-mediascout-dialog',
   standalone: true,
-  imports: [CommonModule, MatDialogModule, MatButtonModule, MatIconModule],
+  imports: [
+    CommonModule,
+    MatDialogModule,
+    MatButtonModule,
+    MatIconModule,
+    A11yModule,
+    SafeTranslatePipe,
+  ],
   template: `
     <div class="hsg-mediascout-dialog-container">
+      <span id="hsg-mediascout-dialog-title" hidden>
+        {{ 'hsg.mediascout.dialogTitle' | safeTranslate | async }}
+      </span>
       <div class="hsg-mediascout-dialog-actions">
         <button
           mat-icon-button
           (click)="onClose()"
           aria-label="Close MediaScout"
           class="hsg-mediascout-close-button"
+          cdkFocusInitial
         >
           <mat-icon>close</mat-icon>
         </button>
@@ -28,6 +41,7 @@ interface DialogData {
       <div class="hsg-mediascout-dialog-content">
         <iframe
           [src]="iframeSrc()"
+          [attr.title]="'hsg.mediascout.dialogTitle' | safeTranslate | async"
           frameborder="0"
           allowfullscreen
           class="hsg-mediascout-iframe"
@@ -63,6 +77,7 @@ interface DialogData {
 
     .hsg-mediascout-dialog-actions {
       display: flex;
+      align-items: center;
       justify-content: flex-end;
       padding: 8px;
       border-bottom: 1px solid rgba(0, 0, 0, 0.12);
