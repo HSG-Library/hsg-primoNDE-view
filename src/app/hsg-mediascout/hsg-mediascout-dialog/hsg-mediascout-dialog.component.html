@@ -1,0 +1,25 @@
+<div class="hsg-mediascout-dialog-container">
+  <span id="hsg-mediascout-dialog-title" hidden>
+    {{ 'hsg.mediascout.dialogTitle' | safeTranslate | async }}
+  </span>
+  <div class="hsg-mediascout-dialog-actions">
+    <button
+      mat-icon-button
+      (click)="onClose()"
+      aria-label="Close MediaScout"
+      class="hsg-mediascout-close-button"
+      cdkFocusInitial
+    >
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  <div class="hsg-mediascout-dialog-content">
+    <iframe
+      [src]="iframeSrc()"
+      [attr.title]="'hsg.mediascout.dialogTitle' | safeTranslate | async"
+      frameborder="0"
+      allowfullscreen
+      class="hsg-mediascout-iframe"
+    ></iframe>
+  </div>
+</div>

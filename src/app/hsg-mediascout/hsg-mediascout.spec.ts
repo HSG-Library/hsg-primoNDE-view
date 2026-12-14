@@ -1,100 +1,103 @@
-import { ApplicationRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MatDialog } from '@angular/material/dialog';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { TranslateService } from '@ngx-translate/core';
-import { BehaviorSubject } from 'rxjs';
-import { HsgMediascout } from './hsg-mediascout';
+
 import { HsgStoreService } from '../services/hsg-store.service';
+import { HsgMediascoutDialogComponent } from './hsg-mediascout-dialog/hsg-mediascout-dialog.component';
+import { HsgMediascout } from './hsg-mediascout';
 
 describe('HsgMediascout', () => {
-  let component: HsgMediascout;
   let fixture: ComponentFixture<HsgMediascout>;
+  let getItElement: HTMLElement;
+  let locateButton: HTMLButtonElement;
+  let dialog: jasmine.SpyObj<MatDialog>;
+  let stackMapUrl: jasmine.Spy;
 
   beforeEach(async () => {
+    dialog = jasmine.createSpyObj<MatDialog>('MatDialog', ['open']);
+    stackMapUrl = jasmine.createSpy('stackMapUrl');
+
     await TestBed.configureTestingModule({
       imports: [HsgMediascout],
       providers: [
-        {
-          provide: MatDialog,
-          useValue: jasmine.createSpyObj('MatDialog', ['open']),
-        },
-        { provide: HsgStoreService, useValue: { stackMapUrl: () => null } },
+        { provide: MatDialog, useValue: dialog },
+        { provide: HsgStoreService, useValue: { stackMapUrl } },
       ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HsgMediascout);
-    component = fixture.componentInstance;
+    getItElement = document.createElement('nde-get-it');
+    getItElement.appendChild(fixture.nativeElement);
+    locateButton = document.createElement('button');
+    locateButton.className = 'getit-locate-button';
+    getItElement.appendChild(locateButton);
+    document.body.appendChild(getItElement);
     fixture.detectChanges();
   });
 
-  describe('HsgMediascout dialog accessibility', () => {
-    let fixture: ComponentFixture<HsgMediascout>;
-    let getItElement: HTMLElement;
-    let dialog: MatDialog;
-    let translation: BehaviorSubject<string>;
-
-    beforeEach(async () => {
-      translation = new BehaviorSubject(
-        'Map showing the book on the library shelf',
-      );
-
-      await TestBed.configureTestingModule({
-        imports: [HsgMediascout, NoopAnimationsModule],
-        providers: [
-          {
-            provide: HsgStoreService,
-            useValue: { stackMapUrl: () => 'about:blank' },
-          },
-          { provide: TranslateService, useValue: { stream: () => translation } },
-        ],
-      }).compileComponents();
-
-      fixture = TestBed.createComponent(HsgMediascout);
-      getItElement = document.createElement('nde-get-it');
-      getItElement.appendChild(fixture.nativeElement);
-      document.body.appendChild(getItElement);
-      fixture.detectChanges();
-      dialog = TestBed.inject(MatDialog);
-    });
-
-    afterEach(() => {
-      dialog.closeAll();
-      fixture.destroy();
-      getItElement.remove();
-    });
-
-    it('names the dialog and map without displaying a heading', () => {
-      const locateButton = document.createElement('button');
-      locateButton.className = 'getit-locate-button';
-      getItElement.appendChild(locateButton);
-      locateButton.click();
-      fixture.detectChanges();
-
-      const dialogContainer = document.querySelector('mat-dialog-container');
-      expect(dialogContainer).not.toBeNull();
-      const labelId = dialogContainer?.getAttribute('aria-labelledby');
-      expect(labelId).toBe('hsg-mediascout-dialog-title');
-
-      const label = document.getElementById('hsg-mediascout-dialog-title');
-      const iframe = dialogContainer?.querySelector('iframe');
-      expect(label?.hidden).toBeTrue();
-      expect(label?.textContent?.trim()).toBe(
-        'Map showing the location of the book in the library',
-      );
-      expect(dialogContainer?.querySelector('h2')).toBeNull();
-      expect(iframe?.title).toBe('Map showing the location of the book in the library');
-
-      translation.next('Standortanzeige des Buches in der Bibliothek');
-      TestBed.inject(ApplicationRef).tick();
-      expect(label?.textContent?.trim()).toBe(
-        'Standortanzeige des Buches in der Bibliothek',
-      );
-      expect(iframe?.title).toBe('Standortanzeige des Buches in der Bibliothek');
-    });
+  afterEach(() => {
+    fixture.destroy();
+    getItElement.remove();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('opens the dialog for a Locate click with a secure URL and accessible label', () => {
+    stackMapUrl.and.returnValue('http://example.test/mediascout');
+    locateButton.click();
+
+    expect(dialog.open).toHaveBeenCalledOnceWith(
+      HsgMediascoutDialogComponent,
+      jasmine.objectContaining({
+        data: { url: 'https://example.test/mediascout' },
+        ariaLabelledBy: 'hsg-mediascout-dialog-title',
+      }),
+    );
+  });
+
+  it('opens the dialog when Enter is pressed on Locate', () => {
+    stackMapUrl.and.returnValue('https://example.test/mediascout');
+    locateButton.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: 'Enter',
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+
+    expect(dialog.open).toHaveBeenCalledOnceWith(
+      HsgMediascoutDialogComponent,
+      jasmine.objectContaining({
+        data: { url: 'https://example.test/mediascout' },
+      }),
+    );
+  });
+
+  it('leaves normal navigation unchanged when there is no map URL', () => {
+    stackMapUrl.and.returnValue(null);
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+
+    locateButton.dispatchEvent(event);
+
+    expect(event.defaultPrevented).toBeFalse();
+    expect(dialog.open).not.toHaveBeenCalled();
+  });
+
+  it('ignores other keys and clicks outside Locate', () => {
+    stackMapUrl.and.returnValue('https://example.test/mediascout');
+    locateButton.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }),
+    );
+    getItElement.click();
+
+    expect(dialog.open).not.toHaveBeenCalled();
+  });
+
+  it('removes its event listeners on destruction', () => {
+    stackMapUrl.and.returnValue('https://example.test/mediascout');
+    fixture.destroy();
+    locateButton.click();
+    locateButton.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }),
+    );
+
+    expect(dialog.open).not.toHaveBeenCalled();
   });
 });

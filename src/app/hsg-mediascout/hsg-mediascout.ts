@@ -6,7 +6,7 @@ import {
   inject,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { HsgMediascoutDialogComponent } from './hsg-mediascout-dialog.component';
+import { HsgMediascoutDialogComponent } from './hsg-mediascout-dialog/hsg-mediascout-dialog.component';
 import { HsgStoreService } from '../services/hsg-store.service';
 
 @Component({
@@ -60,7 +60,7 @@ export class HsgMediascout implements OnInit, OnDestroy {
       maxWidth: '95vw',
       maxHeight: '95vh',
       panelClass: 'hsg-mediascout-dialog',
-      ariaLabelledBy: 'hsg-mediascout-dialog-title'
+      ariaLabelledBy: 'hsg-mediascout-dialog-title',
     });
   }
 }
