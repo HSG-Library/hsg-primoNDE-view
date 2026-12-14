@@ -12,6 +12,9 @@ export interface StoreDeliveryEntity {
     almaOpenurl?: string;
     link?: DeliveryLink[];
     deliveryCategory?: string[];
+    bestlocation?: {
+      stackMapUrl?: string;
+    };
     holding?: {
       libraryCode?: string;
       subLocation?: string;
