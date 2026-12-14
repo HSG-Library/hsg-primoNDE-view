@@ -13,10 +13,10 @@ import { HsgStoreService } from '../services/hsg-store.service';
   imports: [],
   selector: 'custom-hsg-mediascout',
   standalone: true,
-  styleUrl: './hsg-mediascout.scss',
-  templateUrl: './hsg-mediascout.html',
+  styleUrl: './hsg-mediascout.component.scss',
+  templateUrl: './hsg-mediascout.component.html',
 })
-export class HsgMediascout implements OnInit, OnDestroy {
+export class HsgMediascoutComponent implements OnInit, OnDestroy {
   private dialog = inject(MatDialog);
   private readonly hsgStoreService = inject(HsgStoreService);
   private elementRef = inject<ElementRef<HTMLElement>>(ElementRef);

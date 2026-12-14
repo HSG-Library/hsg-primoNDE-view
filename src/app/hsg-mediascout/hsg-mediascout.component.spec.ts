@@ -3,10 +3,10 @@ import { MatDialog } from '@angular/material/dialog';
 
 import { HsgStoreService } from '../services/hsg-store.service';
 import { HsgMediascoutDialogComponent } from './hsg-mediascout-dialog/hsg-mediascout-dialog.component';
-import { HsgMediascout } from './hsg-mediascout';
+import { HsgMediascoutComponent } from './hsg-mediascout.component';
 
-describe('HsgMediascout', () => {
-  let fixture: ComponentFixture<HsgMediascout>;
+describe('HsgMediascoutComponent', () => {
+  let fixture: ComponentFixture<HsgMediascoutComponent>;
   let getItElement: HTMLElement;
   let locateButton: HTMLButtonElement;
   let dialog: jasmine.SpyObj<MatDialog>;
@@ -17,14 +17,14 @@ describe('HsgMediascout', () => {
     stackMapUrl = jasmine.createSpy('stackMapUrl');
 
     await TestBed.configureTestingModule({
-      imports: [HsgMediascout],
+      imports: [HsgMediascoutComponent],
       providers: [
         { provide: MatDialog, useValue: dialog },
         { provide: HsgStoreService, useValue: { stackMapUrl } },
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(HsgMediascout);
+    fixture = TestBed.createComponent(HsgMediascoutComponent);
     getItElement = document.createElement('nde-get-it');
     getItElement.appendChild(fixture.nativeElement);
     locateButton = document.createElement('button');
