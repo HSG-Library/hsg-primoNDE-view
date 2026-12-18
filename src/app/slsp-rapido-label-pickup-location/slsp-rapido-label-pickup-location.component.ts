@@ -1,12 +1,14 @@
 import { Component, inject, Input, ElementRef, Renderer2, RendererStyleFlags2, AfterViewInit, DoCheck } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { AsyncPipe } from '@angular/common';
+import { SafeTranslatePipe } from '../pipes/safe-translate.pipe';
 import { Store } from '@ngrx/store';
 
 @Component({
   selector: 'custom-slsp-rapido-label-pickup-location',
   standalone: true,
-  imports: [CommonModule, TranslateModule],
+  imports: [CommonModule, TranslateModule, SafeTranslatePipe, AsyncPipe],
   templateUrl: './slsp-rapido-label-pickup-location.component.html',
   styleUrl: './slsp-rapido-label-pickup-location.component.scss'
 })
@@ -25,7 +27,6 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
   public addressCountry: string | null = null;
   public addressZip: string | null = null;
   public addressCity: string | null = null;
-  
   
 
   public relevantPodIds: string[] = [
@@ -53,10 +54,11 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
   constructor(private el: ElementRef, private renderer: Renderer2) { }
 
   ngOnInit() {
-    //console.log('HOST COMPONENT:', this.hostComponent);
+    console.log('HOST COMPONENT:', this.hostComponent);
     //console.log('HOST COMPONENT formType:', this.hostComponent?.formType);
 
     this.requestFormType = this.hostComponent?.formType === 'RapidoPhysicalRequest';
+    console.log('REQUEST FORM TYPE:', this.requestFormType);
 
     this.store.subscribe(state => {
       const ngrsGeneral = state?.["ngrs-general"];
@@ -81,12 +83,14 @@ export class SlspRapidoLabelPickupLocationComponent implements AfterViewInit, Do
       this.addressZip = addressZip ?? null;
       this.addressCity = addressCity ?? null;
       
-       //console.log('FULL STORE, state:', state);
+       console.log('FULL STORE, state:', state);
       // console.log('FULL STORE, addressName:', addressName);
       // console.log('FULL STORE, addressStreet:', addressStreet);
       // console.log('FULL STORE, addressCountry:', addressCountry);
       // console.log('FULL STORE, addressZip:', addressZip);
       // console.log('FULL STORE, addressCity:', addressCity);
+      console.log('FULL STORE, offerInfo:', offerInfo);
+      console.log('FULL STORE, podId:', this.podId);
 
 
 

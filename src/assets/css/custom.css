@@ -2,10 +2,10 @@
 /*+++++++++++++++Latest Versions++++++++++++++++++++++*/
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++*/
 
+/*09.12.2026 08:00 -> ffi / sprint 12*/
 /*14.10.2026 14:30 -> ffi / sprints 9-10*/
 /*20.07.2026 08:00 -> ffi / order in the file*/
 /*16.07.2026 08:00 -> ffi / sprint 7*/
-/*30.04.2026 08:00 -> ffi / sprint 4 final*/
 
 /***************INDEX*********************/
 /*000 General*/
@@ -96,6 +96,12 @@
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++/
 
 /**001 General***************************************/
+
+/*Hide all classes with hidden*/
+.hidden {
+  display: none;
+}
+
 /**010 General - Color scheme************************/
 
 :root {
@@ -110,18 +116,6 @@
   --slsp-color-secondary-shade: #2d9184;
   --slsp-color-background: #ffffff;
   --slsp-color-on-background: #070059;
-
-  /* UB Basel View 
-  --slsp-color-primary: #A5D7D2;
-  --slsp-color-on-primary: #14413c;
-  --slsp-color-primary-shade: #D2EBE8;
-  --slsp-color-secondary: #D2EBE8;
-  --slsp-color-on-secondary: #111111;
-  --slsp-color-secondary-shade: #A5D7D2;
-  --slsp-color-background: #ffffff;
-  --slsp-color-on-background: #3a3a3a;*/
-
-
 
   /* === MAPPING TO MDC COMPONENTS === */
 
@@ -260,6 +254,31 @@ nde-back-to-top mat-icon.mat-icon.notranslate.nde-mat-icon-size.mat-icon-no-colo
 
 /**017 General - Accessibility***********************/
 
+/*Tab navigation focus size*/
+:focus-visible {
+  outline-offset: 3px !important;
+}
+
+/*Tab navigation focus design*/ 
+	/*For Language, Advanced search and Library Card "show more"*/
+
+mat-form-field.mat-focused,
+button.slsp-collapse-expand-button:focus-visible {
+  outline: auto !important;
+  outline-color: black !important;
+}
+
+	/*For Library Card "Invoices"*/
+a[data-qa="account-menu-invoices"]:focus-visible span.mat-mdc-button-persistent-ripple.mdc-button__ripple {
+  outline: auto;
+  outline-color: black;
+  outline-offset: 3px;
+}
+
+a[data-qa="account-menu-invoices"]:focus-visible span.mat-mdc-button-persistent-ripple.mdc-button__ripple::before {
+  opacity: var(--mat-text-button-focus-state-layer-opacity, var(--mat-sys-focus-state-layer-opacity));
+}
+
 /*Windows high contrast mode*/
 @media (forced-colors: active) {
   svg {
@@ -295,7 +314,6 @@ body.mat-typography.mat-app-background.nde-overrides.custom-nde-theme.cdk-high-c
   opacity: 1 !important;
   /* z-index: auto !important;  */
 }
-
 
 /**020 General - Search bar**************************/
 
@@ -473,6 +491,11 @@ nde-advanced-search .mat-mdc-dialog-content {
   margin-top: -16px;
 }
 
+/*Advanced search checkmark*/
+.mat-mdc-option .mat-pseudo-checkbox {
+  --mat-minimal-pseudo-checkbox-selected-checkmark-color: var(--slsp-color-on-primary) !important;
+}
+
 /*027 General - Natural search*/
 
 /*Natural search icon color*/
@@ -524,6 +547,12 @@ nde-footer>div {
 }
 
 /**090 General - Other********************************/
+
+/*Notifications alert colors - e.g. timeout session*/
+.notification-alert {
+  background-color: var(--slsp-color-secondary) !important;
+  color: var(--slsp-color-on-secondary) !important;
+}
 
 /*++++++++++++++++++++++++++++++++++++++++++++++++++++/
 /*+++++++++++++++++++100 Header+++++++++++++++++++++++/
@@ -804,6 +833,11 @@ main.main-landing-page {
 .main-landing-page .about .about-content .about-text {
   position: relative;
   background-color: transparent !important;
+}
+
+.main-landing-page .about .about-content .about-text,
+.main-landing-page .about .about-content .about-image {
+  min-width: unset !important;
 }
 
 .main-landing-page .about .about-content .about-text::before {
@@ -1294,7 +1328,7 @@ nde-base-request-form.RapidoPhysicalRequest .mat-divider.nde-divider.mat-divider
 }
 
 /*Hide rapido.tiles.physicalJournalLine2 label*/
-span[data-qa="rapido.tiles.physicalJournalLine2"], 
+span[data-qa="rapido.tiles.physicalJournalLine2"],
 span[data-qa="rapido.tiles.physicalJournalLine3"] {
   display: none;
 }
@@ -1490,6 +1524,11 @@ div .slsp-related-titles-header {
   gap: 1rem !important;
 }
 
+/*"Filter by" color expanded*/
+button.getit-filter-button.mdc-button.mat-mdc-button.mat-unthemed.mat-mdc-button-base.filters-open {
+  background-color: var(--slsp-color-secondary);
+}
+
 /**490 Full Display - Other**********************/
 
 /**491 Full Display - Digital version section****/
@@ -1543,9 +1582,65 @@ mat-card {
 }
 
 /**515 Library card - Loans******************************/
+
+/*Renew Item Text design*/
+span.slsp-renew-text {
+  padding: 10px;
+  background-color: #fae5e5;
+  font-size: small;
+}
+
+.margin-top-medium.hover-container.ng-star-inserted[data-qa="loans-item-not-renewable"] span.renew-error {
+  background: none;
+  font-size: medium;
+  font-weight: 600;
+  padding-left: 1px;
+  color: #c14242;
+}
+
 /**520 Library card - Requests***************************/
+
+.request-info {
+  line-height: normal !important;
+}
+
+.request-info .request-title a {
+  font-size: 1rem !important;
+}
+
+
+nde-account-section-item-container nde-request-item div.flex-row.flex-layout-space-between.width-100 .margin-start-auto {
+  margin-inline-start: unset !important;
+}
+
+nde-account-section-item-container nde-request-item .flex-row.flex-layout-space-between.width-100 {
+  align-items: flex-end !important;
+}
+
+button.slsp-collapse-expand-button.mdc-button.mat-mdc-button.mat-primary.mat-mdc-button-base.ng-star-inserted {
+  margin-left: -16px;
+  margin-top: 8px;
+}
+
 /**525 Library card - Fees*******************************/
+
 /**530 Library card - Invoices***************************/
+
+/*Invoices tab: the overview page it rides on, set in custom.js and in slsp-invoices.component.ts*/
+html.slsp-invoices-mode nde-account-overview {
+  display: none !important;
+}
+
+/*Invoices tab: NDE keeps the overview entry selected, the invoices entry is the selected one*/
+html.slsp-invoices-mode .account-menu-container a[data-qa="account-menu-overview"].active-link {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+html.slsp-invoices-mode .account-menu-container a[data-qa="account-menu-overview"].active-link svg path {
+  fill: var(--sys-outline) !important;
+}
+
 /**535 Library card - Saved records**********************/
 
 /*Saved records - searchbar*/
@@ -1647,33 +1742,6 @@ mat-card.mat-mdc-card.mdc-card.personal-settings-card.mat-mdc-card-outlined.mdc-
 /**970 Others****************************************/
 
 
-/* TO BE CHECKED??????????????????????????????? */
-.mat-mdc-option .mat-pseudo-checkbox {
-  --mat-minimal-pseudo-checkbox-selected-checkmark-color: var(--slsp-color-on-primary) !important;
-}
-
-/* ??????????????????????????????? */
-.notification-alert {
-  background-color: var(--slsp-color-secondary) !important;
-  color: var(--slsp-color-on-secondary) !important;
-}
-
-/* ??????????????????????????????? */
-button.getit-filter-button.mdc-button.mat-mdc-button.mat-unthemed.mat-mdc-button-base.filters-open {
-  background-color: var(--slsp-color-secondary);
-}
-
-/* Search box size ????????*/
-
-body>nde-app-root>nde-app-layout>section>main>div.search-container>div.top-bar-background-image.custom-search-bar-container.ng-star-inserted {
-  height: 15rem;
-}
-
-/* ??????????????????????????????? */
-.hidden {
-  display: none;
-}
-
 /*******************************************************************************/
 /*******************************************************************************/
 /*******************************************************************************/
@@ -1697,61 +1765,6 @@ mat-panel-title.mat-expansion-panel-header-title span.title-first-upper.mat-titl
 nde-request-card mat-card {
   margin-bottom: 1rem !important;
 }
-
-
-
-/***************************tab navigation focus ***************************/
-
-mat-form-field.mat-focused,
-button.slsp-collapse-expand-button:focus-visible {
-  outline: auto !important;
-  outline-color: black !important;
-}
-
-
-/*************************lib card requests***************************/
-.request-info {
-  line-height: normal !important;
-}
-
-.request-info .request-title a {
-  font-size: 1rem !important;
-}
-
-
-nde-account-section-item-container nde-request-item div.flex-row.flex-layout-space-between.width-100 .margin-start-auto {
-  margin-inline-start: unset !important;
-}
-
-nde-account-section-item-container nde-request-item .flex-row.flex-layout-space-between.width-100 {
-  align-items: flex-end !important;
-}
-
-button.slsp-collapse-expand-button.mdc-button.mat-mdc-button.mat-primary.mat-mdc-button-base.ng-star-inserted {
-  margin-left: -16px;
-  margin-top: 8px;
-}
-
-
-/**530 Library card - Invoices***************************/
-
-/*Invoices tab: the overview page it rides on, set in custom.js and in slsp-invoices.component.ts*/
-html.slsp-invoices-mode nde-account-overview {
-  display: none !important;
-}
-
-/*Invoices tab: NDE keeps the overview entry selected, the invoices entry is the selected one*/
-html.slsp-invoices-mode .account-menu-container a[data-qa="account-menu-overview"].active-link {
-  background-color: transparent !important;
-  color: inherit !important;
-}
-
-html.slsp-invoices-mode .account-menu-container a[data-qa="account-menu-overview"].active-link svg path {
-  fill: var(--sys-outline) !important;
-}
-
-
-
 
 /******************************full view section ***************************/
 
@@ -1805,4 +1818,9 @@ html.slsp-invoices-mode .account-menu-container a[data-qa="account-menu-overview
     -webkit-mask: var(--header-icon) center / contain no-repeat;
     mask: var(--header-icon) center / contain no-repeat;
   }
+
+
 }
+
+
+

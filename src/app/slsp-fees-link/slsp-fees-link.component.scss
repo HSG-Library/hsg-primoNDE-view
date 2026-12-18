@@ -1,0 +1,27 @@
+.slsp-form-fees-link-ill{
+    margin: 0;
+    padding-left: 4px;
+}
+.slsp-form-fees-link-digitization{
+    color: var(--mdc-dialog-supporting-text-color, var(--mat-sys-on-surface-variant, rgba(0, 0, 0, 0.6)))!important;
+    font-family: var(--mdc-dialog-supporting-text-font, var(--mat-sys-body-medium-font, inherit));    
+    font-size: .875rem;
+    margin: 0.5rem 24px 0;
+}
+.slsp-form-fees-link svg {
+    margin-left: 2px;
+    margin-right: 5px;
+}
+.slsp-form-fees-link a {
+    text-decoration: underline;
+}
+.slsp-form-fees-link a:hover {
+    text-decoration-thickness: 2px;  
+}
+.slsp-form-fees-link a:focus-visible {
+    outline: 2px solid var(--slsp-color-on-secondary);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+
