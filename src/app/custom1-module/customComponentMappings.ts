@@ -34,6 +34,11 @@ import { SlspRapidoBoxArrangementComponent } from "../slsp-rapido-box-arrangemen
 import { SlspAccountMenuInvoicesComponent } from '../slsp-account-menu-invoices/slsp-account-menu-invoices.component';
 import { SlspInvoicesComponent } from '../slsp-invoices/slsp-invoices.component';
 import { SlspGetitItemCugPolicyComponent } from "../slsp-getit-item-cug-policy/slsp-getit-item-cug-policy.component";
+import { SlspHidePurchaseRequestComponent } from "../slsp-hide-purchase-request/slsp-hide-purchase-request.component";
+import { SlspRenewItemTextComponent } from '../slsp-renew-item-text/slsp-renew-item-text.component';
+import { SlspCollectionIdComponent } from '../slsp-collection-id/slsp-collection-id.component';
+import { SlspHideRemainingBalanceComponent } from '../slsp-hide-remaining-balance/slsp-hide-remaining-balance.component';
+import { SlspFeesLinkComponent } from "../slsp-fees-link/slsp-fees-link.component";
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
@@ -43,11 +48,13 @@ import { HsgCollectionsShowAuthorComponent } from "../hsg-collections-show-autho
 
 
 
+
+
 // Define the map
 export const selectorComponentMap = new Map<string, any>([
 
 // this module is for testing and debugging hostComponent properties and ngrx store values
-//['nde-base-request-form-top', SlspHostcomponentTesterComponent],
+//['nde-fine-item-after', SlspHostcomponentTesterComponent],
 
 // this module translates public notes in the view it card
 ['nde-view-it-card-top', SlspTranslatePublicnotesComponent],
@@ -111,7 +118,7 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-app-layout-before',SlspTopbarMessageComponent],
 
 // creates direct online links to online resources
-['nde-online-availability-before', SlspOnlineButtonComponent],
+//['nde-online-availability-before', SlspOnlineButtonComponent],
 
 // changes availability line, if only other institutions serve online or print
 ['nde-record-availability-bottom',SlspChangeAvailabilityLineComponent],
@@ -155,6 +162,22 @@ export const selectorComponentMap = new Map<string, any>([
 // this module renders the invoices tab in place of the overview, see invoices=true query param
 ['nde-account-overview-before', SlspInvoicesComponent],
 
+// hides the purchase request component for single views
+['nde-requests-bottom', SlspHidePurchaseRequestComponent],
+
+//This module shows directly in the Library Card, why a loan can’t be renewed. Previously, this information was visible only as a mouseover. 
+['nde-loan-item-after', SlspRenewItemTextComponent],
+
+//With this customization it is possible to hide a collection or a subcollection from a local view with few lines of css code. 
+['nde-collection-discovery-gallery-collection-bottom', SlspCollectionIdComponent],
+
+//This module also hide the text “Remaining balance”, because it is displayed also for closed fees. 
+['nde-fine-item-after', SlspHideRemainingBalanceComponent],
+
+// adds a fees link to digitization request form and ill form
+['nde-base-request-form-top', SlspFeesLinkComponent],
+['nde-ill-request-top', SlspFeesLinkComponent],
+
 ['nde-requests-before', HsgOpenurlComponent],
 
 // adds a "report broken link" link and dialog below the online section (view it)
@@ -171,5 +194,6 @@ export const selectorComponentMap = new Map<string, any>([
 
 // this module displays information about the journal search
 ['nde-journal-home-page', HsgJournalsStartpageComponent]
+
 
 ]);

@@ -3,7 +3,7 @@
 
         <ng-container *ngIf="podId && relevantPodIds.includes(podId)">
             <div class="slsp-readingroom-label">
-                <span class="">{{'customized.rapido.readingroom' | translate}}</span>
+                <span class="">{{'customized.rapido.readingroom' | safeTranslate | async}}</span>
             </div>
         </ng-container>
 
