@@ -38,11 +38,11 @@ import { SlspHidePurchaseRequestComponent } from "../slsp-hide-purchase-request/
 import { SlspRenewItemTextComponent } from '../slsp-renew-item-text/slsp-renew-item-text.component';
 import { SlspCollectionIdComponent } from '../slsp-collection-id/slsp-collection-id.component';
 import { SlspHideRemainingBalanceComponent } from '../slsp-hide-remaining-balance/slsp-hide-remaining-balance.component';
-import { SlspFeesLinkComponent } from "../slsp-fees-link/slsp-fees-link.component";
+import { SlspFeesLinkComponent } from '../slsp-fees-link/slsp-fees-link.component';
+import { NdeBaseRequestFormTopWrapperComponent } from '../nde-base-request-form-top-wrapper/nde-base-request-form-top-wrapper.component';
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
-import { HsgPickupInfoComponent } from "../hsg-pickup-info/hsg-pickup-info.component";
 import { HsgJournalsStartpageComponent } from "../hsg-journals-startpage/hsg-journals-startpage.component";
 import { HsgCollectionsShowAuthorComponent } from "../hsg-collections-show-author/hsg-collections-show-author.component";
 
@@ -175,16 +175,15 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-fine-item-after', SlspHideRemainingBalanceComponent],
 
 // adds a fees link to digitization request form and ill form
-['nde-base-request-form-top', SlspFeesLinkComponent],
 ['nde-ill-request-top', SlspFeesLinkComponent],
+
+//Wrapper Component for the NDE Base Request Form Top. It wraps the SLSPFeesLinkComponent and the HsgPickupInfoComponent, which use the same hook. 
+['nde-base-request-form-top', NdeBaseRequestFormTopWrapperComponent],
 
 ['nde-requests-before', HsgOpenurlComponent],
 
 // adds a "report broken link" link and dialog below the online section (view it)
 ['nde-view-it-after', HsgReportBrokenLinkComponent],
-
-// shows a hint in the request form when the pickup location is SGKBV Bibliothek Hauptpost
-['nde-base-request-form-top', HsgPickupInfoComponent],
 
 // shows the author(s) below the title of an item in a collection
 ['nde-collection-discovery-gallery-item-bottom', HsgCollectionsShowAuthorComponent],
