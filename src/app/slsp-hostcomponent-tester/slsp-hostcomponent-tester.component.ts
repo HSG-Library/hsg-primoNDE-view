@@ -38,13 +38,13 @@ export class SlspHostcomponentTesterComponent {
 
   @Input() hostComponent!: any;
 
-  ngDoCheck() {
-    //console.log('HOST COMPONENT:', this.hostComponent);
+  ngOnInit() {
+    console.log('HOST COMPONENT:', this.hostComponent);
+
+   //console.log('HOST COMPONENT collection.pid.value:', this.hostComponent.collection.pid.value);
+    //console.log('HOST COMPONENT result.renewstatuses.renewstatus[0]:', this.hostComponent.result.renewstatuses.renewstatus[0]);
 
 
-    //console.log('HOST COMPONENT offerFound:', this.hostComponent.ngrsUtil.isRefineOfferVisible());
-
-    //console.log('HOST COMPONENT:', this.hostComponent.landingSvc.assetPath.dashedVid);
     //console.log('HOST COMPONENT fullViewService.fullServiceMtToFullServiceSectionMap:', this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"]);
 
     // this.hostComponent.fullViewService.fullServiceMtToFullServiceSectionMap["nde.request.title"] = '';
@@ -66,8 +66,8 @@ export class SlspHostcomponentTesterComponent {
     // );
 
     this.store.subscribe(state => {
-      //console.log('FULL STORE, state:', state);
-      // console.log('FULL STORE, refined:', state["ngrs-general"].refined);
+      console.log('FULL STORE, state:', state);
+      // console.log('FULL STORE, renewstatus:', state.account.loansList[0].renewstatuses.renewstatus[0]);
       //console.log('FULL STORE, digitalAvailabilityCheck:', state['ngrs-general'].digitalAvailabilityCheck.status);
 
 

@@ -25,8 +25,8 @@ export class SlspRapidoLabelPodComponent {
       //console.log('RAPIDO LABEL POD FULL STORE:', state);
       const podId = state["ngrs-general"]?.chosenOfferInformation?.offerInformation?.podId;
       const labelElement = document.querySelector('span[data-qa="rapido.tiles.physicalWithTermsTileLine3"]');
-      //console.log('RAPIDO LABEL POD labelElement:', labelElement);
-      //console.log('RAPIDO LABEL POD podId:', podId);
+      // console.log('RAPIDO LABEL POD labelElement:', labelElement);
+      // console.log('RAPIDO LABEL POD podId:', podId);
 
       // Liste der relevanten podIds
       const relevantPodIds = [
@@ -39,9 +39,11 @@ export class SlspRapidoLabelPodComponent {
       ];
 
       this.translate.get('customized.rapido.readingroom').subscribe((translated: string) => {
+        // console.log('RAPIDO LABEL POD translated label:', translated);
         if (labelElement && relevantPodIds.includes(podId)) {
           // Prüfen, ob das Label-Span bereits existiert
           const existing = labelElement.querySelector('span[data-qa="custom-rapido-readingroom-label"]');
+          // console.log('RAPIDO LABEL POD existing label:', existing);
           if (!existing) {
             const labelSpan = this.renderer.createElement('span');
             this.renderer.setAttribute(labelSpan, 'data-qa', 'custom-rapido-readingroom-label');

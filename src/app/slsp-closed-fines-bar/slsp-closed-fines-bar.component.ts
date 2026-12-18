@@ -6,7 +6,7 @@ import { Store } from '@ngrx/store';
 @Component({
   selector: 'custom-slsp-closed-fines-bar',
   standalone: true,
-  imports: [CommonModule,TranslateModule],
+  imports: [CommonModule, TranslateModule],
   templateUrl: './slsp-closed-fines-bar.component.html',
   styleUrl: './slsp-closed-fines-bar.component.scss'
 })
