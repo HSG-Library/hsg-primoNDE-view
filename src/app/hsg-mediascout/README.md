@@ -19,6 +19,7 @@ The component reads the external location map URL from the NDE store, secures it
 ## Label keys
 
 - `hsg.mediascout.dialogTitle` — screen-reader label for the dialog and iframe
+- `hsg.mediascout.dialogClose` screen-reader label for the Close-Button of the dialog.
 
 ## Special notes
 

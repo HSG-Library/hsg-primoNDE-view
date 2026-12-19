@@ -31,7 +31,7 @@ interface DialogData {
 })
 export class HsgMediascoutDialogComponent implements OnInit {
   private dialogRef = inject(MatDialogRef<HsgMediascoutDialogComponent>);
-  private data = inject(MAT_DIALOG_DATA) as DialogData;
+  private data = inject<DialogData>(MAT_DIALOG_DATA);
   private sanitizer = inject(DomSanitizer);
 
   public iframeSrc = signal<SafeResourceUrl | null>(null);

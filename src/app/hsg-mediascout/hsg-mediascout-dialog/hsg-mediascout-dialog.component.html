@@ -1,13 +1,13 @@
 <div class="hsg-mediascout-dialog-container">
-  <span id="hsg-mediascout-dialog-title" hidden>
+  <h2 id="hsg-mediascout-dialog-title" class="visually-hidden">
     {{ 'hsg.mediascout.dialogTitle' | safeTranslate | async }}
-  </span>
+  </h2>
   <div class="hsg-mediascout-dialog-actions">
     <button
       type="button"
       mat-icon-button
       (click)="onClose()"
-      aria-label="Close MediaScout"
+      aria-label="('hsg.mediascout.dialogClose' | safeTranslate | async )"
       class="hsg-mediascout-close-button"
       cdkFocusInitial
     >
