@@ -53,37 +53,29 @@ describe('HsgMediascoutDialogComponent', () => {
     expect(title.classList.contains('visually-hidden')).toBeTrue();
   });
 
-  it(
-    'sets iframe title from translated dialog title',
-    waitForAsync(() => {
-      fixture.detectChanges();
-      fixture.whenStable().then(() => {
-        const iframe = fixture.nativeElement.querySelector(
-          'iframe',
-        ) as HTMLIFrameElement;
-        expect(iframe.title).toBe(
-          'Map showing the location of the book in the library',
-        );
-      });
-    }),
-  );
-
-  it(
-    'updates iframe title when translation changes',
-    waitForAsync(() => {
+  it('sets iframe title from translated dialog title', waitForAsync(() => {
+    fixture.detectChanges();
+    fixture.whenStable().then(() => {
       const iframe = fixture.nativeElement.querySelector(
         'iframe',
       ) as HTMLIFrameElement;
+      expect(iframe.title).toBe(
+        'Map showing the location of the book in the library',
+      );
+    });
+  }));
 
-      translation.next('Standortanzeige des Buches in der Bibliothek');
-      fixture.detectChanges();
-      fixture.whenStable().then(() => {
-        expect(iframe.title).toBe(
-          'Standortanzeige des Buches in der Bibliothek',
-        );
-      });
-    }),
-  );
+  it('updates iframe title when translation changes', waitForAsync(() => {
+    const iframe = fixture.nativeElement.querySelector(
+      'iframe',
+    ) as HTMLIFrameElement;
+
+    translation.next('Standortanzeige des Buches in der Bibliothek');
+    fixture.detectChanges();
+    fixture.whenStable().then(() => {
+      expect(iframe.title).toBe('Standortanzeige des Buches in der Bibliothek');
+    });
+  }));
 
   it('renders iframe with correct attributes', () => {
     const iframe = fixture.nativeElement.querySelector(
