@@ -9,10 +9,10 @@ import {
 @Component({
   standalone: true,
   imports: [SlspFeesLinkComponent, HsgPickupInfoComponent],
-  selector: 'custom-nde-base-request-form-top-wrapper',
-  styleUrl: './nde-base-request-form-top-wrapper.component.scss',
-  templateUrl: './nde-base-request-form-top-wrapper.component.html',
+  selector: 'custom-hsg-nde-base-request-form-top-wrapper',
+  styleUrl: './hsg-nde-base-request-form-top-wrapper.component.scss',
+  templateUrl: './hsg-nde-base-request-form-top-wrapper.component.html',
 })
-export class NdeBaseRequestFormTopWrapperComponent {
+export class HsgNdeBaseRequestFormTopWrapperComponent {
   @Input() public hostComponent: RequestFormHostComponent & HostComponent = {};
 }

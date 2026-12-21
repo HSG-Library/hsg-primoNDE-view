@@ -4,15 +4,18 @@ import { TranslateModule } from '@ngx-translate/core';
 import { BehaviorSubject } from 'rxjs';
 import { RequestFormValue } from '../models/hsg.models';
 import { HsgStoreService } from '../services/hsg-store.service';
-import { NdeBaseRequestFormTopWrapperComponent } from './nde-base-request-form-top-wrapper.component';
+import { HsgNdeBaseRequestFormTopWrapperComponent } from './hsg-nde-base-request-form-top-wrapper.component';
 
-describe('NdeBaseRequestFormTopWrapperComponent', () => {
-  let fixture: ComponentFixture<NdeBaseRequestFormTopWrapperComponent>;
+describe('HsgNdeBaseRequestFormTopWrapperComponent', () => {
+  let fixture: ComponentFixture<HsgNdeBaseRequestFormTopWrapperComponent>;
   let requestForm: HTMLElement;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [NdeBaseRequestFormTopWrapperComponent, TranslateModule.forRoot()],
+      imports: [
+        HsgNdeBaseRequestFormTopWrapperComponent,
+        TranslateModule.forRoot(),
+      ],
       providers: [
         {
           provide: HsgStoreService,
@@ -21,7 +24,7 @@ describe('NdeBaseRequestFormTopWrapperComponent', () => {
       ],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(NdeBaseRequestFormTopWrapperComponent);
+    fixture = TestBed.createComponent(HsgNdeBaseRequestFormTopWrapperComponent);
     requestForm = document.createElement('nde-base-request-form');
     requestForm.innerHTML =
       '<form><mat-dialog-content></mat-dialog-content></form>';

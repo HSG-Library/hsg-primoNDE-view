@@ -39,7 +39,7 @@ import { SlspRenewItemTextComponent } from '../slsp-renew-item-text/slsp-renew-i
 import { SlspCollectionIdComponent } from '../slsp-collection-id/slsp-collection-id.component';
 import { SlspHideRemainingBalanceComponent } from '../slsp-hide-remaining-balance/slsp-hide-remaining-balance.component';
 import { SlspFeesLinkComponent } from '../slsp-fees-link/slsp-fees-link.component';
-import { NdeBaseRequestFormTopWrapperComponent } from '../nde-base-request-form-top-wrapper/nde-base-request-form-top-wrapper.component';
+import { HsgNdeBaseRequestFormTopWrapperComponent } from '../hsg-nde-base-request-form-top-wrapper/hsg-nde-base-request-form-top-wrapper.component';
 import { HsgOpenurlComponent } from "../hsg-openurl/hsg-openurl.component";
 import { HsgHostStoreSearchComponent } from "../hsg-host-store-search/hsg-host-store-search.component";
 import { HsgReportBrokenLinkComponent } from "../hsg-report-broken-link/hsg-report-broken-link.component";
@@ -178,7 +178,7 @@ export const selectorComponentMap = new Map<string, any>([
 ['nde-ill-request-top', SlspFeesLinkComponent],
 
 //Wrapper Component for the NDE Base Request Form Top. It wraps the SLSPFeesLinkComponent and the HsgPickupInfoComponent, which use the same hook. 
-['nde-base-request-form-top', NdeBaseRequestFormTopWrapperComponent],
+['nde-base-request-form-top', HsgNdeBaseRequestFormTopWrapperComponent],
 
 ['nde-requests-before', HsgOpenurlComponent],
 
