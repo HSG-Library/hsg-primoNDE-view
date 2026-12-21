@@ -7,7 +7,7 @@
       type="button"
       mat-icon-button
       (click)="onClose()"
-      aria-label="('hsg.mediascout.dialogClose' | safeTranslate | async )"
+      [attr.aria-label]="'hsg.mediascout.dialogClose' | safeTranslate | async"
       class="hsg-mediascout-close-button"
       cdkFocusInitial
     >
